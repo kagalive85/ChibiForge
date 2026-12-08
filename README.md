@@ -8,9 +8,9 @@ The goal is not to replace every art discipline with arbitrary geometry. The goa
 
 ## Project status
 
-**Phase:** Design foundation  
+**Phase:** Design foundation / implementation review  
 **Implementation status:** Not started  
-**Current milestone:** Approve the architecture and prove the visual style with a small character-rendering vertical slice.
+**Current milestone:** Review and approve the implementation blueprint for the deterministic chibi character vertical slice.
 
 ## Design principles
 
@@ -35,17 +35,16 @@ The goal is not to replace every art discipline with arbitrary geometry. The goa
 
 Later domains include creatures, equipment, consumables, props, environments, and animation.
 
-## Proposed technology direction
+## Technology direction
 
-Start with TypeScript and SVG as the canonical vector scene representation, with Canvas as an optional raster/compositing backend. Keep the renderer behind stable interfaces so additional backends—including WebGL/WebGPU where justified—can be introduced without rewriting asset definitions.
-
-This is a design direction, not a final implementation lock. See [Architecture](docs/ARCHITECTURE.md).
+The first slice uses TypeScript, Vite, React for the playground, a renderer-neutral typed scene graph, SVG as the first renderer, Canvas for PNG export, Zod for boundary validation, and Vitest for tests. GPU backends are deferred until a concrete requirement or profiling justifies them. Core generation remains independent of the UI.
 
 ## Documentation
 
 - [Engine charter](docs/ENGINE_CHARTER.md)
 - [Art direction](docs/ART_DIRECTION.md)
 - [Architecture](docs/ARCHITECTURE.md)
+- [Implementation blueprint](docs/IMPLEMENTATION_BLUEPRINT.md)
 - [Roadmap](docs/ROADMAP.md)
 
 ## Non-goals for the first milestone
