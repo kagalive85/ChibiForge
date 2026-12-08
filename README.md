@@ -8,9 +8,9 @@ The goal is not to replace every art discipline with arbitrary geometry. The goa
 
 ## Project status
 
-**Phase:** Implementation Green — Slice A authorized  
-**Implementation status:** Slice A scaffold committed; dependency lockfile and executable verification pending  
-**Current milestone:** Slice C — build and visually approve the first hand-authored hero character.
+**Phase:** Rendering foundation complete; first hero-character vertical slice underway  
+**Implementation status:** Engine core, first code-authored character, live multi-scale preview, SVG export, and 2× PNG export implemented  
+**Current milestone:** Human visual review of the Wayfinder at thumbnail, UI, and detail sizes; then extract reusable character parts.
 
 ## Development setup
 
@@ -31,7 +31,7 @@ npm test
 npm run build
 ```
 
-The repository contains the initial application shell, committed npm lockfile, renderer-neutral geometry and scene graph, validated `chibi-classic` style profile, deterministic SVG renderer, and the first hand-authored Wayfinder character. The studio renders the character live, offers thumbnail/UI/detail inspection scales, and exports the generated SVG and high-density PNG through a separate browser adapter. Scene serialization now rejects invalid layer metadata, malformed clipping rectangles, unsupported path starts, and non-finite geometry.
+The repository contains the initial application shell, committed npm lockfile, renderer-neutral geometry and scene graph, validated `chibi-classic` style profile, deterministic SVG renderer, and the first hand-authored Wayfinder character. The studio renders the character live, offers thumbnail/UI/detail inspection scales, and exports the generated SVG and high-density PNG through a separate browser adapter. Scene serialization rejects invalid layer metadata, malformed clipping rectangles, unsupported path starts, and non-finite geometry. GitHub Actions has passed formatting, lint, typecheck, unit tests, and production build for the current engine and studio integration.
 
 ## Design principles
 
