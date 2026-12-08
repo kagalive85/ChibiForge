@@ -44,6 +44,24 @@ describe("chibi-classic style profile", () => {
     }
   });
 
+  it("rejects invalid proportions and negative spacing", () => {
+    const invalidStyle = {
+      ...chibiClassicStyle,
+      proportions: {
+        ...chibiClassicStyle.proportions,
+        eyeScale: 0,
+      },
+      spacing: {
+        ...chibiClassicStyle.spacing,
+        minimumGap: -1,
+      },
+    };
+
+    expect(() => validateStyleProfile(invalidStyle)).toThrow(
+      StyleValidationError,
+    );
+  });
+
   it("rejects invalid outline hierarchy and shading ranges", () => {
     const invalidStyle = {
       ...chibiClassicStyle,
