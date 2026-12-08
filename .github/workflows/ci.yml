@@ -47,3 +47,12 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Export Wayfinder SVG fixture
+        run: npm run export:wayfinder
+
+      - name: Upload Wayfinder SVG fixture
+        uses: actions/upload-artifact@v4
+        with:
+          name: wayfinder-svg-fixture
+          path: artifacts/wayfinder.svg
