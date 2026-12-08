@@ -9,7 +9,7 @@ This document is the dependency-ordered implementation plan authorized by Implem
 
 ## 0. Current progress
 
-The initial Vite/React/TypeScript shell, renderer-neutral engine, deterministic SVG renderer, Wayfinder scene, browser preview and exports are committed. The owner has approved the Wayfinder visual direction. The first semantic anchor registry, its tests, and `CHARACTER_CONSTRUCTION_SPEC.md` are now committed; the new commits are awaiting CI verification. CI uses `npm ci` against the committed lockfile.
+The initial Vite/React/TypeScript shell, renderer-neutral engine, deterministic SVG renderer, Wayfinder scene, browser preview and exports are committed. The owner has approved the Wayfinder visual direction. The semantic anchor registry, reusable head/hair/face layers, and anchored satchel accessory extraction are committed with focused tests. A verifiable workflow result for the latest commits was not available during this update; treat the latest changes as awaiting CI confirmation. CI uses `npm ci` against the committed lockfile.
 
 ## 0. Delivery rules
 
