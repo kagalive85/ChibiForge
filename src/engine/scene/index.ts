@@ -1,5 +1,5 @@
 export { getPathBounds, getSceneBounds, getSceneNodeBounds } from "./bounds";
-export { sortSceneNodes } from "./order";
+export { sortSceneNodes, walkSceneNodes } from "./order";
 export type {
   CharacterScene,
   EllipseNode,
