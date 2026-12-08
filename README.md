@@ -9,8 +9,29 @@ The goal is not to replace every art discipline with arbitrary geometry. The goa
 ## Project status
 
 **Phase:** Implementation Green — Slice A authorized  
-**Implementation status:** Not started (design approval granted; code work has not begun)  
-**Current milestone:** Slice A repository scaffold and quality gates, followed by the hero-character vertical slice.
+**Implementation status:** Slice A scaffold committed; dependency lockfile and executable verification pending  
+**Current milestone:** Complete Slice A reproducibility and CI checks, then build and art-direct the hero character.
+
+## Development setup
+
+**Requirements:** Node.js 22.12 or newer and npm.
+
+```bash
+npm install
+npm run dev
+```
+
+Quality commands:
+
+```bash
+npm run format:check
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
+
+The current repository contains the application shell and quality-tool configuration only. The character renderer and engine modules have not been implemented. The npm dependency lockfile still needs to be generated in a network-enabled environment and committed; until then, the scaffold is not yet considered reproducible and CI has not been validated.
 
 ## Design principles
 
