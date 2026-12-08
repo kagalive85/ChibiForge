@@ -3,9 +3,13 @@
 **Status:** Implementation Green — ready to begin  
 **Blueprint:** [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md)  
 **Architecture decisions:** [ARCHITECTURE_REVIEW.md](ARCHITECTURE_REVIEW.md)  
-**Implementation status:** Not started
+**Implementation status:** Slice A scaffold committed; lockfile and execution verification pending
 
 This document is the dependency-ordered implementation plan authorized by Implementation Green. It does not authorize scope expansion beyond the first chibi character vertical slice.
+
+## 0. Current progress
+
+The initial Vite/React/TypeScript application shell, scripts, lint/format configuration, smoke test, and CI workflow have been committed. A network-enabled install is still required to generate and commit `package-lock.json`, then run and fix every quality command. Slice A must remain open until those checks pass from a clean checkout.
 
 ## 0. Delivery rules
 
