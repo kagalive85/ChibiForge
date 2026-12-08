@@ -1,6 +1,6 @@
 # ChibiForge Roadmap
 
-**Status:** Rendering foundation complete; Wayfinder preview and exports implemented; visual approval pending
+**Status:** Rendering foundation complete; Wayfinder preview and exports implemented; preliminary visual QA complete, human approval pending
 
 ## Phase 0 — Design foundation
 - [x] Establish project vision and boundaries
@@ -16,7 +16,7 @@
 
 **Progress:** Core geometry, renderer-neutral scene graph, style tokens, and deterministic SVG serialization are implemented and tested. Slice C is now underway.
 
-**Progress note:** Slice A and Slice B are complete. The Wayfinder character is authored in code, rendered through the shared SVG engine, and displayed in the browser studio with thumbnail, UI, and detail inspection scales plus SVG and 2× PNG export. Visual approval and reusable character-part extraction remain.
+**Progress note:** Slice A and Slice B are complete. The Wayfinder character is authored in code, rendered through the shared SVG engine, and displayed in the browser studio with thumbnail, UI, and detail inspection scales plus SVG and 2× PNG export. Preliminary internal visual QA is documented; human art approval and reusable character-part extraction remain.
 - [x] TypeScript project scaffold and development scripts
 - [x] Core coordinate, transform, bounds, and numeric serialization utilities
 - [x] Renderer-neutral scene graph, bounds, deterministic layer ordering, and traversal
