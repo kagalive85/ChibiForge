@@ -54,6 +54,7 @@ The first slice uses TypeScript, Vite, React for the playground, a renderer-neut
 - [Art direction](docs/ART_DIRECTION.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Architecture review and decision log](docs/ARCHITECTURE_REVIEW.md)
+- [Engine usage and current API](docs/ENGINE_USAGE.md)
 - [Implementation blueprint](docs/IMPLEMENTATION_BLUEPRINT.md)
 - [Implementation task breakdown](docs/IMPLEMENTATION_TASKS.md)
 - [Roadmap](docs/ROADMAP.md)
