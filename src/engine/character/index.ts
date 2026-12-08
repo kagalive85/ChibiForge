@@ -1,3 +1,4 @@
+export { createWayfinderAccessories } from "./accessories";
 export { getWayfinderAnchor, wayfinderAnchors } from "./anchors";
 export type { WayfinderAnchorId } from "./anchors";
 export { createWayfinderFace, getExpressionProfile } from "./face";
