@@ -9,7 +9,7 @@ This document is the dependency-ordered implementation plan authorized by Implem
 
 ## 0. Current progress
 
-The initial Vite/React/TypeScript shell, renderer-neutral engine, deterministic SVG renderer, Wayfinder scene, browser preview and exports are committed. The owner has approved the Wayfinder visual direction. The semantic anchor registry, reusable head/hair/face/body/outfit/accessory layers, live expression selector, and focused engine/UI tests are committed. GitHub Actions run #266 passed formatting, lint, typecheck, unit tests, production build, and both SVG fixture exports. CI uses `npm ci` against the committed lockfile.
+The initial Vite/React/TypeScript shell, renderer-neutral engine, deterministic SVG renderer, Wayfinder scene, browser preview and exports are committed. The owner has approved the Wayfinder visual direction. The semantic anchor registry, reusable head/hair/face/body/outfit/accessory layers, live expression selector, and initial typed Wayfinder registry/composer are committed. The composer validates the fixed six-part selection and deterministically resolves part dependencies. GitHub Actions run #286 passed formatting, lint, typecheck, unit tests, production build, and both SVG fixture exports; the formatter snapshot step used for that run has since been removed and the repository is being rechecked with the strict normal workflow. CI uses `npm ci` against the committed lockfile.
 
 ## 0. Delivery rules
 
@@ -105,7 +105,7 @@ The initial Vite/React/TypeScript shell, renderer-neutral engine, deterministic 
 
 ## 4. Slice D — Typed character system
 
-**Progress:** Initial semantic anchors are implemented in `src/engine/character/anchors.ts`, exported from the character API, and covered by tests. The anchor and extraction contract is documented in [CHARACTER_CONSTRUCTION_SPEC.md](CHARACTER_CONSTRUCTION_SPEC.md). These are reference anchors only; modular part composition is not yet implemented. The first expression-driven face builder, fixed Wayfinder hair layer, head/ear foundation, and anchored satchel accessory layer are implemented and exported. Tests cover stable facial feature IDs, anchor alignment, seven distinct profiles, SVG rendering, hair layer ordering and the hair-pin anchor, plus head/ear draw order and anchors. Visual review of the complete expression sheet remains outstanding.
+**Progress:** Initial semantic anchors are implemented in `src/engine/character/anchors.ts`, exported from the character API, and covered by tests. The anchor and extraction contract is documented in [CHARACTER_CONSTRUCTION_SPEC.md](CHARACTER_CONSTRUCTION_SPEC.md). The initial registry and deterministic composer now implement a fixed six-part Wayfinder assembly. Tests cover stable facial feature IDs, anchor alignment, seven expression profiles, hair/head/accessory/body/outfit layers, missing requirements, duplicate slots and providers, explicit incompatibilities, duplicate selections, and dependency cycles. The fixed scene is still assembled from absolute Wayfinder-frame geometry; local anchor transforms, part bounds, body/pose compatibility and full occlusion constraints remain outstanding.
 
 ### D1. Character specification
 - Define versioned `CharacterSpec` using stable registered component IDs.
@@ -129,9 +129,9 @@ The initial Vite/React/TypeScript shell, renderer-neutral engine, deterministic 
 - [x] Extract the body foundation (trousers, hands and neck) from the approved hero.
 - [x] Extract outfit layers (cloak, sleeves, tunic, belt, scarf and footwear) with original layer ordering.
 - [x] Extract the fixed satchel accessory layer and position it from the satchelCenter anchor.
-- [ ] Define additional accessory slots and compatibility rules.
-- [ ] Declare component attachment slots, bounds, allowed poses/body profiles, and ordering relationships.
-- [ ] Add compatibility checks and deterministic ordering resolution.
+- [ ] Expand the slot model for multiple accessory channels and register additional curated parts.
+- [ ] Add local anchor-to-anchor transforms and component bounds.
+- [ ] Define allowed body/pose profiles and semantic occlusion constraints.
 
 **Acceptance:** missing anchors, incompatible combinations, and ordering cycles fail with typed errors and useful diagnostics. The initial anchor registry alone does not satisfy this full acceptance criterion.
 
