@@ -1,6 +1,6 @@
 # ChibiForge Roadmap
 
-**Status:** Slice B complete; hero-character vertical slice underway
+**Status:** Rendering foundation complete; first hero character and live preview implemented
 
 ## Phase 0 — Design foundation
 - [x] Establish project vision and boundaries
@@ -16,20 +16,20 @@
 
 **Progress:** Core geometry, renderer-neutral scene graph, style tokens, and deterministic SVG serialization are implemented and tested. Slice C is now underway.
 
-**Progress note:** The application shell, committed lockfile, and CI workflow are in place. Slice A passed formatting, lint, typecheck, tests, and production build. Slice B is now underway; character rendering is not yet implemented.
+**Progress note:** Slice A and Slice B are complete. The Wayfinder character is authored in code, rendered through the shared SVG engine, and displayed in the browser studio with an SVG export action. Visual approval and reusable character-part extraction remain.
 - [x] TypeScript project scaffold and development scripts
 - [x] Core coordinate, transform, bounds, and numeric serialization utilities
-- [ ] Seeded random utilities
-- [ ] Versioned CharacterSpec, ResolvedCharacter, and validation
 - [x] Renderer-neutral scene graph, bounds, deterministic layer ordering, and traversal
 - [x] Shared style tokens and initial chibi-classic profile
 - [x] Deterministic SVG renderer
 - [ ] Browser raster adapter for PNG export
 - [x] Core geometry, scene, style, and SVG renderer unit tests
-- [ ] Visual fixture tests and human art review
+- [x] Fixed Wayfinder scene fixture and deterministic SVG output tests
+- [ ] Human art review at thumbnail, normal UI, and enlarged sizes
 
 ## Phase 2 — Chibi character vertical slice
-- [ ] One art-directed hero character
+- [x] First hand-authored Wayfinder hero character
+- [ ] Visual approval at thumbnail, normal UI, and enlarged sizes
 - [ ] Body, head, and attachment anchors
 - [ ] Face feature and expression system
 - [ ] Modular hair components
