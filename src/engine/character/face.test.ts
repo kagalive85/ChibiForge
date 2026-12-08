@@ -63,6 +63,8 @@ describe("Wayfinder face construction", () => {
 
       expect(mouthFor("neutral")).not.toEqual(mouthFor("happy"));
       expect(mouthFor("sad")).not.toEqual(mouthFor("happy"));
+      expect(mouthFor("angry")).not.toEqual(mouthFor("sad"));
+      expect(mouthFor("delighted")).not.toEqual(mouthFor("surprised"));
       expect(mouthFor("delighted")).not.toEqual(mouthFor("happy"));
       expect(mouthFor("surprised")).not.toEqual(mouthFor("happy"));
     },
