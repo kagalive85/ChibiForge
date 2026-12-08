@@ -16,7 +16,7 @@
 
 **Progress:** Core geometry, renderer-neutral scene graph, style tokens, and deterministic SVG serialization are implemented and tested. Slice C is now underway.
 
-**Progress note:** Slice A and Slice B are complete. The Wayfinder character is authored in code, rendered through the shared SVG engine, and displayed in the browser studio with an SVG export action. Visual approval and reusable character-part extraction remain.
+**Progress note:** Slice A and Slice B are complete. The Wayfinder character is authored in code, rendered through the shared SVG engine, and displayed in the browser studio with thumbnail, UI, and detail inspection scales plus SVG export. Visual approval and reusable character-part extraction remain.
 - [x] TypeScript project scaffold and development scripts
 - [x] Core coordinate, transform, bounds, and numeric serialization utilities
 - [x] Renderer-neutral scene graph, bounds, deterministic layer ordering, and traversal
@@ -25,7 +25,8 @@
 - [ ] Browser raster adapter for PNG export
 - [x] Core geometry, scene, style, and SVG renderer unit tests
 - [x] Fixed Wayfinder scene fixture and deterministic SVG output tests
-- [ ] Human art review at thumbnail, normal UI, and enlarged sizes
+- [x] Studio inspection controls for thumbnail, normal UI, and enlarged sizes
+- [ ] Human art review and approval at all three sizes
 
 ## Phase 2 — Chibi character vertical slice
 - [x] First hand-authored Wayfinder hero character
