@@ -53,7 +53,31 @@ npm run export:wayfinder
 
 It writes `artifacts/wayfinder.svg` from the committed Wayfinder scene and renderer. The generated directory is ignored by Git. CI also publishes this SVG as a downloadable workflow artifact.
 
-## 4. Export in a browser
+## 4. Build the Wayfinder face with an expression
+
+The character API exposes the first reusable face feature builder. The fixed Wayfinder uses the `happy` profile, which preserves the approved reference expression.
+
+```ts
+import {
+  createWayfinderFace,
+  type FaceExpression,
+} from "./engine";
+
+const expression: FaceExpression = "surprised";
+const facialFeatures = createWayfinderFace(expression);
+```
+
+The supported profiles are `neutral`, `happy`, `delighted`, `sad`, `angry`, `surprised`, and `sleepy`. Feature IDs and eye anchor positions remain stable across expressions. The current profiles are an initial implementation; inspect the generated reference fixtures before treating the expression set as visually final.
+
+Generate all seven complete-character SVG fixtures with:
+
+```bash
+npm run export:expressions
+```
+
+This writes one SVG per expression to `artifacts/expressions/`. CI publishes the set as `wayfinder-expression-fixtures`.
+
+## 5. Export in a browser
 
 Browser-specific downloads are deliberately outside the engine entry point.
 
@@ -68,15 +92,15 @@ await downloadSvgAsPng(svg, "wayfinder.png", 2);
 
 PNG export uses the browser's SVG image decoding and Canvas APIs. It supports scale multipliers greater than zero and up to four. Browser capability and download permissions can affect whether a download succeeds.
 
-## 5. Current limitations
+## 6. Current limitations
 
 - The Wayfinder is a fixed hand-authored scene, not yet a generated character.
-- CharacterSpec, ResolvedCharacter, seeded component selection, anchors, compatibility rules, and expression presets are future slices.
+- CharacterSpec, ResolvedCharacter, seeded component selection, reusable part composition, and compatibility rules are future slices. Initial semantic Wayfinder anchors and seven expression profiles are implemented, but the broader component system is not.
 - The SVG renderer supports the current scene node types and explicit gradients; unsupported effects are not silently approximated.
 - The browser PNG adapter has automated scale validation but still needs cross-browser output review.
-- Human visual approval of the Wayfinder at thumbnail, UI, and enlarged sizes is still required before extracting a reusable character-part catalogue.
+- The Wayfinder visual direction is owner-approved. The seven-expression set still requires a visual reference-sheet review before it is considered complete.
 
-## 6. Quality checks
+## 7. Quality checks
 
 Run the following from the repository root:
 
@@ -90,4 +114,4 @@ npm test
 npm run build
 ```
 
-The test suite covers geometry, scene ordering and bounds, style validation, deterministic SVG serialization, browser-adapter scale validation, and the platform-neutral engine boundary.
+The test suite covers geometry, scene ordering and bounds, style validation, deterministic SVG serialization, browser-adapter scale validation, the platform-neutral engine boundary, semantic anchors, and face-expression construction/rendering.
