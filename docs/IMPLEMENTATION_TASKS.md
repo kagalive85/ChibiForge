@@ -1,0 +1,176 @@
+# ChibiForge Implementation Task Breakdown
+
+**Status:** Ready for implementation planning  
+**Blueprint:** [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md)  
+**Architecture decisions:** [ARCHITECTURE_REVIEW.md](ARCHITECTURE_REVIEW.md)  
+**Implementation status:** Not started
+
+This document turns the approved architecture direction into a dependency-ordered implementation plan. It is not authorization to expand scope beyond the first chibi character vertical slice.
+
+## 0. Delivery rules
+
+- Work in small, reviewable vertical increments.
+- Keep the core engine independent of React and browser APIs.
+- Build one attractive hero character before procedural variation.
+- Do not add future asset-family scaffolding without a working use case.
+- Each task must include tests or visible evidence appropriate to its output.
+- Do not mark a milestone complete until its acceptance criteria pass.
+
+## 1. Slice A — Repository and quality gates
+
+### A1. Project scaffold
+- Create the Vite + React + TypeScript application.
+- Enable strict TypeScript and consistent formatting/linting.
+- Establish focused source modules without premature package publishing.
+- Add scripts for dev, build, typecheck, lint, and test.
+
+**Acceptance:** clean install succeeds; development server starts; production build, typecheck, lint, and test commands run in CI.
+
+### A2. CI and repository hygiene
+- Add CI workflow for install, typecheck, lint, unit tests, and build.
+- Add `.gitignore`, lockfile, and concise contribution/development notes.
+- Ensure CI uses the repository's committed lockfile.
+
+**Acceptance:** a clean checkout passes CI with no manually installed dependencies.
+
+## 2. Slice B — Core scene and SVG renderer
+
+### B1. Core math
+- Define logical coordinate units and numeric precision policy.
+- Implement point, rectangle, bounds, and affine transform helpers.
+- Add deterministic serialization helpers for numeric values.
+
+**Acceptance:** unit tests cover transforms, bounds, negative coordinates, empty bounds, and numeric edge cases.
+
+### B2. Scene graph
+- Implement only required node types: group, path, ellipse, rounded rectangle, and gradient.
+- Define stable node identity and explicit layer metadata.
+- Support transform, opacity, clipping, fill, stroke, cap, and join where needed.
+- Add scene traversal and bounds calculation.
+
+**Acceptance:** scene structures are serializable, deterministic, and contain no DOM or renderer-specific objects.
+
+### B3. Style tokens
+- Define the first `chibi-classic` style profile.
+- Centralize outline, fill, shadow, highlight, and semantic palette roles.
+- Validate palette and style references.
+
+**Acceptance:** the first hero character uses shared tokens; no generator hardcodes ad hoc outline or shading rules.
+
+### B4. SVG serialization
+- Serialize scene nodes deterministically.
+- Canonicalize numeric formatting, IDs, and attribute order.
+- Escape all attribute/text values correctly.
+- Implement predictable viewBox and bounds framing.
+
+**Acceptance:** repeated scene serialization is byte-stable; output renders correctly in supported browsers; malformed values are rejected.
+
+## 3. Slice C — Hero character art approval
+
+### C1. Hand-authored hero
+- Construct one full-body chibi character from code-defined geometry.
+- Establish silhouette, head/body ratio, face focal hierarchy, outline hierarchy, palette, and restrained shading.
+- Use a neutral background and a simple presentation frame only for review.
+
+**Acceptance:** the character is approved at thumbnail, normal UI, and enlarged inspection sizes. The silhouette and face remain clear at all sizes. Do not start randomized component generation before approval.
+
+### C2. Reference fixture
+- Save the approved character as a fixed fixture.
+- Record the spec/configuration and style profile used to produce it.
+- Export SVG and raster review images.
+
+**Acceptance:** fixture can be regenerated exactly from committed inputs and used as the baseline for future visual comparisons.
+
+## 4. Slice D — Typed character system
+
+### D1. Character specification
+- Define versioned `CharacterSpec` using stable registered component IDs.
+- Separate authored overrides from generated choices.
+- Validate external data with Zod.
+- Add normalization with explicit defaults and typed validation errors.
+
+**Acceptance:** valid fixtures parse; invalid IDs, colours, and incompatible fields return actionable errors.
+
+### D2. Resolved character
+- Define `ResolvedCharacter` with selected component IDs, normalized values, resolved palette tokens, root seed, generator version, and style version.
+- Ensure a resolved character can be persisted and inspected without rerunning procedural selection.
+
+**Acceptance:** a resolved character is complete enough to reproduce composition without random decisions.
+
+### D3. Parts, anchors, and compatibility
+- Extract head, face, hair, torso/outfit, limbs, footwear, and accessory definitions from the approved hero.
+- Declare attachment slots, anchors, bounds, allowed poses/body profiles, and ordering relationships.
+- Add compatibility checks and deterministic ordering resolution.
+
+**Acceptance:** missing anchors, incompatible combinations, and ordering cycles fail with typed errors and useful diagnostics.
+
+### D4. Expressions
+- Implement neutral, happy, delighted, sad, angry, surprised, and sleepy presets.
+- Change controlled facial feature parameters without changing character identity.
+
+**Acceptance:** all seven expressions are visibly distinguishable at normal UI size and pass the reference sheet review.
+
+## 5. Slice E — Controlled procedural variation
+
+### E1. Seeded random streams
+- Implement a documented seeded PRNG.
+- Derive named independent streams for hair, outfit, accessories, and expression.
+- Prohibit ambient global randomness in generation modules.
+
+**Acceptance:** same seed and inputs reproduce the same resolved character; changing one category's candidate list does not reshuffle unrelated categories.
+
+### E2. Curated variation catalogue
+- Add a deliberately small number of compatible hair, outfit, and accessory definitions.
+- Define allowed combinations and palette compatibility.
+- Keep a known set of named fixtures and seeds.
+
+**Acceptance:** generated variants are valid, visually coherent, and not merely random combinations of incompatible parts.
+
+## 6. Slice F — Browser adapter and playground
+
+### F1. Browser raster adapter
+- Convert the shared scene/SVG representation to Canvas output.
+- Support explicit pixel dimensions, pixel ratio, background, and fit/padding options.
+- Keep Blob creation and browser download helpers outside the platform-neutral engine.
+
+**Acceptance:** same scene exports at multiple sizes; core modules have no DOM imports; errors are reported for unsupported output features.
+
+### F2. Playground
+- Show character preview and zoom.
+- Add controls for seed, expression, hair, outfit, palette, and accessory.
+- Add generate variation, reset fixture, layer visibility, and side-by-side comparison.
+- Show normalized spec and resolved choices.
+- Add copy JSON and export SVG/PNG.
+
+**Acceptance:** every playground operation calls the same public engine API available to external consumers; controls are labelled and keyboard accessible.
+
+## 7. Slice G — Release readiness
+
+- Add a concise quick-start that renders and exports a character without the playground.
+- Document schema/versioning and deterministic reproduction.
+- Run all tests and visual fixtures from a clean checkout.
+- Review the complete reference sheet and record final visual approval.
+- Verify no accidental dependency from core into UI/browser adapters.
+
+**Acceptance:** all Implementation Green criteria in the blueprint pass. The release is a reusable character-rendering slice, not a promise that future asset families are already implemented.
+
+## 8. Explicitly deferred
+
+- Creature, monster, item, weapon, potion, furniture, and environment generators
+- Isometric room composition
+- Full skeletal animation or timeline editor
+- WebGL/WebGPU
+- Published multi-package distribution
+- Node raster export
+- User scripting/plugin API
+
+Revisit deferred items only after the first character vertical slice is stable and used by at least one consuming game or prototype.
+
+## 9. Handoff checklist
+
+Before an implementation agent starts:
+- [ ] Confirm `IMPLEMENTATION_BLUEPRINT.md` and `ARCHITECTURE_REVIEW.md` are read.
+- [ ] Confirm the core/browser boundary and three-stage asset model are understood.
+- [ ] Start with Slice A only; do not implement the whole roadmap in one pass.
+- [ ] Report changed files, commands run, test results, and visual evidence.
+- [ ] Stop for review after the hero character art approval gate.
