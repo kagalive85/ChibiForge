@@ -26,6 +26,9 @@ const paletteRoles: readonly PaletteRole[] = [
   "eyeHighlight",
   "clothPrimary",
   "clothSecondary",
+  "capeBase",
+  "clothShadow",
+  "leatherBase",
   "accent",
   "shoe",
 ];
