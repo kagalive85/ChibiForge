@@ -169,10 +169,10 @@ function nodeBaseAttributes(node: SceneNode): string {
 }
 
 function pathData(node: Extract<SceneNode, { kind: "path" }>): string {
-  if (node.commands.length === 0) {
+  if (node.commands.length === 0 || node.commands[0]?.type !== "moveTo") {
     throw new SvgRenderError(
       "INVALID_SCENE",
-      `Path node "${node.id}" must contain at least one command.`,
+      `Path node "${node.id}" must begin with a moveTo command.`,
     );
   }
 
@@ -337,12 +337,34 @@ function validateGradients(
   return ids;
 }
 
-function validateNodeIds(nodes: readonly SceneNode[]): void {
+function validateRect(
+  value: { readonly x: number; readonly y: number; readonly width: number; readonly height: number },
+  label: string,
+): void {
+  for (const [name, coordinate] of Object.entries(value)) {
+    numberAttribute(coordinate);
+    if ((name === "width" || name === "height") && coordinate < 0) {
+      throw new SvgRenderError(
+        "INVALID_SCENE",
+        `${label} ${name} cannot be negative.`,
+      );
+    }
+  }
+}
+
+function validateNodeIds(
+  nodes: readonly SceneNode[],
+  gradientIds: ReadonlySet<string>,
+): void {
   const ids = new Set<string>();
 
   const visit = (items: readonly SceneNode[]) => {
     for (const node of items) {
       assertNonEmptyId(node.id, "Scene node");
+      assertNonEmptyId(node.layer.id, "Layer");
+      numberAttribute(node.layer.order);
+      transformAttribute(node.transform);
+      opacityAttribute(node.opacity);
 
       if (ids.has(node.id)) {
         throw new SvgRenderError(
@@ -353,8 +375,44 @@ function validateNodeIds(nodes: readonly SceneNode[]): void {
 
       ids.add(node.id);
 
-      if (node.kind === "group") {
-        visit(node.children);
+      switch (node.kind) {
+        case "group":
+          if (node.clip !== undefined) {
+            validateRect(node.clip, `Group "${node.id}" clip`);
+          }
+          visit(node.children);
+          break;
+        case "path":
+          pathData(node);
+          styleAttributes(node.style, gradientIds);
+          break;
+        case "ellipse":
+          numberAttribute(node.center.x);
+          numberAttribute(node.center.y);
+          numberAttribute(node.radiusX);
+          numberAttribute(node.radiusY);
+          if (node.radiusX < 0 || node.radiusY < 0) {
+            throw new SvgRenderError(
+              "INVALID_SCENE",
+              `Ellipse "${node.id}" radii cannot be negative.`,
+            );
+          }
+          styleAttributes(node.style, gradientIds);
+          break;
+        case "rounded-rect":
+          validateRect(node.rect, `Rounded rectangle "${node.id}"`);
+          numberAttribute(node.radius);
+          if (
+            node.radius < 0 ||
+            node.radius > Math.min(node.rect.width, node.rect.height) / 2
+          ) {
+            throw new SvgRenderError(
+              "INVALID_SCENE",
+              `Rounded rectangle "${node.id}" radius is outside its valid range.`,
+            );
+          }
+          styleAttributes(node.style, gradientIds);
+          break;
       }
     }
   };
@@ -475,7 +533,7 @@ export function renderCharacterSvg(
     a.id < b.id ? -1 : a.id > b.id ? 1 : 0,
   );
   const gradientIds = validateGradients(gradients);
-  validateNodeIds(scene.nodes);
+  validateNodeIds(scene.nodes, gradientIds);
 
   let bounds: Bounds | null;
 
