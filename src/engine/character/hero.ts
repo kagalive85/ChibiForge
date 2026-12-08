@@ -1,49 +1,11 @@
-import { createWayfinderAccessories } from "./accessories";
-import { createWayfinderBody } from "./body";
-import { createWayfinderOutfit } from "./outfit";
-import { createWayfinderHead } from "./head";
-import { createWayfinderHair } from "./hair";
-import { createWayfinderFace } from "./face";
-import { wayfinderPalette as palette, ellipse } from "./scene-builders";
-import { chibiClassicStyle } from "../style/chibi-classic";
+import { composeWayfinderCharacter } from "./composition";
 import type { CharacterScene } from "../scene/types";
 
 /**
- * The first hand-authored ChibiForge character: a friendly little wayfinder
- * with a blue travel cloak, warm scarf, oversized eyes, and a tiny satchel.
- * All geometry is authored in logical scene units and contains no browser APIs.
+ * The approved Wayfinder fixture, assembled from validated registered parts.
+ * Its component descriptors preserve the original node identities and layers.
  */
-export const wayfinderHero: CharacterScene = {
-  schemaVersion: 1,
-  styleId: chibiClassicStyle.id,
-  styleVersion: chibiClassicStyle.version,
-  nodes: [
-    ellipse(
-      "ground-shadow",
-      0,
-      "Ground shadow",
-      120,
-      244,
-      43,
-      8,
-      palette.hairBase,
-      0,
-      0.16,
-    ),
-
-    ...createWayfinderHead(),
-
-    ...createWayfinderOutfit(),
-
-    ...createWayfinderBody(),
-
-    ...createWayfinderFace("happy"),
-
-    ...createWayfinderHair(),
-
-    ...createWayfinderAccessories(),
-  ],
-};
+export const wayfinderHero: CharacterScene = composeWayfinderCharacter();
 
 export function createWayfinderHero(): CharacterScene {
   return wayfinderHero;
