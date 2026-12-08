@@ -62,8 +62,11 @@ function addRangeIssue(
 export function validateSemanticPalette(palette: SemanticPalette): void {
   const issues: StyleValidationIssue[] = [];
 
-  if (palette.id.trim().length === 0) {
-    issues.push({ path: "palette.id", message: "must not be empty" });
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(palette.id)) {
+    issues.push({
+      path: "palette.id",
+      message: "must be a lowercase kebab-case identifier",
+    });
   }
 
   for (const role of paletteRoles) {
