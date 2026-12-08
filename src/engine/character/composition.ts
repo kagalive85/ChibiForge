@@ -10,12 +10,7 @@ import type { CharacterScene, SceneNode } from "../scene/types";
 import { chibiClassicStyle } from "../style/chibi-classic";
 
 export type CharacterPartSlot =
-  | "body"
-  | "head"
-  | "face"
-  | "hair"
-  | "outfit"
-  | "accessory";
+  "body" | "head" | "face" | "hair" | "outfit" | "accessory";
 
 export type MirrorPolicy = "forbidden" | "opt-in";
 
@@ -30,9 +25,7 @@ export interface CharacterPartDefinition {
   readonly build: () => readonly SceneNode[];
 }
 
-export type CharacterPartRegistry = Readonly<
-  Record<string, CharacterPartDefinition>
->;
+export type CharacterPartRegistry = Readonly<Record<string, CharacterPartDefinition>>;
 
 export type CharacterCompositionIssueCode =
   | "unknown-part"
