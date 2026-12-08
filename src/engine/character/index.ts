@@ -1,3 +1,20 @@
+export {
+  CharacterCompositionError,
+  composeWayfinderCharacter,
+  defaultWayfinderPartIds,
+  resolveCharacterPartOrder,
+  validateCharacterPartSelection,
+  wayfinderComponentRegistry,
+} from "./composition";
+export type {
+  CharacterCompositionIssue,
+  CharacterCompositionIssueCode,
+  CharacterPartDefinition,
+  CharacterPartRegistry,
+  CharacterPartSlot,
+  MirrorPolicy,
+  WayfinderPartId,
+} from "./composition";
 export { createWayfinderAccessories } from "./accessories";
 export { createWayfinderBody } from "./body";
 export { createWayfinderOutfit } from "./outfit";
