@@ -21,7 +21,7 @@
 - [x] Core coordinate, transform, bounds, and numeric serialization utilities
 - [x] Renderer-neutral scene graph, bounds, deterministic layer ordering, and traversal
 - [x] Shared style tokens and initial chibi-classic profile
-- [x] Deterministic SVG renderer
+- [x] Deterministic SVG renderer with strict scene validation
 - [ ] Browser raster adapter for PNG export
 - [x] Core geometry, scene, style, and SVG renderer unit tests
 - [x] Fixed Wayfinder scene fixture and deterministic SVG output tests
