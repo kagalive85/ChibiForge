@@ -27,7 +27,7 @@ describe("Wayfinder hero fixture", () => {
 
     expect(first).toBe(second);
     expect(first).toContain("<svg");
-    expect(first).toContain("Gentle smile");
+    expect(first).toContain("cf-node-73-6d-69-6c-65");
     expect(first).toContain("cf-node-");
   });
 });
