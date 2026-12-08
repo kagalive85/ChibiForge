@@ -1,3 +1,5 @@
+import { transformPoint, translation, type Point } from "../core/geometry";
+import { attachSceneNodesAtAnchor } from "./attachments";
 import { createWayfinderAccessories } from "./accessories";
 import { wayfinderAnchors, type WayfinderAnchorId } from "./anchors";
 import { createWayfinderBody } from "./body";
@@ -14,6 +16,13 @@ export type CharacterPartSlot =
 
 export type MirrorPolicy = "forbidden" | "opt-in";
 
+export interface CharacterPartAttachment {
+  /** Position of the attach point in the component's local coordinate frame. */
+  readonly sourceAnchor: Point;
+  /** Semantic anchor supplied by an already-required component. */
+  readonly targetAnchor: WayfinderAnchorId;
+}
+
 export interface CharacterPartDefinition {
   readonly id: string;
   readonly slot: CharacterPartSlot;
@@ -21,6 +30,10 @@ export interface CharacterPartDefinition {
   readonly incompatibleWith?: readonly string[];
   readonly requiresAnchors: readonly WayfinderAnchorId[];
   readonly providesAnchors: readonly WayfinderAnchorId[];
+  /** Anchor coordinates in the component's authored frame, when overridden. */
+  readonly anchorPositions?: Partial<Record<WayfinderAnchorId, Point>>;
+  /** Optional translation attachment for a component authored in local space. */
+  readonly attachment?: CharacterPartAttachment;
   readonly mirrorPolicy: MirrorPolicy;
   readonly build: () => readonly SceneNode[];
 }
@@ -35,6 +48,9 @@ export type CharacterCompositionIssueCode =
   | "incompatible-part"
   | "missing-anchor"
   | "duplicate-anchor-provider"
+  | "missing-local-anchor"
+  | "invalid-anchor-position"
+  | "invalid-attachment"
   | "ordering-cycle";
 
 export interface CharacterCompositionIssue {
@@ -290,7 +306,8 @@ export function validateCharacterPartSelection(
     }
 
     for (const anchorId of definition.requiresAnchors) {
-      if (!anchorOwners.has(anchorId)) {
+      const anchorOwner = anchorOwners.get(anchorId);
+      if (!anchorOwner) {
         issues.push({
           code: "missing-anchor",
           partId: definition.id,
@@ -303,6 +320,79 @@ export function validateCharacterPartSelection(
           partId: definition.id,
           anchorId,
           message: `Anchor "${anchorId}" is not defined in the Wayfinder anchor registry.`,
+        });
+      } else if (
+        anchorOwner !== definition.id &&
+        !definition.requiresParts.includes(anchorOwner)
+      ) {
+        issues.push({
+          code: "missing-part",
+          partId: definition.id,
+          relatedPartId: anchorOwner,
+          anchorId,
+          message: `Part "${definition.id}" must require "${anchorOwner}" so anchor "${anchorId}" is available before attachment.`,
+        });
+      }
+    }
+
+    if (definition.attachment) {
+      const { sourceAnchor, targetAnchor } = definition.attachment;
+      if (!definition.requiresAnchors.includes(targetAnchor)) {
+        issues.push({
+          code: "invalid-attachment",
+          partId: definition.id,
+          anchorId: targetAnchor,
+          message: `Part "${definition.id}" must list attachment target "${targetAnchor}" in requiresAnchors.`,
+        });
+      }
+
+      if (
+        !Number.isFinite(sourceAnchor.x) ||
+        !Number.isFinite(sourceAnchor.y)
+      ) {
+        issues.push({
+          code: "invalid-attachment",
+          partId: definition.id,
+          anchorId: targetAnchor,
+          message: `Part "${definition.id}" has a non-finite source attachment point.`,
+        });
+      }
+
+      for (const anchorId of definition.providesAnchors) {
+        const localPoint = definition.anchorPositions?.[anchorId];
+        if (!localPoint) {
+          issues.push({
+            code: "missing-local-anchor",
+            partId: definition.id,
+            anchorId,
+            message: `Attached part "${definition.id}" must define local coordinates for provided anchor "${anchorId}".`,
+          });
+        } else if (
+          !Number.isFinite(localPoint.x) ||
+          !Number.isFinite(localPoint.y)
+        ) {
+          issues.push({
+            code: "invalid-anchor-position",
+            partId: definition.id,
+            anchorId,
+            message: `Part "${definition.id}" has invalid local coordinates for anchor "${anchorId}".`,
+          });
+        }
+      }
+    }
+
+    for (const [anchorId, anchorPoint] of Object.entries(
+      definition.anchorPositions ?? {},
+    ) as [WayfinderAnchorId, Point][]) {
+      if (
+        !Number.isFinite(anchorPoint.x) ||
+        !Number.isFinite(anchorPoint.y)
+      ) {
+        issues.push({
+          code: "invalid-anchor-position",
+          partId: definition.id,
+          anchorId,
+          message: `Part "${definition.id}" has invalid coordinates for anchor "${anchorId}".`,
         });
       }
     }
@@ -341,7 +431,61 @@ export function composeWayfinderCharacter(
   registry: CharacterPartRegistry = wayfinderComponentRegistry,
 ): CharacterScene {
   const orderedParts = resolveCharacterPartOrder(selectedIds, registry);
-  const nodes = orderedParts.flatMap((part) => [...part.build()]);
+  const nodes: SceneNode[] = [];
+  const resolvedAnchors = new Map<WayfinderAnchorId, Point>();
+
+  for (const part of orderedParts) {
+    let partNodes = part.build();
+    let offset: ReturnType<typeof translation> | undefined;
+
+    if (part.attachment) {
+      const targetPoint = resolvedAnchors.get(part.attachment.targetAnchor);
+      if (!targetPoint) {
+        throw new CharacterCompositionError([
+          {
+            code: "missing-anchor",
+            partId: part.id,
+            anchorId: part.attachment.targetAnchor,
+            message: `Part "${part.id}" cannot attach because anchor "${part.attachment.targetAnchor}" has not been resolved.`,
+          },
+        ]);
+      }
+
+      offset = translation(
+        targetPoint.x - part.attachment.sourceAnchor.x,
+        targetPoint.y - part.attachment.sourceAnchor.y,
+      );
+      partNodes = attachSceneNodesAtAnchor(
+        partNodes,
+        part.attachment.sourceAnchor,
+        targetPoint,
+      );
+    }
+
+    nodes.push(...partNodes);
+
+    for (const anchorId of part.providesAnchors) {
+      const authoredPoint =
+        part.anchorPositions?.[anchorId] ??
+        (part.attachment ? undefined : wayfinderAnchors[anchorId]);
+
+      if (!authoredPoint) {
+        throw new CharacterCompositionError([
+          {
+            code: "missing-local-anchor",
+            partId: part.id,
+            anchorId,
+            message: `Part "${part.id}" cannot publish anchor "${anchorId}" because its local coordinates are missing.`,
+          },
+        ]);
+      }
+
+      resolvedAnchors.set(
+        anchorId,
+        offset ? transformPoint(authoredPoint, offset) : authoredPoint,
+      );
+    }
+  }
 
   return {
     schemaVersion: 1,
