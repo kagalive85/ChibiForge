@@ -151,10 +151,11 @@ The initial Vite/React/TypeScript shell, scripts, lint/format configuration, smo
 
 ### F1. Browser raster adapter
 
-**Status:** Initial Canvas-based 2× PNG export implemented; cross-browser validation pending
+**Status:** Initial Canvas-based 2× PNG export implemented; scale validation and engine-boundary tests pass; cross-browser validation pending
 - Convert the shared scene/SVG representation to Canvas output.
 - Support explicit pixel dimensions, pixel ratio, background, and fit/padding options.
 - Keep Blob creation and browser download helpers outside the platform-neutral engine.
+- Guard the engine boundary with a test that rejects React and browser globals in production engine modules.
 
 **Acceptance:** same scene exports at multiple sizes; core modules have no DOM imports; errors are reported for unsupported output features.
 
