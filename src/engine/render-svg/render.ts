@@ -426,14 +426,19 @@ function resolveFrame(
     height,
   };
 
-  const outputWidth =
-    (options.width ?? options.height)
-      ? (options.width ?? (options.height! * width) / height)
-      : width;
-  const outputHeight =
-    (options.height ?? options.width)
-      ? (options.height ?? (options.width! * height) / width)
-      : height;
+  let outputWidth = width;
+  let outputHeight = height;
+
+  if (options.width !== undefined && options.height !== undefined) {
+    outputWidth = options.width;
+    outputHeight = options.height;
+  } else if (options.width !== undefined) {
+    outputWidth = options.width;
+    outputHeight = (options.width * height) / width;
+  } else if (options.height !== undefined) {
+    outputHeight = options.height;
+    outputWidth = (options.height * width) / height;
+  }
 
   if (
     !Number.isFinite(outputWidth) ||
