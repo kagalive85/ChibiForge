@@ -14,6 +14,9 @@ describe("chibi-classic style profile", () => {
     expect(chibiClassicStyle.id).toBe("chibi-classic");
     expect(chibiClassicStyle.version).toBe(1);
     expect(chibiClassicStyle.detailDensity).toBe("restrained");
+    expect(chibiClassicStyle.palette.roles.capeBase).toBe("#668BAE");
+    expect(chibiClassicStyle.palette.roles.clothShadow).toBe("#B79A78");
+    expect(chibiClassicStyle.palette.roles.leatherBase).toBe("#9A7058");
   });
 
   it("is available through the style registry", () => {
