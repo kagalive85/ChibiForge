@@ -8,9 +8,9 @@ The goal is not to replace every art discipline with arbitrary geometry. The goa
 
 ## Project status
 
-**Phase:** Architecture review complete; implementation design refinement  
+**Phase:** Architecture review complete; implementation planning ready  
 **Implementation status:** Not started  
-**Current milestone:** Incorporate review resolutions and prepare implementation task breakdown.
+**Current milestone:** Final implementation approval, then scaffold and hero-character vertical slice.
 
 ## Design principles
 
@@ -23,21 +23,9 @@ The goal is not to replace every art discipline with arbitrary geometry. The goa
 7. **Engine independence.** Core generation should not depend on any one game or runtime.
 8. **Visual quality is testable.** Maintain reference renders and regression checks alongside code.
 
-## Initial scope
-
-- Rendering primitives and a consistent stroke/fill system
-- Palette, shape, outline, shading, and highlight tokens
-- Layered chibi character construction
-- Facial expressions and modular appearance components
-- A deterministic character configuration format
-- Static rendering and PNG/SVG export
-- A browser-based visual playground for inspecting outputs
-
-Later domains include creatures, equipment, consumables, props, environments, and animation.
-
 ## Technology direction
 
-The first slice uses TypeScript, Vite, React for the playground, a renderer-neutral typed scene graph, SVG serialization, a separate browser Canvas adapter for PNG export, Zod for boundary validation, and Vitest for tests. The engine core remains independent of React and browser APIs. GPU backends and separately published packages are deferred.
+The first slice uses TypeScript, Vite, React for the playground, a renderer-neutral typed scene graph, deterministic SVG serialization, a separate browser Canvas adapter for PNG export, Zod for boundary validation, and Vitest for tests. Core generation remains independent of React and browser APIs. GPU backends and separately published packages are deferred.
 
 ## Documentation
 
@@ -46,6 +34,7 @@ The first slice uses TypeScript, Vite, React for the playground, a renderer-neut
 - [Architecture](docs/ARCHITECTURE.md)
 - [Architecture review and decision log](docs/ARCHITECTURE_REVIEW.md)
 - [Implementation blueprint](docs/IMPLEMENTATION_BLUEPRINT.md)
+- [Implementation task breakdown](docs/IMPLEMENTATION_TASKS.md)
 - [Roadmap](docs/ROADMAP.md)
 
 ## Non-goals for the first milestone
