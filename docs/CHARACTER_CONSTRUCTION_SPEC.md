@@ -1,6 +1,6 @@
 # Character Construction Specification
 
-**Status:** First construction contract established from the approved Wayfinder  
+**Status:** First construction contract established; semantic anchors and expression-driven face layer implemented  
 **Reference fixture:** `src/engine/character/hero.ts`  
 **Anchor registry:** `src/engine/character/anchors.ts`  
 **Style baseline:** `chibi-classic` v1
@@ -70,19 +70,22 @@ Keep the first extraction visually identical to the fixed Wayfinder. Do not comb
 
 ## 6. Face and expression contract
 
-Face identity and expression must be separate concerns. The face assembly owns stable feature placement; an expression preset changes only the controlled feature parameters and/or feature geometry needed for the expression.
+Face identity and expression are separate concerns. The face assembly owns stable feature placement; an expression preset changes only controlled feature parameters and/or feature geometry. The first implementation lives in `src/engine/character/face.ts` and is exposed through `createWayfinderFace()`.
 
-The initial expression set remains: neutral, happy, delighted, sad, angry, surprised and sleepy. Each preset must remain readable at normal UI size and preserve the approved eye style and facial spacing.
+The initial seven expression profiles are implemented: neutral, happy, delighted, sad, angry, surprised and sleepy. The face builder preserves stable feature IDs and the approved eye anchor positions. It varies eye openness, iris offset, brow shape, mouth geometry and blush intensity. The fixed Wayfinder fixture uses the `happy` profile to preserve its approved expression.
+
+This is the first expression pass, not final visual sign-off for all seven faces. The reference sheet and visual review still need to confirm readability at normal UI size before the expression system is considered complete.
 
 ## 7. Extraction sequence
 
 1. Record and test the Wayfinder anchor registry.
 2. Extract the head and face coordinate frame without changing the rendered fixture.
-3. Extract face features into reusable definitions and add expression presets.
-4. Extract hair as a bounded set of compatible silhouette/fringe definitions.
-5. Extract body and outfit layers, retaining explicit occlusion relationships.
-6. Extract accessory slots and compatibility constraints.
-7. Add a small curated variation set only after each extracted group has a stable visual review.
+3. [x] Extract face features into a reusable builder and implement the seven named expression profiles.
+4. Visually review the expression set and refine the profiles while preserving the approved happy fixture.
+5. Extract hair as a bounded set of compatible silhouette/fringe definitions.
+6. Extract body and outfit layers, retaining explicit occlusion relationships.
+7. Extract accessory slots and compatibility constraints.
+8. Add a small curated variation set only after each extracted group has a stable visual review.
 
 ## 8. Acceptance criteria
 
