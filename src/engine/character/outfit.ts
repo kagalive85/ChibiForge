@@ -1,9 +1,4 @@
-import {
-  line,
-  path,
-  roundedRect,
-  wayfinderPalette as palette,
-} from "./scene-builders";
+import { line, path, roundedRect, wayfinderPalette as palette } from "./scene-builders";
 import type { SceneNode } from "../scene/types";
 
 /** Fixed Wayfinder clothing geometry; draw order matches the approved fixture. */
@@ -246,18 +241,7 @@ export function createWayfinderOutfit(): readonly SceneNode[] {
       palette.clothSecondary,
       2,
     ),
-    roundedRect(
-      "waist-belt",
-      62,
-      "Waist belt",
-      82,
-      190,
-      76,
-      9,
-      4,
-      palette.shoe,
-      2.5,
-    ),
+    roundedRect("waist-belt", 62, "Waist belt", 82, 190, 76, 9, 4, palette.shoe, 2.5),
     roundedRect(
       "belt-buckle",
       63,
