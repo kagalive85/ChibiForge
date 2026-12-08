@@ -9,7 +9,7 @@ The goal is not to replace every art discipline with arbitrary geometry. The goa
 ## Project status
 
 **Phase:** First reusable chibi character vertical slice underway  
-**Implementation status:** Engine core, approved Wayfinder visual fixture, live multi-scale preview, SVG export, 2× PNG export, and initial semantic anchor registry implemented  
+**Implementation status:** Engine core, approved Wayfinder visual fixture, live multi-scale preview, SVG/2× PNG export, semantic anchors, and seven-profile expression-driven face builder implemented  
 **Current milestone:** Extract modular character parts while preserving the approved Wayfinder appearance
 
 ## Development setup
@@ -31,9 +31,10 @@ npm run typecheck
 npm test
 npm run build
 npm run export:wayfinder
+npm run export:expressions
 ```
 
-The repository contains the initial application shell, committed npm lockfile, renderer-neutral geometry and scene graph, validated `chibi-classic` style profile, deterministic SVG renderer, and the first hand-authored Wayfinder character. The studio renders the character live, offers thumbnail/UI/detail inspection scales, and exports the generated SVG and high-density PNG through a separate browser adapter. Scene serialization rejects invalid layer metadata, malformed clipping rectangles, unsupported path starts, and non-finite geometry. GitHub Actions has passed formatting, lint, typecheck, unit tests, and production build for the previous engine and studio integration; the newly added anchor work is awaiting its CI run.
+The repository contains the initial application shell, committed npm lockfile, renderer-neutral geometry and scene graph, validated `chibi-classic` style profile, deterministic SVG renderer, and the first hand-authored Wayfinder character. The studio renders the character live, offers thumbnail/UI/detail inspection scales, and exports the generated SVG and high-density PNG through a separate browser adapter. The character API also exposes semantic Wayfinder anchors and a reusable face builder with seven named expression profiles. CI exports each expression as a separate SVG fixture for review. Scene serialization rejects invalid layer metadata, malformed clipping rectangles, unsupported path starts, and non-finite geometry. GitHub Actions has passed formatting, lint, typecheck, unit tests, and production build for the previous engine and studio integration; the newly added anchor work is awaiting its CI run.
 
 ## Design principles
 
@@ -59,6 +60,7 @@ The current slice uses TypeScript, Vite, React for the playground, a renderer-ne
 - [Engine usage and current API](docs/ENGINE_USAGE.md)
 - [Wayfinder visual review](docs/VISUAL_REVIEW.md)
 - [Character construction specification](docs/CHARACTER_CONSTRUCTION_SPEC.md)
+- [Expression fixture export](scripts/export-expressions.mjs)
 - [Implementation blueprint](docs/IMPLEMENTATION_BLUEPRINT.md)
 - [Implementation task breakdown](docs/IMPLEMENTATION_TASKS.md)
 - [Roadmap](docs/ROADMAP.md)
