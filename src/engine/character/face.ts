@@ -113,7 +113,7 @@ function ellipse(
 ): EllipseNode {
   const style: ShapeStyle = {
     fill: solid(fill),
-    ...(strokeWidth > 0 ? { stroke: outline(strokeWidth) } : {}),
+    stroke: outline(strokeWidth),
   };
   return {
     kind: "ellipse",
