@@ -151,6 +151,74 @@ describe("deterministic SVG renderer", () => {
     expect(svg).toContain('width="200" height="390.9091"');
   });
 
+  it("rejects invalid layers, clips, and non-finite geometry", () => {
+    expect(() =>
+      renderCharacterSvg({
+        ...baseScene,
+        nodes: [
+          {
+            ...baseScene.nodes[0]!,
+            layer: { id: "", order: 1 },
+          },
+        ],
+      }),
+    ).toThrow(/Layer IDs cannot be empty/);
+
+    expect(() =>
+      renderCharacterSvg({
+        ...baseScene,
+        nodes: [
+          {
+            kind: "group",
+            id: "bad-clip",
+            layer: { id: "group", order: 0 },
+            clip: { x: 0, y: 0, width: -1, height: 10 },
+            children: [
+              {
+                kind: "ellipse",
+                id: "inside",
+                layer: { id: "inside", order: 0 },
+                center: { x: 0, y: 0 },
+                radiusX: 2,
+                radiusY: 2,
+              },
+            ],
+          },
+        ],
+      }),
+    ).toThrow(/width cannot be negative/);
+
+    expect(() =>
+      renderCharacterSvg({
+        ...baseScene,
+        nodes: [
+          {
+            kind: "ellipse",
+            id: "bad-center",
+            layer: { id: "bad", order: 0 },
+            center: { x: Number.NaN, y: 0 },
+            radiusX: 2,
+            radiusY: 2,
+          },
+        ],
+      }),
+    ).toThrow(/finite number/);
+
+    expect(() =>
+      renderCharacterSvg({
+        ...baseScene,
+        nodes: [
+          {
+            kind: "path",
+            id: "bad-start",
+            layer: { id: "path", order: 0 },
+            commands: [{ type: "lineTo", x: 2, y: 2 }],
+          },
+        ],
+      }),
+    ).toThrow(/begin with a moveTo/);
+  });
+
   it("rejects empty scenes, duplicate IDs, and missing gradients", () => {
     expect(() => renderCharacterSvg({ ...baseScene, nodes: [] })).toThrow(
       SvgRenderError,
