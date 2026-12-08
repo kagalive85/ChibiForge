@@ -1,22 +1,24 @@
+import { CharacterPreview } from "./components";
+
 const milestones = [
   {
     number: "01",
     title: "Rendering foundation",
-    description: "Scene graph, geometry primitives, and deterministic SVG output.",
-    state: "In progress",
+    description: "Geometry, scene graph, style tokens, and deterministic SVG output.",
+    state: "Complete",
   },
   {
     number: "02",
     title: "Hero character",
     description:
-      "One carefully art-directed chibi character, built entirely from code.",
-    state: "Next",
+      "The first fully code-authored chibi character, ready for visual review and refinement.",
+    state: "In progress",
   },
   {
     number: "03",
     title: "Controlled variation",
-    description: "Reusable parts, compatible combinations, and reproducible seeds.",
-    state: "Planned",
+    description: "Reusable parts, compatible combinations, expressions, and reproducible seeds.",
+    state: "Next",
   },
 ] as const;
 
@@ -32,7 +34,7 @@ export default function App() {
         </a>
         <span className="status-pill">
           <span className="status-dot" />
-          Architecture approved
+          First character online
         </span>
       </header>
 
@@ -52,20 +54,17 @@ export default function App() {
             <span>DETERMINISTIC</span>
             <span>STYLE-LED</span>
           </div>
+          <div className="hero-proof">
+            <span className="proof-mark">✓</span>
+            <span>One character. Every shape drawn by the engine.</span>
+          </div>
         </div>
 
-        <div className="preview-panel" aria-label="Character preview placeholder">
+        <div className="preview-panel">
           <div className="preview-grid" aria-hidden="true" />
           <div className="preview-orbit orbit-one" aria-hidden="true" />
           <div className="preview-orbit orbit-two" aria-hidden="true" />
-          <div className="preview-core" aria-hidden="true">
-            <span>CF</span>
-          </div>
-          <div className="preview-caption">
-            <span className="preview-caption-label">WORKSHOP STATUS</span>
-            <strong>Foundations first.</strong>
-            <span>Character renderer not yet implemented</span>
-          </div>
+          <CharacterPreview />
         </div>
       </section>
 
@@ -75,7 +74,7 @@ export default function App() {
             <p className="eyebrow">The build sequence</p>
             <h2 id="milestones-title">From geometry to character.</h2>
           </div>
-          <span className="section-index">CHIBIFORGE / 0.1</span>
+          <span className="section-index">CHIBIFORGE / 0.2</span>
         </div>
 
         <div className="milestone-grid">
@@ -86,7 +85,13 @@ export default function App() {
                 <h3>{milestone.title}</h3>
                 <p>{milestone.description}</p>
               </div>
-              <span className="milestone-state">{milestone.state}</span>
+              <span
+                className={`milestone-state milestone-state--${milestone.state
+                  .toLowerCase()
+                  .replaceAll(" ", "-")}`}
+              >
+                {milestone.state}
+              </span>
             </article>
           ))}
         </div>
