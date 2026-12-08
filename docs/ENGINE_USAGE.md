@@ -55,23 +55,29 @@ It writes `artifacts/wayfinder.svg` from the committed Wayfinder scene and rende
 
 ## 4. Build the Wayfinder face with an expression
 
-The character API exposes reusable head, hair, accessory and face layers. `createWayfinderHead()` builds the fixed head silhouette and ears; `createWayfinderHair()` builds the approved asymmetric hairstyle; `createWayfinderFace()` builds the changeable facial features. The fixed Wayfinder uses the `happy` profile, which preserves the approved reference expression. The body and outfit constructors preserve the reference geometry and original layer IDs/draw order; the satchel is a separate anchored accessory layer. Its satchel is a separate anchored accessory layer, available through `createWayfinderAccessories()`.
+The character API exposes reusable head, hair, body, outfit, accessory and face layers. `createWayfinderHead()` builds the fixed head silhouette and ears; `createWayfinderHair()` builds the approved asymmetric hairstyle; `createWayfinderBody()` builds the trousers, hands and neck; `createWayfinderOutfit()` builds the cloak, sleeves, tunic, belt, scarf and footwear; and `createWayfinderAccessories()` builds the satchel from its semantic anchor. These builders retain the approved reference node IDs and draw-order values. `createWayfinderFace()` builds the changeable facial features. The fixed Wayfinder uses the `happy` profile, which preserves the approved reference expression.
 
 ```ts
 import {
+  createWayfinderAccessories,
+  createWayfinderBody,
   createWayfinderFace,
   createWayfinderHair,
   createWayfinderHead,
+  createWayfinderOutfit,
   type FaceExpression,
 } from "./engine";
 
 const expression: FaceExpression = "surprised";
 const head = createWayfinderHead();
 const hair = createWayfinderHair();
+const body = createWayfinderBody();
+const outfit = createWayfinderOutfit();
+const accessories = createWayfinderAccessories();
 const facialFeatures = createWayfinderFace(expression);
 ```
 
-The supported profiles are `neutral`, `happy`, `delighted`, `sad`, `angry`, `surprised`, and `sleepy`. Feature IDs and eye anchor positions remain stable across expressions. The current profiles are an initial implementation; inspect the generated reference fixtures before treating the expression set as visually final.
+The supported profiles are `neutral`, `happy`, `delighted`, `sad`, `angry`, `surprised`, and `sleepy`. Feature IDs and eye anchor positions remain stable across expressions. The studio includes a live expression selector with `happy` as its default. SVG and PNG export use the currently selected expression. The latest expression sheet has been internally reviewed for differentiation; owner visual sign-off is still pending.
 
 Generate all seven complete-character SVG fixtures with:
 
