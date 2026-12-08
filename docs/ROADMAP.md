@@ -26,7 +26,9 @@
 - [ ] Cross-browser raster export review and output tests
 - [x] Core geometry, scene, style, SVG renderer, and engine-boundary unit tests
 - [x] Fixed Wayfinder scene fixture and deterministic SVG output tests
+- [x] Reproducible SVG export command and CI artifact
 - [x] Studio inspection controls for thumbnail, normal UI, and enlarged sizes
+- [x] Preliminary internal visual QA at all three sizes
 - [ ] Human art review and approval at all three sizes
 
 ## Phase 2 — Chibi character vertical slice
