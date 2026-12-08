@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { getSceneBounds } from "../scene/bounds";
 import { chibiClassicStyle } from "../style/chibi-classic";
@@ -36,6 +37,15 @@ describe("Wayfinder hero fixture", () => {
       const color = serializedColor.slice(9, -1);
       expect(paletteColors.has(color)).toBe(true);
     }
+  });
+
+  it("preserves the approved pre-extraction SVG byte-for-byte", () => {
+    const svg = renderCharacterSvg(createWayfinderHero());
+    const digest = createHash("sha256").update(svg).digest("hex");
+
+    expect(digest).toBe(
+      "a23a89982013f497040f954230bf58deb096997266409b5e2508491007698e6e",
+    );
   });
 
   it("renders to deterministic SVG from the shared scene", () => {
