@@ -1,3 +1,4 @@
+export { attachSceneNodesAtAnchor } from "./attachments";
 export {
   CharacterCompositionError,
   composeWayfinderCharacter,
