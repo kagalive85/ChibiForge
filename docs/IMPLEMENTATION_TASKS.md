@@ -9,7 +9,7 @@ This document is the dependency-ordered implementation plan authorized by Implem
 
 ## 0. Current progress
 
-The initial Vite/React/TypeScript shell, renderer-neutral engine, deterministic SVG renderer, Wayfinder scene, browser preview and exports are committed. The owner has approved the Wayfinder visual direction. The semantic anchor registry, reusable head/hair/face layers, and anchored satchel accessory extraction are committed with focused tests. A verifiable workflow result for the latest commits was not available during this update; treat the latest changes as awaiting CI confirmation. CI uses `npm ci` against the committed lockfile.
+The initial Vite/React/TypeScript shell, renderer-neutral engine, deterministic SVG renderer, Wayfinder scene, browser preview and exports are committed. The owner has approved the Wayfinder visual direction. The semantic anchor registry, reusable head/hair/face/body/outfit layers, and anchored satchel accessory extraction are committed with focused tests. A verifiable workflow result for the latest commits was not available during this update; treat the latest changes as awaiting CI confirmation. CI uses `npm ci` against the committed lockfile.
 
 ## 0. Delivery rules
 
@@ -126,7 +126,10 @@ The initial Vite/React/TypeScript shell, renderer-neutral engine, deterministic 
 - [x] Extract the first face feature builder and seven expression profiles.
 - [x] Extract the approved Wayfinder hairstyle as a reusable, asymmetric scene layer.
 - [x] Extract the head silhouette, ears and lower-face shading into a reusable head layer.
-- [x] Extract the fixed satchel accessory layer and position it from the satchelCenter anchor.\n- [ ] Extract torso/outfit, limbs, and footwear from the approved hero.\n- [ ] Define additional accessory slots and compatibility rules.
+- [x] Extract the body foundation (trousers, hands and neck) from the approved hero.
+- [x] Extract outfit layers (cloak, sleeves, tunic, belt, scarf and footwear) with original layer ordering.
+- [x] Extract the fixed satchel accessory layer and position it from the satchelCenter anchor.
+- [ ] Define additional accessory slots and compatibility rules.
 - [ ] Declare component attachment slots, bounds, allowed poses/body profiles, and ordering relationships.
 - [ ] Add compatibility checks and deterministic ordering resolution.
 
