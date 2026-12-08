@@ -53,7 +53,7 @@ describe("Wayfinder face construction", () => {
     expect(new Set(profiles).size).toBe(7);
   });
 
-  it("changes only the mouth geometry for the neutral, smile, frown and open-mouth groups", () => {
+  it("provides distinct mouth geometry for neutral, smile, frown and open-mouth groups", () => {
     const mouthFor = (expression: FaceExpression) =>
       createWayfinderFace(expression).find((node) => node.id === "smile");
 
