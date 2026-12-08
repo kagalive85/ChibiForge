@@ -119,7 +119,9 @@ Component definitions declare required attachment slots, provided anchors, compa
 
 Missing anchors, incompatible combinations, and ordering cycles are actionable errors. A default chibi draw-order profile may provide sensible conventions, but ordering is not hard-coded as a universal rule for all future asset families.
 
-The approved Wayfinder's first semantic anchor registry is implemented in `src/engine/character/anchors.ts`. It is a reference-coordinate map, not yet a complete component attachment/composition engine. See [CHARACTER_CONSTRUCTION_SPEC.md](CHARACTER_CONSTRUCTION_SPEC.md) for the current extraction sequence and acceptance criteria.
+The approved Wayfinder now has an initial fixed component registry and composer in `src/engine/character/composition.ts`. The six registered parts declare slots, required parts, required/provided semantic anchors, optional incompatibilities, and mirror policy metadata. Validation reports unknown or duplicate selections, duplicate slots/providers, missing parts/anchors, explicit incompatibilities, and dependency cycles as typed issues. Composition resolves required-part dependencies deterministically and sorts the resulting renderer-neutral nodes by their existing numeric `layer.order`.
+
+This first pass validates anchor requirements but does not yet calculate anchor-to-anchor transforms: the extracted builders still author geometry in the approved Wayfinder's shared logical coordinate frame. Local component bounds, transform-based attachment, body/pose profiles, and semantic occlusion constraints remain future composition work. See [CHARACTER_CONSTRUCTION_SPEC.md](CHARACTER_CONSTRUCTION_SPEC.md) for the current contract and remaining acceptance criteria.
 
 ## 9. Coordinate and scene conventions
 
@@ -141,7 +143,7 @@ Renderer capabilities must be explicit. Unsupported effects return a typed error
 - Unit tests for PRNG repeatability and stream independence
 - Schema validation and migration tests
 - Geometry, transforms, and bounds tests
-- Component compatibility, anchors, and ordering-cycle tests
+- Component compatibility, anchor-provider, deterministic dependency-order and ordering-cycle tests
 - Stable SVG serialization and output-bound tests
 - Browser raster export tests at multiple dimensions
 - Fixed visual fixtures reviewed at thumbnail, normal UI, and enlarged sizes
