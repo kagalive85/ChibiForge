@@ -1,9 +1,9 @@
 # ChibiForge Architecture
 
-**Status:** Reviewed architecture baseline  
-**Implementation:** Not started  
+**Status:** Reviewed architecture baseline; first renderer and character fixture implemented  
+**Implementation:** Rendering foundation complete; reusable character construction underway  
 **Review record:** [ARCHITECTURE_REVIEW.md](ARCHITECTURE_REVIEW.md)  
-**Detailed contracts:** [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md)
+**Detailed contracts:** [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md) · [CHARACTER_CONSTRUCTION_SPEC.md](CHARACTER_CONSTRUCTION_SPEC.md)
 
 ## 1. Architectural objective
 
@@ -118,6 +118,8 @@ The diagram is conceptual: shared types may be imported by multiple modules, but
 Component definitions declare required attachment slots, provided anchors, compatible body/pose profiles, bounds, mirror permission, and ordering relationships. The composer resolves draw order deterministically.
 
 Missing anchors, incompatible combinations, and ordering cycles are actionable errors. A default chibi draw-order profile may provide sensible conventions, but ordering is not hard-coded as a universal rule for all future asset families.
+
+The approved Wayfinder's first semantic anchor registry is implemented in `src/engine/character/anchors.ts`. It is a reference-coordinate map, not yet a complete component attachment/composition engine. See [CHARACTER_CONSTRUCTION_SPEC.md](CHARACTER_CONSTRUCTION_SPEC.md) for the current extraction sequence and acceptance criteria.
 
 ## 9. Coordinate and scene conventions
 
