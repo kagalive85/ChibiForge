@@ -36,11 +36,7 @@ describe("scene ordering", () => {
       "a-face",
       "z-face",
     ]);
-    expect(nodes.map((node) => node.id)).toEqual([
-      "z-face",
-      "body",
-      "a-face",
-    ]);
+    expect(nodes.map((node) => node.id)).toEqual(["z-face", "body", "a-face"]);
   });
 
   it("sorts children recursively without flattening group structure", () => {
