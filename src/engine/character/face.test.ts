@@ -47,6 +47,17 @@ describe("Wayfinder face construction", () => {
     }
   });
 
+  it("preserves the approved brow order for happy while revealing variant brows", () => {
+    const browOrders = (expression: FaceExpression) =>
+      createWayfinderFace(expression)
+        .filter((node) => node.id === "left-brow" || node.id === "right-brow")
+        .map((node) => node.layer.order);
+
+    expect(browOrders("happy")).toEqual([110, 111]);
+    expect(browOrders("angry")).toEqual([124, 125]);
+    expect(browOrders("sad")).toEqual([124, 125]);
+  });
+
   it("provides seven distinct expression profiles", () => {
     const profiles = expressions.map((expression) =>
       JSON.stringify(getExpressionProfile(expression)),
