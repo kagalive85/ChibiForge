@@ -401,7 +401,6 @@ export const wayfinderHero: CharacterScene = {
 
     ...createWayfinderFace("happy"),
 
-
     path(
       "front-hair",
       120,
