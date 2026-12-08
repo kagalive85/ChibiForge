@@ -1,6 +1,6 @@
 # ChibiForge Roadmap
 
-**Status:** Architecture review complete; implementation planning ready
+**Status:** Implementation Green — Slice A authorized
 
 ## Phase 0 — Design foundation
 - [x] Establish project vision and boundaries
@@ -10,7 +10,7 @@
 - [x] Complete independent architecture review
 - [x] Resolve engine/browser boundary, data stages, seed ownership, and renderer contracts
 - [x] Produce dependency-ordered implementation task breakdown
-- [ ] Final consistency review and Implementation Green
+- [x] Final consistency review and Implementation Green (design approval; implementation not started)
 
 ## Phase 1 — Rendering foundation
 - [ ] TypeScript project scaffold and development scripts
