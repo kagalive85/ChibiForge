@@ -14,7 +14,7 @@
 
 ## Phase 1 — Rendering foundation
 
-**Progress note:** The initial application shell and CI workflow are committed. The lockfile, clean-install proof, and CI execution remain outstanding; no engine or character-rendering code exists yet.
+**Progress note:** The application shell, committed lockfile, and CI workflow are in place. Slice A passed formatting, lint, typecheck, tests, and production build. Slice B is now underway; character rendering is not yet implemented.
 - [ ] TypeScript project scaffold and development scripts
 - [ ] Core coordinate, transform, bounds, and seeded-random utilities
 - [ ] Versioned CharacterSpec, ResolvedCharacter, and validation
