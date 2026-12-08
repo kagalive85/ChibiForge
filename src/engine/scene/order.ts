@@ -29,3 +29,18 @@ export function sortSceneNodes(nodes: readonly SceneNode[]): readonly SceneNode[
         : node,
     );
 }
+
+/** Returns every node in deterministic depth-first paint order. */
+export function walkSceneNodes(nodes: readonly SceneNode[]): readonly SceneNode[] {
+  const result: SceneNode[] = [];
+
+  for (const node of sortSceneNodes(nodes)) {
+    result.push(node);
+
+    if (node.kind === "group") {
+      result.push(...walkSceneNodes(node.children));
+    }
+  }
+
+  return result;
+}
