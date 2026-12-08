@@ -3,7 +3,7 @@
 **Status:** Implementation Green granted; Slices A and B verified; Slice C implementation underway  
 **Blueprint:** [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md)  
 **Architecture decisions:** [ARCHITECTURE_REVIEW.md](ARCHITECTURE_REVIEW.md)  
-**Implementation status:** Slices A and B verified; Wayfinder preview and SVG/PNG export implemented; visual approval pending
+**Implementation status:** Slices A and B verified; Wayfinder preview and SVG/PNG export implemented; preliminary visual QA complete, human approval pending
 
 This document is the dependency-ordered implementation plan authorized by Implementation Green. It does not authorize scope expansion beyond the first chibi character vertical slice.
 
@@ -82,7 +82,7 @@ The initial Vite/React/TypeScript shell, scripts, lint/format configuration, smo
 
 ## 3. Slice C — Hero character art approval
 
-**Progress:** The Wayfinder is now authored as a fixed, named scene fixture. The browser studio renders the SVG directly from the shared engine, provides thumbnail/UI/detail inspection scales, and offers SVG and 2× PNG downloads. Human visual approval is still pending.
+**Progress:** The Wayfinder is now authored as a fixed, named scene fixture. The browser studio renders the SVG directly from the shared engine, provides thumbnail/UI/detail inspection scales, and offers SVG and 2× PNG downloads. Preliminary visual QA is recorded in [VISUAL_REVIEW.md](VISUAL_REVIEW.md); human art approval is still pending.
 
 ### C1. Hand-authored hero
 
