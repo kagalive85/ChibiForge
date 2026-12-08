@@ -1,6 +1,6 @@
 # Character Construction Specification
 
-**Status:** First construction contract established; semantic anchors and expression-driven face layer implemented  
+**Status:** Semantic anchors, expression-driven face layer, and first reusable hair layer implemented  
 **Reference fixture:** `src/engine/character/hero.ts`  
 **Anchor registry:** `src/engine/character/anchors.ts`  
 **Style baseline:** `chibi-classic` v1
@@ -70,7 +70,7 @@ Keep the first extraction visually identical to the fixed Wayfinder. Do not comb
 
 ## 6. Face and expression contract
 
-Face identity and expression are separate concerns. The face assembly owns stable feature placement; an expression preset changes only controlled feature parameters and/or feature geometry. The first implementation lives in `src/engine/character/face.ts` and is exposed through `createWayfinderFace()`.
+Face identity and expression are separate concerns. The face assembly owns stable feature placement; an expression preset changes only controlled feature parameters and/or feature geometry. The first implementation lives in `src/engine/character/face.ts` and is exposed through `createWayfinderFace()`. The approved hairstyle is separately extracted in `src/engine/character/hair.ts` and exposed through `createWayfinderHair()`; its asymmetric silhouette is explicitly not mirrorable by default.
 
 The initial seven expression profiles are implemented: neutral, happy, delighted, sad, angry, surprised and sleepy. The face builder preserves stable feature IDs and the approved eye anchor positions. It varies eye openness, iris offset, brow shape, mouth geometry and blush intensity. The fixed Wayfinder fixture uses the `happy` profile to preserve its approved expression.
 
