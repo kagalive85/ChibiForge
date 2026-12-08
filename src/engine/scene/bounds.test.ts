@@ -127,10 +127,10 @@ describe("renderer-neutral scene bounds", () => {
     };
 
     expect(getSceneBounds(scene)).toEqual({
-      x: 5,
-      y: -2,
-      width: 35,
-      height: 48,
+      x: 15,
+      y: 6,
+      width: 25,
+      height: 38,
     });
   });
 
