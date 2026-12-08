@@ -8,9 +8,9 @@ The goal is not to replace every art discipline with arbitrary geometry. The goa
 
 ## Project status
 
-**Phase:** Architecture review complete; implementation planning ready  
-**Implementation status:** Not started  
-**Current milestone:** Final implementation approval, then scaffold and hero-character vertical slice.
+**Phase:** Implementation Green — Slice A authorized  
+**Implementation status:** Not started (design approval granted; code work has not begun)  
+**Current milestone:** Slice A repository scaffold and quality gates, followed by the hero-character vertical slice.
 
 ## Design principles
 
