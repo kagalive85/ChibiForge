@@ -202,7 +202,7 @@ describe("deterministic SVG renderer", () => {
           },
         ],
       }),
-    ).toThrow(/finite number/);
+    ).toThrow(/non-finite/);
 
     expect(() =>
       renderCharacterSvg({
