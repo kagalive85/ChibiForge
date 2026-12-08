@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { renderCharacterSvg } from "../render-svg/render";
 import { wayfinderAnchors } from "./anchors";
+import { wayfinderHero } from "./hero";
 import {
   createWayfinderFace,
   getExpressionProfile,
@@ -65,6 +67,24 @@ describe("Wayfinder face construction", () => {
       expect(mouthFor("surprised")).not.toEqual(mouthFor("happy"));
     },
   );
+
+  it("renders every expression through the shared SVG renderer", () => {
+    const faceIds = new Set(createWayfinderFace("happy").map((node) => node.id));
+
+    for (const expression of expressions) {
+      const scene = {
+        ...wayfinderHero,
+        nodes: [
+          ...wayfinderHero.nodes.filter((node) => !faceIds.has(node.id)),
+          ...createWayfinderFace(expression),
+        ],
+      };
+
+      const svg = renderCharacterSvg(scene);
+      expect(svg).toContain("<svg");
+      expect(svg).toContain("cf-node-");
+    }
+  });
 
   it("keeps every generated feature finite and within the face region", () => {
     for (const expression of expressions) {
