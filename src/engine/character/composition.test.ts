@@ -80,6 +80,20 @@ describe("Wayfinder component compatibility", () => {
     );
   });
 
+  it("accepts an explicit registry for curated part implementations", () => {
+    const face = wayfinderComponentRegistry["wayfinder-face"];
+    const registry = {
+      ...wayfinderComponentRegistry,
+      "wayfinder-face": {
+        ...face,
+        build: () => [],
+      },
+    };
+    const scene = composeWayfinderCharacter(defaultWayfinderPartIds, registry);
+
+    expect(scene.nodes.some((node) => node.id === "smile")).toBe(false);
+  });
+
   it("reports explicitly incompatible registered parts", () => {
     const outfit = wayfinderComponentRegistry["wayfinder-outfit"];
     const registry = {
