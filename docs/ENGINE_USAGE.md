@@ -72,6 +72,7 @@ Run the following from the repository root:
 
 ```bash
 npm ci
+npm run format
 npm run format:check
 npm run lint
 npm run typecheck
