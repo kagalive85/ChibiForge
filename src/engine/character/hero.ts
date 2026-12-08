@@ -288,7 +288,7 @@ export const wayfinderHero: CharacterScene = {
         { type: "lineTo", x: 152, y: 174 },
         { type: "close" },
       ],
-      "#7FA6C8",
+      palette.clothPrimary,
       3.5,
     ),
 
@@ -518,7 +518,7 @@ export const wayfinderHero: CharacterScene = {
     ),
 
     roundedRect("satchel-strap", 140, "Satchel strap", 151, 153, 8, 43, 4, palette.shoe, 2),
-    roundedRect("satchel", 141, "Small satchel", 151, 183, 27, 26, 6, "#9A7058", 2.5),
+    roundedRect("satchel", 141, "Small satchel", 151, 183, 27, 26, 6, palette.leatherBase, 2.5),
     roundedRect("satchel-flap", 142, "Satchel flap", 153, 183, 23, 11, 4, palette.clothSecondary, 1.5),
     ellipse("satchel-button", 143, "Satchel button", 164, 194, 2.3, 2.3, palette.accent, 0),
   ],
