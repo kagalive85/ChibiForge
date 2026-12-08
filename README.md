@@ -31,7 +31,7 @@ npm test
 npm run build
 ```
 
-The repository contains the initial application shell, quality-tool configuration, and committed npm lockfile. Slice A passed GitHub Actions: formatting, lint, TypeScript typecheck, tests, and production build. The renderer-neutral geometry helpers, scene graph, validated `chibi-classic` style profile, and deterministic SVG renderer are implemented. CI has passed the expanded engine tests and production build. The next focus is the first hand-authored character.
+The repository contains the initial application shell, committed npm lockfile, renderer-neutral geometry and scene graph, validated `chibi-classic` style profile, deterministic SVG renderer, and the first hand-authored Wayfinder character. The studio renders the character live and can export its SVG. GitHub Actions has verified the engine foundation; the latest UI/character integration is being rechecked after a lint correction.
 
 ## Design principles
 
