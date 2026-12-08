@@ -528,3 +528,68 @@ h2 {
     font-size: 10px;
   }
 }
+
+
+.preview-scale-controls {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  left: 16px;
+  display: inline-flex;
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid rgba(145, 170, 220, 0.16);
+  border-radius: 9px;
+  background: rgba(9, 14, 25, 0.68);
+  backdrop-filter: blur(12px);
+}
+
+.preview-scale-button {
+  padding: 7px 9px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #8292ac;
+  cursor: pointer;
+  font-size: 9px;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.preview-scale-button:hover {
+  color: #dceaff;
+}
+
+.preview-scale-button.is-active {
+  border-color: rgba(139, 184, 255, 0.24);
+  background: rgba(101, 149, 220, 0.2);
+  color: #dceaff;
+}
+
+.preview-scale-button:focus-visible {
+  outline: 2px solid #8ee7ee;
+  outline-offset: 2px;
+}
+
+.character-art--thumbnail svg {
+  height: 38%;
+}
+
+.character-art--ui svg {
+  height: 70%;
+}
+
+.character-art--detail svg {
+  height: 100%;
+}
+
+@media (max-width: 440px) {
+  .preview-scale-controls {
+    top: 12px;
+    left: 12px;
+  }
+
+  .preview-scale-button {
+    padding: 7px 8px;
+    font-size: 8px;
+  }
+}
