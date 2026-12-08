@@ -229,9 +229,9 @@ function mouthNode(style: MouthStyle): SceneNode {
       115,
       "Angry grimace",
       [
-        { type: "moveTo", x: 111, y: 116 },
-        { type: "lineTo", x: 120, y: 121 },
-        { type: "lineTo", x: 129, y: 116 },
+        { type: "moveTo", x: 111, y: 121 },
+        { type: "lineTo", x: 120, y: 115 },
+        { type: "lineTo", x: 129, y: 121 },
       ],
       palette.hairBase,
       2.6,
@@ -290,6 +290,7 @@ export function createWayfinderFace(
     const glintOrder = side === "left" ? 106 : 107;
     const smallGlintOrder = side === "left" ? 108 : 109;
     const suffix = side === "left" ? "Left" : "Right";
+    const browOrder = expression === "happy" ? 110 : 124;
 
     nodes.push(
       ellipse(
@@ -353,7 +354,7 @@ export function createWayfinderFace(
   nodes.push(
     line(
       "left-brow",
-      110,
+      browOrder,
       "Left eyebrow",
       browCommands("left", profile.brow),
       palette.hairBase,
@@ -361,7 +362,7 @@ export function createWayfinderFace(
     ),
     line(
       "right-brow",
-      111,
+      browOrder + 1,
       "Right eyebrow",
       browCommands("right", profile.brow),
       palette.hairBase,
