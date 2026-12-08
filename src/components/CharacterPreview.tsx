@@ -1,6 +1,13 @@
 import { useState } from "react";
-import {\n  countHeroParts,\n  wayfinderHero,\n} from "../engine/character/hero";
-import {\n  createWayfinderFace,\n  type FaceExpression,\n} from "../engine/character/face";\nimport { renderCharacterSvg } from "../engine/render-svg";
+import {
+  countHeroParts,
+  wayfinderHero,
+} from "../engine/character/hero";
+import {
+  createWayfinderFace,
+  type FaceExpression,
+} from "../engine/character/face";
+import { renderCharacterSvg } from "../engine/render-svg";
 import { downloadSvg, downloadSvgAsPng } from "../browser/svg";
 
 type PreviewScale = "thumbnail" | "ui" | "detail";
@@ -11,14 +18,40 @@ const previewScales: readonly { id: PreviewScale; label: string }[] = [
   { id: "detail", label: "Detail" },
 ];
 
-const characterSvg = renderCharacterSvg(wayfinderHero, {
-  height: 420,
-  padding: 14,
-});
+const expressions: readonly FaceExpression[] = [
+  "happy",
+  "neutral",
+  "delighted",
+  "sad",
+  "angry",
+  "surprised",
+  "sleepy",
+];
+
+function renderExpression(expression: FaceExpression): string {
+  const defaultFaceIds = new Set(
+    createWayfinderFace("happy").map((node) => node.id),
+  );
+  const scene = {
+    ...wayfinderHero,
+    nodes: [
+      ...wayfinderHero.nodes.filter((node) => !defaultFaceIds.has(node.id)),
+      ...createWayfinderFace(expression),
+    ],
+  };
+
+  return renderCharacterSvg(scene, { height: 420, padding: 14 });
+}
+
+const characterSvgs = Object.fromEntries(
+  expressions.map((expression) => [expression, renderExpression(expression)]),
+) as Record<FaceExpression, string>;
 
 export default function CharacterPreview() {
-  const [scale, setScale] = useState<PreviewScale>("ui");\n  const [expression, setExpression] = useState<FaceExpression>("happy");\n  const characterSvg = characterSvgs[expression];
+  const [scale, setScale] = useState<PreviewScale>("ui");
+  const [expression, setExpression] = useState<FaceExpression>("happy");
   const [exportStatus, setExportStatus] = useState("");
+  const characterSvg = characterSvgs[expression];
 
   const exportPng = async () => {
     try {
@@ -49,6 +82,19 @@ export default function CharacterPreview() {
           </button>
         ))}
       </div>
+      <div className="expression-controls" aria-label="Character expression">
+        {expressions.map((option) => (
+          <button
+            key={option}
+            className={`expression-button${expression === option ? " is-active" : ""}`}
+            type="button"
+            aria-pressed={expression === option}
+            onClick={() => setExpression(option)}
+          >
+            {option}
+          </button>
+        ))}
+      </div>
       <div
         className={`character-art character-art--${scale}`}
         role="img"
@@ -66,7 +112,7 @@ export default function CharacterPreview() {
             className="export-button"
             type="button"
             onClick={() => {
-              downloadSvg(characterSvg, "chibiforge-wayfinder.svg");
+              downloadSvg(characterSvg, `chibiforge-wayfinder-${expression}.svg`);
               setExportStatus("SVG export complete");
             }}
           >
