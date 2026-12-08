@@ -1,3 +1,4 @@
+import { createWayfinderFace } from "./face";
 import { chibiClassicStyle } from "../style/chibi-classic";
 import type {
   CharacterScene,
@@ -398,53 +399,8 @@ export const wayfinderHero: CharacterScene = {
       0,
     ),
 
-    ellipse("left-eye-white", 100, "Left eye white", 101, 88, 11, 15, palette.eyeWhite, 2.5),
-    ellipse("right-eye-white", 101, "Right eye white", 139, 88, 11, 15, palette.eyeWhite, 2.5),
-    ellipse("left-iris", 102, "Left iris", 102, 91, 6, 9, palette.eyeIris, 1.5),
-    ellipse("right-iris", 103, "Right iris", 140, 91, 6, 9, palette.eyeIris, 1.5),
-    ellipse("left-pupil", 104, "Left pupil", 103, 92, 3.3, 6, palette.eyePupil, 0),
-    ellipse("right-pupil", 105, "Right pupil", 141, 92, 3.3, 6, palette.eyePupil, 0),
-    ellipse("left-eye-glint", 106, "Left eye highlight", 99, 85, 3, 3.5, palette.eyeHighlight, 0),
-    ellipse("right-eye-glint", 107, "Right eye highlight", 137, 85, 3, 3.5, palette.eyeHighlight, 0),
-    ellipse("left-eye-glint-small", 108, "Left eye secondary highlight", 106, 96, 1.4, 1.4, palette.eyeHighlight, 0),
-    ellipse("right-eye-glint-small", 109, "Right eye secondary highlight", 144, 96, 1.4, 1.4, palette.eyeHighlight, 0),
+    ...createWayfinderFace("happy"),
 
-    line(
-      "left-brow",
-      110,
-      "Left eyebrow",
-      [
-        { type: "moveTo", x: 89, y: 68 },
-        { type: "quadraticTo", x1: 100, y1: 61, x: 111, y: 68 },
-      ],
-      palette.hairBase,
-      3,
-    ),
-    line(
-      "right-brow",
-      111,
-      "Right eyebrow",
-      [
-        { type: "moveTo", x: 129, y: 68 },
-        { type: "quadraticTo", x1: 140, y1: 61, x: 151, y: 68 },
-      ],
-      palette.hairBase,
-      3,
-    ),
-    ellipse("nose", 112, "Nose", 120, 104, 2.3, 2, palette.skinShadow, 0),
-    ellipse("left-blush", 113, "Left blush", 84, 108, 7, 3.5, palette.accent, 0, 0.35),
-    ellipse("right-blush", 114, "Right blush", 156, 108, 7, 3.5, palette.accent, 0, 0.35),
-    line(
-      "smile",
-      115,
-      "Gentle smile",
-      [
-        { type: "moveTo", x: 111, y: 115 },
-        { type: "quadraticTo", x1: 120, y1: 123, x: 129, y: 115 },
-      ],
-      palette.hairBase,
-      2.4,
-    ),
 
     path(
       "front-hair",
