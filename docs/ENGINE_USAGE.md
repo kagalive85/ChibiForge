@@ -55,15 +55,19 @@ It writes `artifacts/wayfinder.svg` from the committed Wayfinder scene and rende
 
 ## 4. Build the Wayfinder face with an expression
 
-The character API exposes the first reusable face feature builder. The fixed Wayfinder uses the `happy` profile, which preserves the approved reference expression.
+The character API exposes reusable head, hair and face layers. `createWayfinderHead()` builds the fixed head silhouette and ears; `createWayfinderHair()` builds the approved asymmetric hairstyle; `createWayfinderFace()` builds the changeable facial features. The fixed Wayfinder uses the `happy` profile, which preserves the approved reference expression.
 
 ```ts
 import {
   createWayfinderFace,
+  createWayfinderHair,
+  createWayfinderHead,
   type FaceExpression,
 } from "./engine";
 
 const expression: FaceExpression = "surprised";
+const head = createWayfinderHead();
+const hair = createWayfinderHair();
 const facialFeatures = createWayfinderFace(expression);
 ```
 
