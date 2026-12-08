@@ -491,25 +491,13 @@ export function renderCharacterSvg(
   }
 
   const frame = resolveFrame(bounds, options);
-  const definitions = [
-    ...gradients.map(renderGradient),
-    ...collectGroups(scene.nodes).map(renderClip),
-  ];
-
-  if (options.background !== undefined && options.background !== null) {
-    definitions.push(
-      `  <rect x="${numberAttribute(frame.viewBox.x)}" y="${numberAttribute(frame.viewBox.y)}"` +
-        ` width="${numberAttribute(frame.viewBox.width)}" height="${numberAttribute(frame.viewBox.height)}"` +
-        ` fill="${escapeXml(options.background)}" />`,
-    );
-  }
-
+  const clippedGroups = collectGroups(scene.nodes);
   const defs =
-    gradients.length > 0 || collectGroups(scene.nodes).length > 0
+    gradients.length > 0 || clippedGroups.length > 0
       ? [
           "  <defs>",
           ...gradients.map(renderGradient),
-          ...collectGroups(scene.nodes).map(renderClip),
+          ...clippedGroups.map(renderClip),
           "  </defs>",
         ]
       : [];
