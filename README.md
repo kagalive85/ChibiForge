@@ -10,7 +10,7 @@ The goal is not to replace every art discipline with arbitrary geometry. The goa
 
 **Phase:** Implementation Green — Slice A authorized  
 **Implementation status:** Slice A scaffold committed; dependency lockfile and executable verification pending  
-**Current milestone:** Complete Slice A reproducibility and CI checks, then build and art-direct the hero character.
+**Current milestone:** Slice B — renderer-neutral geometry and deterministic scene foundation.
 
 ## Development setup
 
@@ -31,7 +31,7 @@ npm test
 npm run build
 ```
 
-The current repository contains the application shell and quality-tool configuration only. The character renderer and engine modules have not been implemented. The npm dependency lockfile still needs to be generated in a network-enabled environment and committed; until then, the scaffold is not yet considered reproducible and CI has not been validated.
+The repository contains the initial application shell, quality-tool configuration, and committed npm lockfile. Slice A passed GitHub Actions: formatting, lint, TypeScript typecheck, tests, and production build. Character geometry and rendering are now the next implementation focus.
 
 ## Design principles
 
