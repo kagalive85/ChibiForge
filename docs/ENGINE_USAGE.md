@@ -87,7 +87,26 @@ npm run export:expressions
 
 This writes one SVG per expression plus a self-contained `index.html` gallery to `artifacts/expressions/`. Open the gallery in a browser to compare the complete character at a glance. CI publishes the gallery and SVG set as `wayfinder-expression-fixtures`.
 
-## 5. Export in a browser
+## 5. Attach a local part to a semantic anchor
+
+Use the translation-only attachment helper when a part is authored in its own local coordinate frame:
+
+```ts
+import {
+  attachSceneNodesAtAnchor,
+  getWayfinderAnchor,
+} from "./engine";
+
+const attached = attachSceneNodesAtAnchor(
+  localPartNodes,
+  localAttachmentPoint,
+  getWayfinderAnchor("hairPin"),
+);
+```
+
+The helper returns new scene nodes, moves the supplied source anchor to the target point, and composes with any existing node transform. A group receives one root transform so its descendants inherit the same offset. It does not mutate the original nodes. Rotation/scale-aware attachment and automatic registry integration remain future work; the approved Wayfinder parts still use their unchanged reference-frame geometry.
+
+## 6. Export in a browser
 
 Browser-specific downloads are deliberately outside the engine entry point.
 
@@ -102,15 +121,15 @@ await downloadSvgAsPng(svg, "wayfinder.png", 2);
 
 PNG export uses the browser's SVG image decoding and Canvas APIs. It supports scale multipliers greater than zero and up to four. Browser capability and download permissions can affect whether a download succeeds.
 
-## 6. Current limitations
+## 7. Current limitations
 
 - The Wayfinder is a fixed hand-authored scene, not yet a generated character.
-- CharacterSpec, ResolvedCharacter, external schema validation, seeded selection, local anchor-to-anchor transforms, part bounds, body/pose compatibility, and the broader variation catalogue are future slices. The first fixed Wayfinder registry and composer are implemented in `character/composition.ts`: they validate registered slots, required parts, required/provided anchors, explicit incompatibilities, mirroring policy metadata, and dependency cycles. The composer resolves dependencies deterministically and then applies the existing numeric scene-layer order. Anchor metadata is currently validated; it does not yet transform local component geometry.
+- CharacterSpec, ResolvedCharacter, external schema validation, seeded selection, general local-coordinate composition, part bounds, body/pose compatibility, and the broader variation catalogue are future slices. The first fixed Wayfinder registry and composer are implemented in `character/composition.ts`: they validate registered slots, required parts, required/provided anchors, explicit incompatibilities, mirroring policy metadata, duplicate selections/providers, and dependency cycles. The composer resolves dependencies deterministically and then applies the existing numeric scene-layer order. `attachSceneNodesAtAnchor()` provides a tested translation-only helper for manually attaching local geometry, but the fixed Wayfinder registry does not yet drive that helper automatically.
 - The SVG renderer supports the current scene node types and explicit gradients; unsupported effects are not silently approximated.
 - The browser PNG adapter has automated scale validation but still needs cross-browser output review.
 - The Wayfinder visual direction and fixed happy expression are owner-approved. The refined seven-expression set has passed internal review; owner sign-off on the expression sheet remains pending.
 
-## 7. Quality checks
+## 8. Quality checks
 
 Run the following from the repository root:
 
@@ -124,4 +143,4 @@ npm test
 npm run build
 ```
 
-The test suite covers geometry, scene ordering and bounds, style validation, deterministic SVG serialization, browser-adapter scale validation, the platform-neutral engine boundary, semantic anchors, accessory anchors, body/outfit layer construction, compatibility validation, deterministic part dependency ordering, fixture-hash preservation, and face-expression construction/rendering.
+The test suite covers geometry, scene ordering and bounds, style validation, deterministic SVG serialization, browser-adapter scale validation, the platform-neutral engine boundary, semantic anchors, translation-based local attachment, accessory anchors, body/outfit layer construction, compatibility validation, deterministic part dependency ordering, fixture-hash preservation, and face-expression construction/rendering.
