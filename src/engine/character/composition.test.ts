@@ -90,9 +90,7 @@ describe("Wayfinder component compatibility", () => {
       },
     };
 
-    expect(
-      validateCharacterPartSelection(defaultWayfinderPartIds, registry),
-    ).toEqual(
+    expect(validateCharacterPartSelection(defaultWayfinderPartIds, registry)).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
           code: "incompatible-part",
@@ -118,9 +116,7 @@ describe("Wayfinder component compatibility", () => {
 
   it("composes byte-stable node data regardless of requested part order", () => {
     const standard = composeWayfinderCharacter();
-    const reversed = composeWayfinderCharacter(
-      [...defaultWayfinderPartIds].reverse(),
-    );
+    const reversed = composeWayfinderCharacter([...defaultWayfinderPartIds].reverse());
 
     expect(reversed).toEqual(standard);
   });
@@ -132,12 +128,8 @@ describe("Wayfinder component compatibility", () => {
       "cycle-b": { ...base, id: "cycle-b", requiresParts: ["cycle-a"] },
     };
 
-    expect(
-      validateCharacterPartSelection(["cycle-a", "cycle-b"], registry),
-    ).toEqual(
-      expect.arrayContaining([
-        expect.objectContaining({ code: "ordering-cycle" }),
-      ]),
+    expect(validateCharacterPartSelection(["cycle-a", "cycle-b"], registry)).toEqual(
+      expect.arrayContaining([expect.objectContaining({ code: "ordering-cycle" })]),
     );
   });
 
