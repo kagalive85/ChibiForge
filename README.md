@@ -9,7 +9,7 @@ The goal is not to replace every art discipline with arbitrary geometry. The goa
 ## Project status
 
 **Phase:** First reusable chibi character vertical slice underway  
-**Implementation status:** Engine core, approved Wayfinder visual fixture, live multi-scale preview, SVG/2× PNG export, semantic anchors, and seven-profile expression-driven face builder implemented  
+**Implementation status:** Engine core, approved Wayfinder visual fixture, live multi-scale preview, SVG/2× PNG export, semantic anchors, reusable head and hair layers, and seven-profile expression-driven face builder implemented  
 **Current milestone:** Extract modular character parts while preserving the approved Wayfinder appearance
 
 ## Development setup
