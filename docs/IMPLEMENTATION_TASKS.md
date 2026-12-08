@@ -1,9 +1,9 @@
 # ChibiForge Implementation Task Breakdown
 
-**Status:** Implementation Green — ready to begin  
+**Status:** Implementation Green granted; Slices A and B verified; Slice C implementation underway  
 **Blueprint:** [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md)  
 **Architecture decisions:** [ARCHITECTURE_REVIEW.md](ARCHITECTURE_REVIEW.md)  
-**Implementation status:** Slices A and B verified; initial Slice C implementation complete, visual approval pending
+**Implementation status:** Slices A and B verified; Wayfinder preview and SVG/PNG export implemented; visual approval pending
 
 This document is the dependency-ordered implementation plan authorized by Implementation Green. It does not authorize scope expansion beyond the first chibi character vertical slice.
 
