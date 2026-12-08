@@ -277,6 +277,7 @@ export function createWayfinderFace(
 ): readonly SceneNode[] {
   const profile = expressionProfiles[expression];
   const nodes: SceneNode[] = [];
+  const browOrder = expression === "happy" ? 110 : 124;
 
   for (const side of ["left", "right"] as const) {
     const centerX = side === "left" ? 101 : 139;
@@ -290,7 +291,6 @@ export function createWayfinderFace(
     const glintOrder = side === "left" ? 106 : 107;
     const smallGlintOrder = side === "left" ? 108 : 109;
     const suffix = side === "left" ? "Left" : "Right";
-    const browOrder = expression === "happy" ? 110 : 124;
 
     nodes.push(
       ellipse(
