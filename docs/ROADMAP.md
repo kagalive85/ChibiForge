@@ -1,6 +1,6 @@
 # ChibiForge Roadmap
 
-**Status:** Rendering foundation complete; first hero character and live preview implemented
+**Status:** Rendering foundation complete; Wayfinder preview and exports implemented; visual approval pending
 
 ## Phase 0 — Design foundation
 - [x] Establish project vision and boundaries
