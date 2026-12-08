@@ -632,3 +632,46 @@ h2 {
     right: 12px;
   }
 }
+
+.expression-controls {
+  position: absolute;
+  z-index: 2;
+  right: 16px;
+  top: 16px;
+  display: flex;
+  max-width: calc(100% - 190px);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.expression-button {
+  padding: 6px 8px;
+  border: 1px solid rgba(145, 170, 220, 0.18);
+  border-radius: 7px;
+  background: rgba(9, 14, 25, 0.72);
+  color: #8292ac;
+  cursor: pointer;
+  font-size: 9px;
+  text-transform: capitalize;
+}
+
+.expression-button:hover,
+.expression-button.is-active {
+  border-color: rgba(139, 184, 255, 0.42);
+  background: rgba(101, 149, 220, 0.22);
+  color: #dceaff;
+}
+
+.expression-button:focus-visible {
+  outline: 2px solid #8ee7ee;
+  outline-offset: 2px;
+}
+
+@media (max-width: 440px) {
+  .expression-controls {
+    right: 10px;
+    top: 56px;
+    max-width: calc(100% - 20px);
+  }
+}
