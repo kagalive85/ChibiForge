@@ -9,7 +9,7 @@ This document is the dependency-ordered implementation plan authorized by Implem
 
 ## 0. Current progress
 
-The initial Vite/React/TypeScript shell, renderer-neutral engine, deterministic SVG renderer, Wayfinder scene, browser preview and exports are committed. The owner has approved the Wayfinder visual direction. The semantic anchor registry, reusable head/hair/face/body/outfit/accessory layers, live expression selector, fixed six-part Wayfinder registry/composer, and translation-only anchor attachment helper are committed. The composer validates slot/dependency/anchor/compatibility metadata and deterministically resolves part dependencies. GitHub Actions run #299 passed the strict formatting check, lint, typecheck, unit tests, production build, and both SVG fixture exports before the attachment helper was added; the newest slice is awaiting CI. CI uses `npm ci` against the committed lockfile.
+The initial Vite/React/TypeScript shell, renderer-neutral engine, deterministic SVG renderer, Wayfinder scene, browser preview and exports are committed. The owner has approved the Wayfinder visual direction. The semantic anchor registry, reusable head/hair/face/body/outfit/accessory layers, live expression selector, fixed six-part Wayfinder registry/composer, and automatic translation attachment for opted-in local-space parts are committed. The composer validates slot/dependency/anchor/compatibility metadata and deterministically resolves part dependencies. GitHub Actions run #312 passed formatting, lint, typecheck, tests, build and both SVG exports before the latest composer attachment integration; the newest integration is awaiting CI. CI uses `npm ci` against the committed lockfile.
 
 ## 0. Delivery rules
 
@@ -131,7 +131,7 @@ The initial Vite/React/TypeScript shell, renderer-neutral engine, deterministic 
 - [x] Extract the fixed satchel accessory layer and position it from the satchelCenter anchor.
 - [ ] Expand the slot model for multiple accessory channels and register additional curated parts.
 - [x] Add a translation-only anchor attachment helper with transform-composition and group-root tests.
-- [ ] Integrate local anchor positions and automatic attachment into registered component composition.
+- [x] Integrate local anchor positions and automatic attachment metadata into registered component composition.
 - [ ] Add rotation/scale-aware attachment, component bounds, allowed body/pose profiles, and semantic occlusion constraints.
 
 **Acceptance:** missing anchors, incompatible combinations, and ordering cycles fail with typed errors and useful diagnostics. The initial anchor registry alone does not satisfy this full acceptance criterion.
