@@ -31,7 +31,7 @@ npm test
 npm run build
 ```
 
-The repository contains the initial application shell, committed npm lockfile, renderer-neutral geometry and scene graph, validated `chibi-classic` style profile, deterministic SVG renderer, and the first hand-authored Wayfinder character. The studio renders the character live and can export its SVG. GitHub Actions has verified the engine foundation; the latest UI/character integration is being rechecked after a lint correction.
+The repository contains the initial application shell, committed npm lockfile, renderer-neutral geometry and scene graph, validated `chibi-classic` style profile, deterministic SVG renderer, and the first hand-authored Wayfinder character. The studio renders the character live, offers thumbnail/UI/detail inspection scales, and exports the generated SVG. GitHub Actions has passed formatting, lint, typecheck, unit tests, and production build for the integrated preview.
 
 ## Design principles
 
