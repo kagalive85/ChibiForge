@@ -34,8 +34,12 @@ describe("Wayfinder body foundation", () => {
 
     expect(leftHand.center).toEqual(wayfinderAnchors.handLeft);
     expect(rightHand.center).toEqual(wayfinderAnchors.handRight);
-    expect(neck.rect.x + neck.rect.width / 2).toBe(wayfinderAnchors.neckCenter.x);
-    expect(neck.rect.y + neck.rect.height / 2).toBe(wayfinderAnchors.neckCenter.y);
+    expect(neck.rect.x + neck.rect.width / 2).toBe(
+      wayfinderAnchors.neckCenter.x,
+    );
+    expect(neck.rect.y + neck.rect.height / 2).toBe(
+      wayfinderAnchors.neckCenter.y,
+    );
   });
 
   it("contains finite body geometry", () => {
