@@ -14,9 +14,11 @@
 
 ## Phase 1 — Rendering foundation
 
+**Progress:** Core geometry and renderer-neutral scene graph are implemented with passing unit tests and a successful CI build. Style tokens and deterministic SVG output remain.
+
 **Progress note:** The application shell, committed lockfile, and CI workflow are in place. Slice A passed formatting, lint, typecheck, tests, and production build. Slice B is now underway; character rendering is not yet implemented.
 - [ ] TypeScript project scaffold and development scripts
-- [ ] Core coordinate, transform, bounds, and seeded-random utilities
+- [x] Core coordinate, transform, bounds, and seeded-random utilities
 - [ ] Versioned CharacterSpec, ResolvedCharacter, and validation
 - [ ] Renderer-neutral scene graph and explicit layer ordering
 - [ ] Shared style tokens and initial chibi-classic profile
