@@ -20,8 +20,14 @@ describe("Wayfinder semantic anchors", () => {
   });
 
   it("keeps paired anchors mirrored around the character centerline", () => {
-    expect(wayfinderAnchors.shoulderLeft.x + wayfinderAnchors.shoulderRight.x).toBe(240);
-    expect(wayfinderAnchors.handLeft.x + wayfinderAnchors.handRight.x).toBe(240);
-    expect(wayfinderAnchors.footLeft.x + wayfinderAnchors.footRight.x).toBe(240);
+    expect(
+      wayfinderAnchors.shoulderLeft.x + wayfinderAnchors.shoulderRight.x,
+    ).toBe(240);
+    expect(
+      wayfinderAnchors.handLeft.x + wayfinderAnchors.handRight.x,
+    ).toBe(240);
+    expect(
+      wayfinderAnchors.footLeft.x + wayfinderAnchors.footRight.x,
+    ).toBe(240);
   });
 });
