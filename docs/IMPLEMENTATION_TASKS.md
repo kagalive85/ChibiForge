@@ -3,13 +3,13 @@
 **Status:** Implementation Green granted; Slices A–C verified; Slice D construction foundation underway  
 **Blueprint:** [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md)  
 **Architecture decisions:** [ARCHITECTURE_REVIEW.md](ARCHITECTURE_REVIEW.md)  
-**Implementation status:** Slices A–C verified; Wayfinder art direction approved; semantic anchor registry and construction specification committed
+**Implementation status:** Engine/renderer verified; Wayfinder art direction approved; reusable head, hair, face, body, outfit and accessory layers implemented; live expression selector integrated
 
 This document is the dependency-ordered implementation plan authorized by Implementation Green. It does not authorize scope expansion beyond the first chibi character vertical slice.
 
 ## 0. Current progress
 
-The initial Vite/React/TypeScript shell, renderer-neutral engine, deterministic SVG renderer, Wayfinder scene, browser preview and exports are committed. The owner has approved the Wayfinder visual direction. The semantic anchor registry, reusable head/hair/face/body/outfit layers, and anchored satchel accessory extraction are committed with focused tests. A verifiable workflow result for the latest commits was not available during this update; treat the latest changes as awaiting CI confirmation. CI uses `npm ci` against the committed lockfile.
+The initial Vite/React/TypeScript shell, renderer-neutral engine, deterministic SVG renderer, Wayfinder scene, browser preview and exports are committed. The owner has approved the Wayfinder visual direction. The semantic anchor registry, reusable head/hair/face/body/outfit/accessory layers, live expression selector, and focused engine/UI tests are committed. GitHub Actions run #266 passed formatting, lint, typecheck, unit tests, production build, and both SVG fixture exports. CI uses `npm ci` against the committed lockfile.
 
 ## 0. Delivery rules
 
@@ -137,11 +137,12 @@ The initial Vite/React/TypeScript shell, renderer-neutral engine, deterministic 
 
 ### D4. Expressions
 
-**Status:** Initial implementation complete; visual review pending
+**Status:** Refined implementation complete; internal visual review passed; owner sign-off pending
 - [x] Implement neutral, happy, delighted, sad, angry, surprised, and sleepy profiles.
 - [x] Change controlled eye, brow, mouth, and blush features while retaining stable feature IDs and eye anchors.
-- [ ] Generate and review a seven-expression reference sheet at thumbnail and normal UI sizes.
-- [ ] Refine any expressions that are ambiguous or visually too similar.
+- [x] Generate and internally review a seven-expression reference sheet at normal UI inspection size.
+- [x] Refine delighted, surprised, sad and angry profiles where initial distinctions were too subtle.
+- [ ] Obtain owner visual sign-off on the expression reference sheet.
 
 **Acceptance:** all seven expressions are visibly distinguishable at normal UI size and pass the reference sheet review. Code-level profile coverage alone does not satisfy visual acceptance.
 
@@ -174,6 +175,7 @@ The initial Vite/React/TypeScript shell, renderer-neutral engine, deterministic 
 **Acceptance:** same scene exports at multiple sizes; core modules have no DOM imports; errors are reported for unsupported output features.
 
 ### F2. Playground
+- [x] Add a live seven-preset expression selector with happy as the default and selected-expression SVG/PNG export.
 - Show character preview and zoom.
 - Add controls for seed, expression, hair, outfit, palette, and accessory.
 - Add generate variation, reset fixture, layer visibility, and side-by-side comparison.
