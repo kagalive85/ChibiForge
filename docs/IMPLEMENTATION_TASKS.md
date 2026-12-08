@@ -105,7 +105,7 @@ The initial Vite/React/TypeScript shell, renderer-neutral engine, deterministic 
 
 ## 4. Slice D — Typed character system
 
-**Progress:** Initial semantic anchors are implemented in `src/engine/character/anchors.ts`, exported from the character API, and covered by tests. The anchor and extraction contract is documented in [CHARACTER_CONSTRUCTION_SPEC.md](CHARACTER_CONSTRUCTION_SPEC.md). These are reference anchors only; modular part composition is not yet implemented. The first expression-driven face builder, fixed Wayfinder hair layer, and head/ear foundation are implemented and exported. Tests cover stable facial feature IDs, anchor alignment, seven distinct profiles, SVG rendering, hair layer ordering and the hair-pin anchor, plus head/ear draw order and anchors. Visual review of the complete expression sheet remains outstanding.
+**Progress:** Initial semantic anchors are implemented in `src/engine/character/anchors.ts`, exported from the character API, and covered by tests. The anchor and extraction contract is documented in [CHARACTER_CONSTRUCTION_SPEC.md](CHARACTER_CONSTRUCTION_SPEC.md). These are reference anchors only; modular part composition is not yet implemented. The first expression-driven face builder, fixed Wayfinder hair layer, head/ear foundation, and anchored satchel accessory layer are implemented and exported. Tests cover stable facial feature IDs, anchor alignment, seven distinct profiles, SVG rendering, hair layer ordering and the hair-pin anchor, plus head/ear draw order and anchors. Visual review of the complete expression sheet remains outstanding.
 
 ### D1. Character specification
 - Define versioned `CharacterSpec` using stable registered component IDs.
@@ -126,7 +126,7 @@ The initial Vite/React/TypeScript shell, renderer-neutral engine, deterministic 
 - [x] Extract the first face feature builder and seven expression profiles.
 - [x] Extract the approved Wayfinder hairstyle as a reusable, asymmetric scene layer.
 - [x] Extract the head silhouette, ears and lower-face shading into a reusable head layer.
-- [ ] Extract torso/outfit, limbs, footwear, and accessory definitions from the approved hero.
+- [x] Extract the fixed satchel accessory layer and position it from the satchelCenter anchor.\n- [ ] Extract torso/outfit, limbs, and footwear from the approved hero.\n- [ ] Define additional accessory slots and compatibility rules.
 - [ ] Declare component attachment slots, bounds, allowed poses/body profiles, and ordering relationships.
 - [ ] Add compatibility checks and deterministic ordering resolution.
 
