@@ -40,7 +40,8 @@
 - [x] Extract the reusable head silhouette and ear foundation
 - [x] Extract the reusable body foundation
 - [x] Extract face features and implement seven expression presets
-- [ ] Review the seven-expression reference sheet visually
+- [x] Generate and internally review the seven-expression reference sheet
+- [ ] Obtain owner visual sign-off on the expression sheet
 - [x] Extract the approved Wayfinder hairstyle into a reusable layer
 - [ ] Expand modular hair components and compatible silhouettes
 - [x] Extract the fixed satchel accessory layer
