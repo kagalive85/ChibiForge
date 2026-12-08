@@ -105,10 +105,10 @@ PNG export uses the browser's SVG image decoding and Canvas APIs. It supports sc
 ## 6. Current limitations
 
 - The Wayfinder is a fixed hand-authored scene, not yet a generated character.
-- CharacterSpec, ResolvedCharacter, seeded component selection, reusable part composition, and compatibility rules are future slices. Initial semantic Wayfinder anchors and seven expression profiles are implemented, but the broader component system is not.
+- CharacterSpec, ResolvedCharacter, external schema validation, seeded selection, local anchor-to-anchor transforms, part bounds, body/pose compatibility, and the broader variation catalogue are future slices. The first fixed Wayfinder registry and composer are implemented in `character/composition.ts`: they validate registered slots, required parts, required/provided anchors, explicit incompatibilities, mirroring policy metadata, and dependency cycles. The composer resolves dependencies deterministically and then applies the existing numeric scene-layer order. Anchor metadata is currently validated; it does not yet transform local component geometry.
 - The SVG renderer supports the current scene node types and explicit gradients; unsupported effects are not silently approximated.
 - The browser PNG adapter has automated scale validation but still needs cross-browser output review.
-- The Wayfinder visual direction is owner-approved. The seven-expression set still requires a visual reference-sheet review before it is considered complete.
+- The Wayfinder visual direction and fixed happy expression are owner-approved. The refined seven-expression set has passed internal review; owner sign-off on the expression sheet remains pending.
 
 ## 7. Quality checks
 
@@ -124,4 +124,4 @@ npm test
 npm run build
 ```
 
-The test suite covers geometry, scene ordering and bounds, style validation, deterministic SVG serialization, browser-adapter scale validation, the platform-neutral engine boundary, semantic anchors, accessory anchors, body/outfit layer construction, and face-expression construction/rendering.
+The test suite covers geometry, scene ordering and bounds, style validation, deterministic SVG serialization, browser-adapter scale validation, the platform-neutral engine boundary, semantic anchors, accessory anchors, body/outfit layer construction, compatibility validation, deterministic part dependency ordering, fixture-hash preservation, and face-expression construction/rendering.
