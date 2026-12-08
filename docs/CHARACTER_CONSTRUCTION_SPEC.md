@@ -1,6 +1,6 @@
 # Character Construction Specification
 
-**Status:** Semantic anchors, reusable head, hair and accessory layers, and expression-driven face layer implemented  
+**Status:** Semantic anchors, reusable head, hair, body, outfit and accessory layers, and expression-driven face layer implemented  
 **Reference fixture:** `src/engine/character/hero.ts`  
 **Anchor registry:** `src/engine/character/anchors.ts`  
 **Style baseline:** `chibi-classic` v1
@@ -70,7 +70,7 @@ Keep the first extraction visually identical to the fixed Wayfinder. Do not comb
 
 ## 6. Face and expression contract
 
-Face identity and expression are separate concerns. The face assembly owns stable feature placement; an expression preset changes only controlled feature parameters and/or feature geometry. The first implementation lives in `src/engine/character/face.ts` and is exposed through `createWayfinderFace()`. The approved hairstyle is separately extracted in `src/engine/character/hair.ts` and exposed through `createWayfinderHair()`; its asymmetric silhouette is explicitly not mirrorable by default. The satchel, strap, flap and button are extracted in `src/engine/character/accessories.ts` and exposed through `createWayfinderAccessories()`, positioned from the `satchelCenter` semantic anchor.
+Face identity and expression are separate concerns. The face assembly owns stable feature placement; an expression preset changes only controlled feature parameters and/or feature geometry. The first implementation lives in `src/engine/character/face.ts` and is exposed through `createWayfinderFace()`. The approved hairstyle is separately extracted in `src/engine/character/hair.ts` and exposed through `createWayfinderHair()`; its asymmetric silhouette is explicitly not mirrorable by default. The body foundation (trousers, hands and neck) is extracted in `src/engine/character/body.ts` and exposed through `createWayfinderBody()`. Outfit geometry (cloak, tunic, sleeves, belt, scarf and footwear) is extracted in `src/engine/character/outfit.ts` and exposed through `createWayfinderOutfit()`. The satchel, strap, flap and button are extracted in `src/engine/character/accessories.ts` and exposed through `createWayfinderAccessories()`, positioned from the `satchelCenter` semantic anchor.
 
 The initial seven expression profiles are implemented: neutral, happy, delighted, sad, angry, surprised and sleepy. The face builder preserves stable feature IDs and the approved eye anchor positions. It varies eye openness, iris offset, brow shape, mouth geometry and blush intensity. The fixed Wayfinder fixture uses the `happy` profile to preserve its approved expression.
 
@@ -84,8 +84,9 @@ This is the first expression pass, not final visual sign-off for all seven faces
 4. Visually review the expression set and refine the profiles while preserving the approved happy fixture.
 5. [x] Extract the approved Wayfinder's fixed asymmetric hairstyle into a reusable scene layer, preserving its back/front/fringe/highlight and ornament draw order.
 6. Expand hair into a small bounded set of compatible silhouette/fringe definitions.
-7. Extract body and outfit layers, retaining explicit occlusion relationships.
-8. [x] Extract the fixed satchel, strap, flap and button as an anchored accessory layer.\n9. Extract remaining accessory slots and compatibility constraints.
+7. [x] Extract the fixed body foundation and outfit layers, retaining the approved draw-order values.
+8. [x] Extract the fixed satchel, strap, flap and button as an anchored accessory layer.
+9. Extract remaining accessory slots and compatibility constraints.
 10. Add a small curated variation set only after each extracted group has a stable visual review.
 
 ## 8. Acceptance criteria
