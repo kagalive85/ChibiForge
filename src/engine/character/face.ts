@@ -28,7 +28,9 @@ interface ExpressionProfile {
   readonly blushOpacity: number;
 }
 
-const expressionProfiles: Readonly<Record<FaceExpression, ExpressionProfile>> = {
+const expressionProfiles: Readonly<
+  Record<FaceExpression, ExpressionProfile>
+> = {
   neutral: {
     eyeScaleX: 1,
     eyeScaleY: 1,
@@ -194,7 +196,17 @@ function browCommands(
 
 function mouthNode(style: MouthStyle): SceneNode {
   if (style === "open") {
-    return ellipse("smile", 115, "Open mouth", 120, 117, 5.5, 7, palette.hairBase, 1.8);
+    return ellipse(
+      "smile",
+      115,
+      "Open mouth",
+      120,
+      117,
+      5.5,
+      7,
+      palette.hairBase,
+      1.8,
+    );
   }
 
   const commands: readonly PathCommand[] =
@@ -216,7 +228,11 @@ function mouthNode(style: MouthStyle): SceneNode {
   return line(
     "smile",
     115,
-    style === "frown" ? "Frowning mouth" : style === "neutral" ? "Neutral mouth" : "Gentle smile",
+    style === "frown"
+      ? "Frowning mouth"
+      : style === "neutral"
+        ? "Neutral mouth"
+        : "Gentle smile",
     commands,
     palette.hairBase,
     2.4,
@@ -247,11 +263,61 @@ export function createWayfinderFace(
     const suffix = side === "left" ? "Left" : "Right";
 
     nodes.push(
-      ellipse(`${side}-eye-white`, eyeOrder, `${suffix} eye white`, centerX, 88, 11 * profile.eyeScaleX, 15 * profile.eyeScaleY, palette.eyeWhite, 2.5),
-      ellipse(`${side}-iris`, irisOrder, `${suffix} iris`, irisX, 88 + profile.irisOffsetY, 6, 9 * profile.eyeScaleY, palette.eyeIris, 1.5),
-      ellipse(`${side}-pupil`, pupilOrder, `${suffix} pupil`, pupilX, 89 + profile.irisOffsetY, 3.3, 6 * profile.eyeScaleY, palette.eyePupil, 0),
-      ellipse(`${side}-eye-glint`, glintOrder, `${suffix} eye highlight`, glintX, 85, 3, 3.5, palette.eyeHighlight, 0),
-      ellipse(`${side}-eye-glint-small`, smallGlintOrder, `${suffix} eye secondary highlight`, smallGlintX, 96, 1.4, 1.4, palette.eyeHighlight, 0),
+      ellipse(
+        `${side}-eye-white`,
+        eyeOrder,
+        `${suffix} eye white`,
+        centerX,
+        88,
+        11 * profile.eyeScaleX,
+        15 * profile.eyeScaleY,
+        palette.eyeWhite,
+        2.5,
+      ),
+      ellipse(
+        `${side}-iris`,
+        irisOrder,
+        `${suffix} iris`,
+        irisX,
+        88 + profile.irisOffsetY,
+        6,
+        9 * profile.eyeScaleY,
+        palette.eyeIris,
+        1.5,
+      ),
+      ellipse(
+        `${side}-pupil`,
+        pupilOrder,
+        `${suffix} pupil`,
+        pupilX,
+        89 + profile.irisOffsetY,
+        3.3,
+        6 * profile.eyeScaleY,
+        palette.eyePupil,
+        0,
+      ),
+      ellipse(
+        `${side}-eye-glint`,
+        glintOrder,
+        `${suffix} eye highlight`,
+        glintX,
+        85,
+        3,
+        3.5,
+        palette.eyeHighlight,
+        0,
+      ),
+      ellipse(
+        `${side}-eye-glint-small`,
+        smallGlintOrder,
+        `${suffix} eye secondary highlight`,
+        smallGlintX,
+        96,
+        1.4,
+        1.4,
+        palette.eyeHighlight,
+        0,
+      ),
     );
   }
 
@@ -267,6 +333,8 @@ export function createWayfinderFace(
   return nodes;
 }
 
-export function getExpressionProfile(expression: FaceExpression): Readonly<ExpressionProfile> {
+export function getExpressionProfile(
+  expression: FaceExpression,
+): Readonly<ExpressionProfile> {
   return expressionProfiles[expression];
 }
