@@ -33,9 +33,7 @@ describe("Wayfinder accessories", () => {
   it("keeps all accessory geometry finite", () => {
     for (const node of createWayfinderAccessories()) {
       if (node.kind === "rounded-rect") {
-        expect(
-          Object.values(node.rect).every(Number.isFinite),
-        ).toBe(true);
+        expect(Object.values(node.rect).every(Number.isFinite)).toBe(true);
       } else if (node.kind === "ellipse") {
         expect(Number.isFinite(node.center.x)).toBe(true);
         expect(Number.isFinite(node.center.y)).toBe(true);
