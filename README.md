@@ -8,9 +8,9 @@ The goal is not to replace every art discipline with arbitrary geometry. The goa
 
 ## Project status
 
-**Phase:** Design foundation / implementation review  
+**Phase:** Architecture review complete; implementation design refinement  
 **Implementation status:** Not started  
-**Current milestone:** Review and approve the implementation blueprint for the deterministic chibi character vertical slice.
+**Current milestone:** Incorporate review resolutions and prepare implementation task breakdown.
 
 ## Design principles
 
@@ -37,13 +37,14 @@ Later domains include creatures, equipment, consumables, props, environments, an
 
 ## Technology direction
 
-The first slice uses TypeScript, Vite, React for the playground, a renderer-neutral typed scene graph, SVG as the first renderer, Canvas for PNG export, Zod for boundary validation, and Vitest for tests. GPU backends are deferred until a concrete requirement or profiling justifies them. Core generation remains independent of the UI.
+The first slice uses TypeScript, Vite, React for the playground, a renderer-neutral typed scene graph, SVG serialization, a separate browser Canvas adapter for PNG export, Zod for boundary validation, and Vitest for tests. The engine core remains independent of React and browser APIs. GPU backends and separately published packages are deferred.
 
 ## Documentation
 
 - [Engine charter](docs/ENGINE_CHARTER.md)
 - [Art direction](docs/ART_DIRECTION.md)
 - [Architecture](docs/ARCHITECTURE.md)
+- [Architecture review and decision log](docs/ARCHITECTURE_REVIEW.md)
 - [Implementation blueprint](docs/IMPLEMENTATION_BLUEPRINT.md)
 - [Roadmap](docs/ROADMAP.md)
 
