@@ -32,13 +32,14 @@
 
 ## Phase 2 — Chibi character vertical slice
 
-**Progress:** The Wayfinder visual direction is approved. A first semantic anchor registry, tests, and the character construction specification are committed. Modular part extraction is next.
+**Progress:** The Wayfinder visual direction is approved. A semantic anchor registry and an expression-driven face builder are implemented and tested; the construction specification records the extraction contract. Expression-sheet visual review and modular hair/body/outfit extraction remain.
 
 - [x] First hand-authored Wayfinder hero character
 - [x] Visual approval at thumbnail, normal UI, and enlarged sizes
 - [x] Initial semantic body, head, face, limb, and accessory anchors
 - [ ] Extract reusable body and head foundations
-- [ ] Extract face features and expression presets
+- [x] Extract face features and implement seven expression presets
+- [ ] Review the seven-expression reference sheet visually
 - [ ] Extract modular hair components
 - [ ] Extract outfit, limb, footwear, and accessory layers
 - [ ] Implement explicit occlusion and compatibility rules
