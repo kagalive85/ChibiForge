@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { countHeroParts, wayfinderHero } from "../engine/character/hero";
 import { renderCharacterSvg } from "../engine/render-svg";
-import { downloadSvg } from "../browser/svg";
+import { downloadSvg, downloadSvgAsPng } from "../browser/svg";
 
 type PreviewScale = "thumbnail" | "ui" | "detail";
 
@@ -18,6 +18,20 @@ const characterSvg = renderCharacterSvg(wayfinderHero, {
 
 export default function CharacterPreview() {
   const [scale, setScale] = useState<PreviewScale>("ui");
+  const [exportStatus, setExportStatus] = useState("");
+
+  const exportPng = async () => {
+    try {
+      await downloadSvgAsPng(
+        characterSvg,
+        "chibiforge-wayfinder.png",
+        2,
+      );
+      setExportStatus("PNG export complete · 2×");
+    } catch {
+      setExportStatus("PNG export could not be created in this browser");
+    }
+  };
 
   return (
     <section className="character-stage" aria-label="Wayfinder character preview">
@@ -47,15 +61,31 @@ export default function CharacterPreview() {
           <strong>The Wayfinder</strong>
           <span>Chibi Classic · {countHeroParts()} scene parts · Style v1</span>
         </div>
-        <button
-          className="export-button"
-          type="button"
-          onClick={() => downloadSvg(characterSvg, "chibiforge-wayfinder.svg")}
-        >
-          <span aria-hidden="true">↓</span>
-          Export SVG
-        </button>
+        <div className="export-actions">
+          <button
+            className="export-button"
+            type="button"
+            onClick={() => {
+              downloadSvg(characterSvg, "chibiforge-wayfinder.svg");
+              setExportStatus("SVG export complete");
+            }}
+          >
+            <span aria-hidden="true">↓</span>
+            Export SVG
+          </button>
+          <button
+            className="export-button export-button--secondary"
+            type="button"
+            onClick={() => void exportPng()}
+          >
+            <span aria-hidden="true">▧</span>
+            Export PNG
+          </button>
+        </div>
       </div>
+      <span className="export-status" role="status" aria-live="polite">
+        {exportStatus}
+      </span>
     </section>
   );
 }
