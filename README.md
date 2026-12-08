@@ -10,7 +10,7 @@ The goal is not to replace every art discipline with arbitrary geometry. The goa
 
 **Phase:** Implementation Green — Slice A authorized  
 **Implementation status:** Slice A scaffold committed; dependency lockfile and executable verification pending  
-**Current milestone:** Slice B3/B4 — art-directed style tokens and deterministic SVG serialization.
+**Current milestone:** Slice C — build and visually approve the first hand-authored hero character.
 
 ## Development setup
 
@@ -31,7 +31,7 @@ npm test
 npm run build
 ```
 
-The repository contains the initial application shell, quality-tool configuration, and committed npm lockfile. Slice A passed GitHub Actions: formatting, lint, TypeScript typecheck, tests, and production build. The renderer-neutral geometry helpers and scene graph are implemented and covered by passing tests. Deterministic SVG serialization and the first chibi style profile are next.
+The repository contains the initial application shell, quality-tool configuration, and committed npm lockfile. Slice A passed GitHub Actions: formatting, lint, TypeScript typecheck, tests, and production build. The renderer-neutral geometry helpers, scene graph, validated `chibi-classic` style profile, and deterministic SVG renderer are implemented. CI has passed the expanded engine tests and production build. The next focus is the first hand-authored character.
 
 ## Design principles
 
