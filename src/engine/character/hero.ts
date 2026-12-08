@@ -137,7 +137,7 @@ export const wayfinderHero: CharacterScene = {
       244,
       43,
       8,
-      "#49323A",
+      palette.hairBase,
       0,
       0.16,
     ),
@@ -179,7 +179,7 @@ export const wayfinderHero: CharacterScene = {
         { type: "cubicTo", x1: 137, y1: 151, x2: 103, y2: 151, x: 83, y: 139 },
         { type: "close" },
       ],
-      "#668BAE",
+      palette.capeBase,
     ),
 
     path(
@@ -273,7 +273,7 @@ export const wayfinderHero: CharacterScene = {
         { type: "lineTo", x: 88, y: 174 },
         { type: "close" },
       ],
-      "#7FA6C8",
+      palette.clothPrimary,
       3.5,
     ),
     path(
@@ -317,7 +317,7 @@ export const wayfinderHero: CharacterScene = {
         { type: "quadraticTo", x1: 120, y1: 210, x: 98, y: 204 },
         { type: "close" },
       ],
-      "#E8CDA6",
+      palette.clothSecondary,
       2,
     ),
     roundedRect("waist-belt", 62, "Waist belt", 82, 190, 76, 9, 4, palette.shoe, 2.5),
@@ -330,7 +330,7 @@ export const wayfinderHero: CharacterScene = {
         { type: "moveTo", x: 120, y: 163 },
         { type: "lineTo", x: 120, y: 184 },
       ],
-      "#B79A78",
+      palette.clothShadow,
       1.5,
     ),
 
@@ -364,7 +364,7 @@ export const wayfinderHero: CharacterScene = {
         { type: "lineTo", x: 130, y: 148 },
         { type: "close" },
       ],
-      "#C97773",
+      palette.accent,
       2.5,
     ),
 
