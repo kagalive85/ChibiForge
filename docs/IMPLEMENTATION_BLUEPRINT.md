@@ -116,7 +116,7 @@ Versioned Character Specification
        SVG          PNG / ImageData
 ```
 
-The playground calls public engine APIs. It must not contain character geometry rules itself.
+The playground calls public engine APIs. It must not contain character geometry rules itself. Browser-only rasterization and download behavior belongs to `adapters/browser`, not the platform-neutral engine.
 
 ### 5.2 Module boundaries
 
@@ -129,7 +129,7 @@ Keep modules conceptually separate from day one; use a simple source layout unti
 - `generators`: variant resolution and family-level generation contracts
 - `character`: character specification, parts, anchors, compatibility and composition
 - `render-svg`: deterministic SVG serialization
-- `render-canvas`: rasterization and PNG export
+- `adapters/browser`: Canvas rasterization, PNG export, and browser downloads
 - `playground`: React inspection and authoring UI
 - `fixtures`: curated examples and reference configurations
 
