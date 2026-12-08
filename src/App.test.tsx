@@ -11,6 +11,7 @@ describe("ChibiForge workshop shell", () => {
     expect(markup).toContain("Rendering foundation");
     expect(markup).toContain("Hero character");
     expect(markup).toContain("Controlled variation");
-    expect(markup).toContain("Character renderer not yet implemented");
+    expect(markup).toContain("The Wayfinder");
+    expect(markup).toContain("Export SVG");
   });
 });
