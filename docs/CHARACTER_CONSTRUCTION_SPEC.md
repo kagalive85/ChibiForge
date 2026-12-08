@@ -1,6 +1,6 @@
 # Character Construction Specification
 
-**Status:** Semantic anchors, reusable head, hair, body, outfit and accessory layers, and expression-driven face layer implemented  
+**Status:** Fixed Wayfinder part registry, compatibility validation, deterministic dependency ordering, reusable component layers, and expression-driven face layer implemented  
 **Reference fixture:** `src/engine/character/hero.ts`  
 **Anchor registry:** `src/engine/character/anchors.ts`  
 **Style baseline:** `chibi-classic` v1
@@ -68,6 +68,8 @@ Keep the first extraction visually identical to the fixed Wayfinder. Do not comb
 - Mirroring is opt-in per part. Asymmetrical details (hair fringe, satchel, pins, straps) must not be mirrored automatically.
 - Visual overlap is intentional only when represented by the declared draw-order relationship.
 
+The first fixed implementation is `src/engine/character/composition.ts`. Its six registered Wayfinder components declare their slots, required parts, required/provided anchors and mirror policy. Validation covers unknown/duplicate part IDs, duplicate slots/providers, missing required parts/anchors, explicitly incompatible IDs and dependency cycles. The composer resolves the required-part graph deterministically, then sorts scene nodes by their existing numeric `layer.order` values. This is a fixed-reference composition layer, not yet a general local-coordinate attachment engine: anchor requirements are validated, but anchor positions are not yet used to calculate transforms. Component bounds, body/pose compatibility and semantic occlusion constraints remain to be implemented.
+
 ## 6. Face and expression contract
 
 Face identity and expression are separate concerns. The face assembly owns stable feature placement; an expression preset changes only controlled feature parameters and/or feature geometry. The first implementation lives in `src/engine/character/face.ts` and is exposed through `createWayfinderFace()`. The approved hairstyle is separately extracted in `src/engine/character/hair.ts` and exposed through `createWayfinderHair()`; its asymmetric silhouette is explicitly not mirrorable by default. The body foundation (trousers, hands and neck) is extracted in `src/engine/character/body.ts` and exposed through `createWayfinderBody()`. Outfit geometry (cloak, tunic, sleeves, belt, scarf and footwear) is extracted in `src/engine/character/outfit.ts` and exposed through `createWayfinderOutfit()`. The satchel, strap, flap and button are extracted in `src/engine/character/accessories.ts` and exposed through `createWayfinderAccessories()`, positioned from the `satchelCenter` semantic anchor.
@@ -88,7 +90,10 @@ This is the refined first expression pass, not final visual sign-off for all sev
 8. [x] Extract the fixed body foundation and outfit layers, retaining the approved draw-order values.
 9. [x] Extract the fixed satchel, strap, flap and button as an anchored accessory layer.
 10. Extract remaining accessory slots and compatibility constraints.
-11. Add a small curated variation set only after each extracted group has a stable visual review.
+11. [x] Register the six fixed Wayfinder components and validate slots, dependencies, anchor requirements/providers, explicit incompatibilities and dependency cycles.
+12. [x] Compose the approved Wayfinder through deterministic dependency ordering and preserve the fixture SVG byte-for-byte.
+13. Add local anchor transforms, bounds, body/pose compatibility and semantic occlusion constraints.
+14. Add a small curated variation set only after each extracted group has a stable visual review.
 
 ## 8. Acceptance criteria
 
