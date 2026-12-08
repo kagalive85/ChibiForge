@@ -40,7 +40,8 @@
 - [ ] Extract reusable body and head foundations
 - [x] Extract face features and implement seven expression presets
 - [ ] Review the seven-expression reference sheet visually
-- [ ] Extract modular hair components
+- [x] Extract the approved Wayfinder hairstyle into a reusable layer
+- [ ] Expand modular hair components and compatible silhouettes
 - [ ] Extract outfit, limb, footwear, and accessory layers
 - [ ] Implement explicit occlusion and compatibility rules
 - [ ] Add deterministic seeded variation after extracted parts pass visual review
