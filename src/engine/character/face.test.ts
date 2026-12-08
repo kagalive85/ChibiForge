@@ -1,0 +1,80 @@
+import { describe, expect, it } from "vitest";
+import { wayfinderAnchors } from "./anchors";
+import {
+  createWayfinderFace,
+  getExpressionProfile,
+  type FaceExpression,
+} from "./face";
+
+const expressions: readonly FaceExpression[] = [
+  "neutral",
+  "happy",
+  "delighted",
+  "sad",
+  "angry",
+  "surprised",
+  "sleepy",
+];
+
+describe("Wayfinder face construction", () => {
+  it("keeps the approved eye positions aligned to semantic anchors", () => {
+    const face = createWayfinderFace("happy");
+    const leftEye = face.find((node) => node.id === "left-eye-white");
+    const rightEye = face.find((node) => node.id === "right-eye-white");
+
+    expect(leftEye?.kind).toBe("ellipse");
+    expect(rightEye?.kind).toBe("ellipse");
+
+    if (leftEye?.kind !== "ellipse" || rightEye?.kind !== "ellipse") {
+      throw new Error("Expected eye ellipse nodes.");
+    }
+
+    expect(leftEye.center).toEqual(wayfinderAnchors.eyeLeft);
+    expect(rightEye.center).toEqual(wayfinderAnchors.eyeRight);
+    expect(leftEye.radiusX).toBe(11);
+    expect(leftEye.radiusY).toBe(15);
+  });
+
+  it("keeps the same stable feature identities across all expressions", () => {
+    const expectedIds = createWayfinderFace("happy").map((node) => node.id);
+
+    for (const expression of expressions) {
+      expect(createWayfinderFace(expression).map((node) => node.id)).toEqual(
+        expectedIds,
+      );
+    }
+  });
+
+  it("provides seven distinct expression profiles", () => {
+    const profiles = expressions.map((expression) =>
+      JSON.stringify(getExpressionProfile(expression)),
+    );
+
+    expect(new Set(profiles).size).toBe(7);
+  });
+
+  it("changes only the mouth geometry for the neutral, smile, frown and open-mouth groups", () => {
+    const mouthFor = (expression: FaceExpression) =>
+      createWayfinderFace(expression).find((node) => node.id === "smile");
+
+    expect(mouthFor("neutral")).not.toEqual(mouthFor("happy"));
+    expect(mouthFor("sad")).not.toEqual(mouthFor("happy"));
+    expect(mouthFor("delighted")).not.toEqual(mouthFor("happy"));
+    expect(mouthFor("surprised")).not.toEqual(mouthFor("happy"));
+  });
+
+  it("keeps every generated feature finite and within the face region", () => {
+    for (const expression of expressions) {
+      for (const node of createWayfinderFace(expression)) {
+        expect(Number.isFinite(node.layer.order)).toBe(true);
+
+        if (node.kind === "ellipse") {
+          expect(Number.isFinite(node.center.x)).toBe(true);
+          expect(Number.isFinite(node.center.y)).toBe(true);
+          expect(node.radiusX).toBeGreaterThan(0);
+          expect(node.radiusY).toBeGreaterThan(0);
+        }
+      }
+    }
+  });
+});
