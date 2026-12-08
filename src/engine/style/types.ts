@@ -65,9 +65,7 @@ export class StyleValidationError extends Error {
   readonly issues: readonly StyleValidationIssue[];
 
   constructor(issues: readonly StyleValidationIssue[]) {
-    super(
-      issues.map((issue) => `${issue.path}: ${issue.message}`).join("\n"),
-    );
+    super(issues.map((issue) => `${issue.path}: ${issue.message}`).join("\n"));
     this.name = "StyleValidationError";
     this.issues = issues;
   }

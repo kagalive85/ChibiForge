@@ -96,10 +96,7 @@ export function validateStyleProfile(profile: StyleProfile): void {
     issues.push({ path: "version", message: "must be a positive integer" });
   }
 
-  if (
-    !Number.isFinite(profile.outline.outerWidth) ||
-    profile.outline.outerWidth <= 0
-  ) {
+  if (!Number.isFinite(profile.outline.outerWidth) || profile.outline.outerWidth <= 0) {
     issues.push({
       path: "outline.outerWidth",
       message: "must be a finite positive number",
@@ -117,13 +114,7 @@ export function validateStyleProfile(profile: StyleProfile): void {
     });
   }
 
-  addRangeIssue(
-    issues,
-    "shading.shadowOpacity",
-    profile.shading.shadowOpacity,
-    0,
-    1,
-  );
+  addRangeIssue(issues, "shading.shadowOpacity", profile.shading.shadowOpacity, 0, 1);
   addRangeIssue(
     issues,
     "shading.highlightIntensity",
@@ -134,23 +125,14 @@ export function validateStyleProfile(profile: StyleProfile): void {
   addFiniteIssue(issues, "shading.shadowOffsetX", profile.shading.shadowOffsetX);
   addFiniteIssue(issues, "shading.shadowOffsetY", profile.shading.shadowOffsetY);
 
-  if (
-    !Number.isFinite(profile.shading.shadowBlur) ||
-    profile.shading.shadowBlur < 0
-  ) {
+  if (!Number.isFinite(profile.shading.shadowBlur) || profile.shading.shadowBlur < 0) {
     issues.push({
       path: "shading.shadowBlur",
       message: "must be a finite non-negative number",
     });
   }
 
-  addRangeIssue(
-    issues,
-    "shape.cornerRoundness",
-    profile.shape.cornerRoundness,
-    0,
-    1,
-  );
+  addRangeIssue(issues, "shape.cornerRoundness", profile.shape.cornerRoundness, 0, 1);
   addFiniteIssue(
     issues,
     "proportions.headToBodyRatio",
@@ -162,11 +144,7 @@ export function validateStyleProfile(profile: StyleProfile): void {
     "proportions.bodyWidthRatio",
     profile.proportions.bodyWidthRatio,
   );
-  addFiniteIssue(
-    issues,
-    "proportions.limbWidth",
-    profile.proportions.limbWidth,
-  );
+  addFiniteIssue(issues, "proportions.limbWidth", profile.proportions.limbWidth);
   addFiniteIssue(issues, "spacing.minimumGap", profile.spacing.minimumGap);
   addFiniteIssue(
     issues,

@@ -31,9 +31,7 @@ describe("chibi-classic style profile", () => {
       },
     };
 
-    expect(() => validateSemanticPalette(invalidPalette)).toThrow(
-      StyleValidationError,
-    );
+    expect(() => validateSemanticPalette(invalidPalette)).toThrow(StyleValidationError);
 
     try {
       validateSemanticPalette(invalidPalette);
@@ -60,8 +58,6 @@ describe("chibi-classic style profile", () => {
       },
     };
 
-    expect(() => validateStyleProfile(invalidStyle)).toThrow(
-      StyleValidationError,
-    );
+    expect(() => validateStyleProfile(invalidStyle)).toThrow(StyleValidationError);
   });
 });
