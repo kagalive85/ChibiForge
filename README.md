@@ -30,6 +30,7 @@ npm run lint
 npm run typecheck
 npm test
 npm run build
+npm run export:wayfinder
 ```
 
 The repository contains the initial application shell, committed npm lockfile, renderer-neutral geometry and scene graph, validated `chibi-classic` style profile, deterministic SVG renderer, and the first hand-authored Wayfinder character. The studio renders the character live, offers thumbnail/UI/detail inspection scales, and exports the generated SVG and high-density PNG through a separate browser adapter. Scene serialization rejects invalid layer metadata, malformed clipping rectangles, unsupported path starts, and non-finite geometry. GitHub Actions has passed formatting, lint, typecheck, unit tests, and production build for the current engine and studio integration.
