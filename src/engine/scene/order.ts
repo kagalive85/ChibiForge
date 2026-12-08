@@ -20,9 +20,7 @@ function compareNodes(a: SceneNode, b: SceneNode): number {
  * Returns a new scene tree with sibling nodes sorted by semantic layer order.
  * Equal layer orders use node IDs as a deterministic tie-breaker.
  */
-export function sortSceneNodes(
-  nodes: readonly SceneNode[],
-): readonly SceneNode[] {
+export function sortSceneNodes(nodes: readonly SceneNode[]): readonly SceneNode[] {
   return [...nodes]
     .sort(compareNodes)
     .map((node) =>
