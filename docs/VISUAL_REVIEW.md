@@ -1,6 +1,6 @@
 # Wayfinder Visual Review
 
-**Review state:** Owner-approved visual direction; construction extraction underway  
+**Review state:** Wayfinder owner-approved; extracted fixture parity verified; expression variants awaiting owner review  
 **Approval:** The project owner approved the rendered Wayfinder review as exactly the intended visual direction.  
 **Fixture:** `npm run export:wayfinder` → `artifacts/wayfinder.svg`  
 **Source:** `src/engine/character/hero.ts`  
@@ -34,6 +34,15 @@ The owner approved this character and direction. Preserve the following qualitie
 - Fine accents such as the hair pin, satchel button, and garment seams are primarily detail-scale features, as expected.
 - All authored scene colors are drawn from the versioned semantic style palette; the hero fixture contains no standalone color literals.
 - The generated art is vector geometry, not an embedded raster illustration.
+
+
+## Component extraction parity
+
+The reusable head, hair, body, outfit and satchel layers were extracted without changing the approved fixture. A byte-for-byte SHA-256 comparison of the pre-extraction CI SVG and the current CI SVG produced the same digest: `a23a89982013f497040f954230bf58deb096997266409b5e2508491007698e6e`. This confirms the fixed Wayfinder render remains unchanged after the modular extraction.
+
+## Expression reference pass
+
+The seven-expression SVG gallery is generated in CI. Internal review confirmed that the refined profiles now separate the open delighted smile, round surprised mouth, downward angry grimace and sad frown. The non-default variants bring their brow strokes forward for readability; the approved `happy` profile retains its original brow layer order. The expression set remains pending owner visual sign-off.
 
 ## Preservation rule
 
