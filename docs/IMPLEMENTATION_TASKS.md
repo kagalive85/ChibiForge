@@ -39,6 +39,8 @@ The initial Vite/React/TypeScript shell, scripts, lint/format configuration, smo
 
 ## 2. Slice B — Core scene and SVG renderer
 
+**Progress:** B1 core math and B2 renderer-neutral scene nodes/bounds are implemented. The current CI run passed formatting, lint, typecheck, unit tests, and production build. B3 style tokens and B4 SVG serialization remain.
+
 ### B1. Core math
 - Define logical coordinate units and numeric precision policy.
 - Implement point, rectangle, bounds, and affine transform helpers.
