@@ -1,34 +1,35 @@
 # ChibiForge Roadmap
 
-**Status:** Initial planning baseline
+**Status:** Design foundation recorded; implementation blueprint ready for review
 
 ## Phase 0 — Design foundation
 - [x] Establish project vision and boundaries
 - [x] Record initial art direction from supplied references
-- [x] Propose rendering pipeline and package boundaries
-- [ ] Review and approve architecture
-- [ ] Produce implementation blueprint
+- [x] Propose rendering pipeline and module boundaries
+- [x] Produce detailed implementation blueprint
+- [ ] Approve implementation blueprint
+- [ ] Mark Implementation Green
 
 ## Phase 1 — Rendering foundation
 - [ ] TypeScript project scaffold and development scripts
 - [ ] Core coordinate, transform, bounds, and seeded-random utilities
-- [ ] Versioned asset specification
-- [ ] Scene graph and layer ordering
-- [ ] Shared style tokens and palette definitions
-- [ ] SVG renderer
-- [ ] Basic raster export
-- [ ] Unit and renderer tests
+- [ ] Versioned asset specification and validation
+- [ ] Renderer-neutral scene graph and explicit layer ordering
+- [ ] Shared style tokens and initial chibi-classic profile
+- [ ] Deterministic SVG renderer
+- [ ] PNG export from the shared scene representation
+- [ ] Unit, renderer, and visual fixture tests
 
 ## Phase 2 — Chibi character vertical slice
-- [ ] Character specification and defaults
-- [ ] Body and head construction
-- [ ] Face feature system
-- [ ] Hair component system
-- [ ] Outfit and accessory layers
-- [ ] Expression presets
+- [ ] Character specification and stable defaults
+- [ ] Body, head, and attachment anchors
+- [ ] Face feature and expression system
+- [ ] Modular hair components
+- [ ] Outfit, limbs, and accessory layers
+- [ ] Explicit occlusion and compatibility rules
 - [ ] Deterministic seeded variation
-- [ ] Character reference sheet
-- [ ] Playground controls and export
+- [ ] Character reference sheet at multiple sizes
+- [ ] Playground controls, comparison, and export
 
 ## Phase 3 — Asset family expansion
 - [ ] Weapons and equipment
@@ -53,4 +54,4 @@
 
 ## Milestone exit rule
 
-A phase is not complete because its checklist is mostly implemented. It is complete when its acceptance criteria, tests, examples, and visual review are satisfied.
+A phase is not complete because its checklist is mostly implemented. It is complete when its acceptance criteria, tests, examples, and visual review are satisfied. The detailed first-slice acceptance criteria are defined in [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md).
