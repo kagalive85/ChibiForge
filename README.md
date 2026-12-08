@@ -9,8 +9,8 @@ The goal is not to replace every art discipline with arbitrary geometry. The goa
 ## Project status
 
 **Phase:** First reusable chibi character vertical slice underway  
-**Implementation status:** Engine core, approved Wayfinder visual fixture, reusable head/hair/body/outfit/accessory layers, seven-profile expression builder, live studio selector, and initial fixed-part compatibility/composition system implemented  
-**Current milestone:** Define deterministic attachment/compatibility rules for the extracted parts, then expand the curated variation set
+**Implementation status:** Engine core, approved Wayfinder visual fixture, reusable head/hair/body/outfit/accessory layers, seven-profile expression builder, live studio selector, fixed-part compatibility/composition system, and translation-only anchor attachment helper implemented  
+**Current milestone:** Integrate local anchor positions into component definitions, then add bounds/pose/occlusion constraints before curated variation
 
 ## Development setup
 
