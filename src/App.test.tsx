@@ -13,5 +13,8 @@ describe("ChibiForge workshop shell", () => {
     expect(markup).toContain("Controlled variation");
     expect(markup).toContain("The Wayfinder");
     expect(markup).toContain("Export SVG");
+    expect(markup).toContain("Thumbnail");
+    expect(markup).toContain("UI size");
+    expect(markup).toContain("Detail");
   });
 });
