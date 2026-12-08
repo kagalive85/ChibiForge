@@ -74,7 +74,7 @@ Face identity and expression are separate concerns. The face assembly owns stabl
 
 The initial seven expression profiles are implemented: neutral, happy, delighted, sad, angry, surprised and sleepy. The face builder preserves stable feature IDs and the approved eye anchor positions. It varies eye openness, iris offset, brow shape, mouth geometry and blush intensity. The fixed Wayfinder fixture uses the `happy` profile to preserve its approved expression.
 
-This is the first expression pass, not final visual sign-off for all seven faces. The reference sheet and visual review still need to confirm readability at normal UI size before the expression system is considered complete.
+This is the refined first expression pass, not final visual sign-off for all seven faces. Internal review of the generated reference sheet confirmed improved separation among delighted, surprised, sad and angry. The default happy profile preserves its original brow order. Owner review at normal UI size is still required before the expression system is considered complete.
 
 ## 7. Extraction sequence
 
