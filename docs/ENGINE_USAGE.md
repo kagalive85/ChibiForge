@@ -1,0 +1,82 @@
+# ChibiForge Engine Usage
+
+This page documents the currently implemented vertical slice. It is not a promise that the future character-specification or procedural-generation APIs already exist.
+
+## 1. Render a character to SVG
+
+The engine API is platform-neutral. It accepts a renderer-neutral scene and returns an SVG string.
+
+```ts
+import {
+  createWayfinderHero,
+  renderCharacterSvg,
+} from "./engine";
+
+const scene = createWayfinderHero();
+
+const svg = renderCharacterSvg(scene, {
+  width: 768,
+  padding: 24,
+});
+
+// `svg` is a deterministic string. It does not create a Blob,
+// touch the DOM, or require React.
+```
+
+If only one output dimension is supplied, the SVG renderer derives the other dimension from the scene's padded bounds. Supplying both dimensions sets the output dimensions while preserving the scene inside the SVG viewBox.
+
+## 2. Use the initial style profile
+
+The first character uses the versioned `chibi-classic` style profile. Palette roles are semantic rather than component-specific color literals.
+
+```ts
+import {
+  getStyleProfile,
+  validateStyleProfile,
+} from "./engine";
+
+const style = getStyleProfile("chibi-classic");
+validateStyleProfile(style);
+
+const cloakColor = style.palette.roles.capeBase;
+```
+
+The current profile includes semantic roles for outline, skin, hair, eyes, cloth, cape, leather, accent, and footwear. Style IDs and versions are explicit so future visual changes can be versioned rather than silently altering existing fixtures.
+
+## 3. Export in a browser
+
+Browser-specific downloads are deliberately outside the engine entry point.
+
+```ts
+import { downloadSvg, downloadSvgAsPng } from "./browser/svg";
+
+downloadSvg(svg, "wayfinder.svg");
+
+// Rasterize the same SVG at twice its intrinsic pixel dimensions.
+await downloadSvgAsPng(svg, "wayfinder.png", 2);
+```
+
+PNG export uses the browser's SVG image decoding and Canvas APIs. It supports scale multipliers greater than zero and up to four. Browser capability and download permissions can affect whether a download succeeds.
+
+## 4. Current limitations
+
+- The Wayfinder is a fixed hand-authored scene, not yet a generated character.
+- CharacterSpec, ResolvedCharacter, seeded component selection, anchors, compatibility rules, and expression presets are future slices.
+- The SVG renderer supports the current scene node types and explicit gradients; unsupported effects are not silently approximated.
+- The browser PNG adapter has automated scale validation but still needs cross-browser output review.
+- Human visual approval of the Wayfinder at thumbnail, UI, and enlarged sizes is still required before extracting a reusable character-part catalogue.
+
+## 5. Quality checks
+
+Run the following from the repository root:
+
+```bash
+npm ci
+npm run format:check
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
+
+The test suite covers geometry, scene ordering and bounds, style validation, deterministic SVG serialization, browser-adapter scale validation, and the platform-neutral engine boundary.
