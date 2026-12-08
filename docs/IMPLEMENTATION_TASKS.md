@@ -81,7 +81,7 @@ The initial Vite/React/TypeScript shell, scripts, lint/format configuration, smo
 
 ## 3. Slice C — Hero character art approval
 
-**Progress:** The Wayfinder is now authored as a fixed, named scene fixture. The browser studio renders the SVG directly from the shared engine and provides an SVG download. Human visual approval is still pending.
+**Progress:** The Wayfinder is now authored as a fixed, named scene fixture. The browser studio renders the SVG directly from the shared engine, provides thumbnail/UI/detail inspection scales, and offers SVG download. Human visual approval is still pending.
 
 ### C1. Hand-authored hero
 
