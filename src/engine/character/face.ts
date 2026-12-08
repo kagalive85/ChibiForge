@@ -17,7 +17,7 @@ export type FaceExpression =
   | "surprised"
   | "sleepy";
 
-type MouthStyle = "soft-smile" | "neutral" | "frown" | "open";
+type MouthStyle = "soft-smile" | "neutral" | "frown" | "grimace" | "open-round" | "open-wide";
 
 interface ExpressionProfile {
   readonly eyeScaleX: number;
@@ -48,27 +48,27 @@ const expressionProfiles: Readonly<
     blushOpacity: 0.35,
   },
   delighted: {
-    eyeScaleX: 1.04,
-    eyeScaleY: 1.08,
+    eyeScaleX: 1.08,
+    eyeScaleY: 1.1,
     irisOffsetY: 3,
     brow: "raised-inner",
-    mouth: "open",
-    blushOpacity: 0.48,
+    mouth: "open-wide",
+    blushOpacity: 0.5,
   },
   sad: {
-    eyeScaleX: 0.98,
+    eyeScaleX: 0.95,
     eyeScaleY: 0.92,
-    irisOffsetY: 4,
+    irisOffsetY: 5,
     brow: "raised-inner",
     mouth: "frown",
     blushOpacity: 0.12,
   },
   angry: {
-    eyeScaleX: 1.02,
-    eyeScaleY: 0.9,
-    irisOffsetY: 2,
+    eyeScaleX: 0.92,
+    eyeScaleY: 0.76,
+    irisOffsetY: 1,
     brow: "angled-in",
-    mouth: "frown",
+    mouth: "grimace",
     blushOpacity: 0.08,
   },
   surprised: {
@@ -76,7 +76,7 @@ const expressionProfiles: Readonly<
     eyeScaleY: 1.22,
     irisOffsetY: 3,
     brow: "raised-inner",
-    mouth: "open",
+    mouth: "open-round",
     blushOpacity: 0.24,
   },
   sleepy: {
@@ -195,17 +195,46 @@ function browCommands(
 }
 
 function mouthNode(style: MouthStyle): SceneNode {
-  if (style === "open") {
+  if (style === "open-round") {
     return ellipse(
       "smile",
       115,
-      "Open mouth",
+      "Surprised open mouth",
       120,
       117,
       5.5,
       7,
       palette.hairBase,
       1.8,
+    );
+  }
+
+  if (style === "open-wide") {
+    return ellipse(
+      "smile",
+      115,
+      "Delighted open smile",
+      120,
+      117,
+      8.5,
+      5.2,
+      palette.hairBase,
+      1.8,
+    );
+  }
+
+  if (style === "grimace") {
+    return line(
+      "smile",
+      115,
+      "Angry grimace",
+      [
+        { type: "moveTo", x: 111, y: 116 },
+        { type: "lineTo", x: 120, y: 121 },
+        { type: "lineTo", x: 129, y: 116 },
+      ],
+      palette.hairBase,
+      2.6,
     );
   }
 
