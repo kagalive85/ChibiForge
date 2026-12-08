@@ -18,9 +18,9 @@ describe("Wayfinder component compatibility", () => {
     const forward = resolveCharacterPartOrder(defaultWayfinderPartIds).map(
       (part) => part.id,
     );
-    const reverse = resolveCharacterPartOrder([...defaultWayfinderPartIds].reverse()).map(
-      (part) => part.id,
-    );
+    const reverse = resolveCharacterPartOrder(
+      [...defaultWayfinderPartIds].reverse(),
+    ).map((part) => part.id);
 
     expect(reverse).toEqual(forward);
     expect(forward.indexOf("wayfinder-body")).toBeLessThan(
@@ -72,7 +72,10 @@ describe("Wayfinder component compatibility", () => {
       expect.arrayContaining([
         expect.objectContaining({ code: "duplicate-slot" }),
         expect.objectContaining({ code: "duplicate-anchor-provider" }),
-        expect.objectContaining({ code: "unknown-part", partId: "unknown-part" }),
+        expect.objectContaining({
+          code: "unknown-part",
+          partId: "unknown-part",
+        }),
       ]),
     );
   });
@@ -102,10 +105,7 @@ describe("Wayfinder component compatibility", () => {
 
   it("reports duplicate selections instead of silently deduplicating them", () => {
     expect(
-      validateCharacterPartSelection([
-        "wayfinder-body",
-        "wayfinder-body",
-      ]),
+      validateCharacterPartSelection(["wayfinder-body", "wayfinder-body"]),
     ).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
@@ -118,9 +118,9 @@ describe("Wayfinder component compatibility", () => {
 
   it("composes byte-stable node data regardless of requested part order", () => {
     const standard = composeWayfinderCharacter();
-    const reversed = composeWayfinderCharacter([
-      ...defaultWayfinderPartIds,
-    ].reverse());
+    const reversed = composeWayfinderCharacter(
+      [...defaultWayfinderPartIds].reverse(),
+    );
 
     expect(reversed).toEqual(standard);
   });
