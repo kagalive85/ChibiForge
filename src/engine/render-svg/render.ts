@@ -1,8 +1,4 @@
-import {
-  expandBounds,
-  formatNumber,
-  type Bounds,
-} from "../core/geometry";
+import { expandBounds, formatNumber, type Bounds } from "../core/geometry";
 import { getSceneBounds } from "../scene/bounds";
 import { sortSceneNodes } from "../scene/order";
 import type {
@@ -63,9 +59,7 @@ function numberAttribute(value: number): string {
   }
 }
 
-function transformAttribute(
-  transform: SceneNode["transform"],
-): string | null {
+function transformAttribute(transform: SceneNode["transform"]): string | null {
   if (transform === undefined) {
     return null;
   }
@@ -103,10 +97,7 @@ function assertNonEmptyId(id: string, kind: string): void {
   }
 }
 
-function paintValue(
-  paint: ScenePaint,
-  gradientIds: ReadonlySet<string>,
-): string {
+function paintValue(paint: ScenePaint, gradientIds: ReadonlySet<string>): string {
   if (paint.kind === "solid") {
     if (paint.color.trim().length === 0) {
       throw new SvgRenderError("INVALID_SCENE", "Solid paint cannot be empty.");
@@ -133,12 +124,9 @@ function styleAttributes(
   style: ShapeStyle | undefined,
   gradientIds: ReadonlySet<string>,
 ): string {
-  const fill =
-    style?.fill === undefined ? "none" : paintValue(style.fill, gradientIds);
+  const fill = style?.fill === undefined ? "none" : paintValue(style.fill, gradientIds);
   const stroke =
-    style?.stroke === undefined
-      ? null
-      : paintValue(style.stroke.paint, gradientIds);
+    style?.stroke === undefined ? null : paintValue(style.stroke.paint, gradientIds);
 
   let attributes = ` fill="${fill}"`;
 
@@ -225,9 +213,7 @@ function renderNode(
   switch (node.kind) {
     case "group": {
       const clip =
-        node.clip === undefined
-          ? ""
-          : ` clip-path="url(#${clipSvgId(node.id)})"`;
+        node.clip === undefined ? "" : ` clip-path="url(#${clipSvgId(node.id)})"`;
       const children = sortSceneNodes(node.children);
       const opening = `<g${base}${clip}>`;
 
@@ -237,9 +223,7 @@ function renderNode(
 
       return [
         `${indent}${opening}`,
-        ...children.map((child) =>
-          renderNode(child, gradientIds, depth + 1),
-        ),
+        ...children.map((child) => renderNode(child, gradientIds, depth + 1)),
         `${indent}</g>`,
       ].join("\n");
     }
@@ -339,9 +323,7 @@ function validateGradients(
 
       if (
         stop.opacity !== undefined &&
-        (!Number.isFinite(stop.opacity) ||
-          stop.opacity < 0 ||
-          stop.opacity > 1)
+        (!Number.isFinite(stop.opacity) || stop.opacity < 0 || stop.opacity > 1)
       ) {
         throw new SvgRenderError(
           "INVALID_SCENE",
@@ -445,12 +427,14 @@ function resolveFrame(
     height,
   };
 
-  const outputWidth = options.width ?? options.height
-    ? options.width ?? (options.height! * width) / height
-    : width;
-  const outputHeight = options.height ?? options.width
-    ? options.height ?? (options.width! * height) / width
-    : height;
+  const outputWidth =
+    (options.width ?? options.height)
+      ? (options.width ?? (options.height! * width) / height)
+      : width;
+  const outputHeight =
+    (options.height ?? options.width)
+      ? (options.height ?? (options.width! * height) / width)
+      : height;
 
   if (
     !Number.isFinite(outputWidth) ||
@@ -521,14 +505,15 @@ export function renderCharacterSvg(
     );
   }
 
-  const defs = gradients.length > 0 || collectGroups(scene.nodes).length > 0
-    ? [
-        "  <defs>",
-        ...gradients.map(renderGradient),
-        ...collectGroups(scene.nodes).map(renderClip),
-        "  </defs>",
-      ]
-    : [];
+  const defs =
+    gradients.length > 0 || collectGroups(scene.nodes).length > 0
+      ? [
+          "  <defs>",
+          ...gradients.map(renderGradient),
+          ...collectGroups(scene.nodes).map(renderClip),
+          "  </defs>",
+        ]
+      : [];
 
   const background =
     options.background === undefined || options.background === null

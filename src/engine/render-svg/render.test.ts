@@ -45,8 +45,8 @@ describe("deterministic SVG renderer", () => {
 
     expect(first).toBe(second);
     expect(first).toContain('<svg xmlns="http://www.w3.org/2000/svg"');
-    expect(first.indexOf('cf-node-62-6f-64-79')).toBeLessThan(
-      first.indexOf('cf-node-68-65-61-64-20-26-20-66-61-63-65'),
+    expect(first.indexOf("cf-node-62-6f-64-79")).toBeLessThan(
+      first.indexOf("cf-node-68-65-61-64-20-26-20-66-61-63-65"),
     );
   });
 
@@ -112,7 +112,7 @@ describe("deterministic SVG renderer", () => {
 
     const svg = renderCharacterSvg(scene);
     expect(svg).toContain("<linearGradient");
-    expect(svg).toContain("stop-opacity=\"0.8\"");
+    expect(svg).toContain('stop-opacity="0.8"');
     expect(svg).toContain("url(#cf-gradient-77-61-72-6d-20-67-6c-6f-77)");
   });
 
@@ -142,7 +142,7 @@ describe("deterministic SVG renderer", () => {
 
     const svg = renderCharacterSvg(scene);
     expect(svg).toContain("<clipPath");
-    expect(svg).toContain("clip-path=\"url(#cf-clip-68-61-69-72-20-67-72-6f-75-70)\"");
+    expect(svg).toContain('clip-path="url(#cf-clip-68-61-69-72-20-67-72-6f-75-70)"');
     expect(svg).toContain('transform="matrix(1 0 0 1 2 3)"');
   });
 
@@ -152,9 +152,9 @@ describe("deterministic SVG renderer", () => {
   });
 
   it("rejects empty scenes, duplicate IDs, and missing gradients", () => {
-    expect(() =>
-      renderCharacterSvg({ ...baseScene, nodes: [] }),
-    ).toThrow(SvgRenderError);
+    expect(() => renderCharacterSvg({ ...baseScene, nodes: [] })).toThrow(
+      SvgRenderError,
+    );
 
     expect(() =>
       renderCharacterSvg({
