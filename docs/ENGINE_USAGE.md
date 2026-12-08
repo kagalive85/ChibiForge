@@ -75,7 +75,7 @@ Generate all seven complete-character SVG fixtures with:
 npm run export:expressions
 ```
 
-This writes one SVG per expression to `artifacts/expressions/`. CI publishes the set as `wayfinder-expression-fixtures`.
+This writes one SVG per expression plus a self-contained `index.html` gallery to `artifacts/expressions/`. Open the gallery in a browser to compare the complete character at a glance. CI publishes the gallery and SVG set as `wayfinder-expression-fixtures`.
 
 ## 5. Export in a browser
 
