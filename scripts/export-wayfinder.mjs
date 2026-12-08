@@ -22,7 +22,6 @@ try {
 
   await mkdir("artifacts", { recursive: true });
   await writeFile("artifacts/wayfinder.svg", svg, "utf8");
-  process.stdout.write("Exported artifacts/wayfinder.svg\n");
 } finally {
   await server.close();
 }
