@@ -43,7 +43,17 @@ const cloakColor = style.palette.roles.capeBase;
 
 The current profile includes semantic roles for outline, skin, hair, eyes, cloth, cape, leather, accent, and footwear. The Wayfinder fixture uses only colors resolved from these semantic roles; its authored scene contains no standalone color literals. Style IDs and versions are explicit so future visual changes can be versioned rather than silently altering existing fixtures.
 
-## 3. Export in a browser
+## 3. Export a reproducible SVG fixture
+
+Run the Vite-powered export command from the repository root:
+
+```bash
+npm run export:wayfinder
+```
+
+It writes `artifacts/wayfinder.svg` from the committed Wayfinder scene and renderer. The generated directory is ignored by Git. CI also publishes this SVG as a downloadable workflow artifact.
+
+## 4. Export in a browser
 
 Browser-specific downloads are deliberately outside the engine entry point.
 
