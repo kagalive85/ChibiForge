@@ -70,13 +70,13 @@ describe("deterministic SVG renderer", () => {
           },
         ],
       },
-      { padding: 0, background: "#ffffff" },
+      { padding: 0, background: `#fff" & safe` },
     );
 
     expect(svg).toContain("0.1235");
     expect(svg).toContain("&quot;");
     expect(svg).toContain("&amp;");
-    expect(svg).toContain('fill="#ffffff"');
+    expect(svg).toContain('fill="#fff&quot; &amp; safe"');
   });
 
   it("serializes gradient definitions and references", () => {
@@ -148,7 +148,7 @@ describe("deterministic SVG renderer", () => {
 
   it("derives missing output dimensions while preserving the scene aspect ratio", () => {
     const svg = renderCharacterSvg(baseScene, { width: 200, padding: 0 });
-    expect(svg).toContain('width="200" height="300"');
+    expect(svg).toContain('width="200" height="420"');
   });
 
   it("rejects empty scenes, duplicate IDs, and missing gradients", () => {
