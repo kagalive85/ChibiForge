@@ -48,7 +48,8 @@
 - [ ] Implement explicit occlusion and compatibility rules
 - [ ] Add deterministic seeded variation after extracted parts pass visual review
 - [ ] Produce a character reference sheet at multiple sizes
-- [ ] Add playground controls, comparison, and export
+- [x] Add live expression selector with selected-expression SVG/PNG export
+- [ ] Add remaining playground controls, comparison, and export
 
 ## Phase 3 — Asset family expansion
 - [ ] Weapons and equipment
