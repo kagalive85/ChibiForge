@@ -1,9 +1,9 @@
 # ChibiForge Implementation Blueprint
 
-**Status:** Proposed for implementation review  
+**Status:** Implementation Green — approved to begin  
 **Version:** 0.1  
 **Scope:** First production-quality vertical slice — deterministic chibi character rendering  
-**Implementation status:** Not started
+**Implementation status:** Not started; approval authorizes Slice A only
 
 ---
 
@@ -163,63 +163,58 @@ Use explicit public types. The examples below are conceptual contracts; implemen
 type CharacterSpec = {
   schemaVersion: 1;
   id: string;
-  seed: number;
   styleId: string;
   body: {
     bodyType: "compact" | "rounded" | "slim";
-    skinTone: string;
+    skinTone: string; // registered semantic token ID
     heightProfile: "short" | "standard";
   };
   face: {
-    eyeStyle: string;
-    eyeColor: string;
-    expression: string;
+    eyeStyle: string; // registered component ID
+    eyeColor: string; // palette token or validated override
+    expression: string; // registered expression ID
     freckles?: boolean;
     blush?: boolean;
   };
   hair: {
-    style: string;
+    style: string; // registered component ID
     primaryColor: string;
     secondaryColor?: string;
-    accessory?: string;
+    accessory?: string; // registered component ID
   };
   outfit: {
-    style: string;
+    style: string; // registered component ID
     primaryColor: string;
     secondaryColor: string;
     accentColor: string;
   };
-  accessories: string[];
+  accessories: string[]; // registered component IDs
   pose: "front" | "threeQuarter";
 };
 ```
 
 Rules:
+- A spec records authored intent and explicit overrides; it does not contain a random seed or hidden random state.
 - All saved specs carry a schema version.
-- Stable IDs identify component definitions, not display labels.
-- Optional omissions receive documented defaults during normalisation.
-- Arbitrary unvalidated colour strings must not flow directly into render output.
-- A fully specified character must not silently change appearance because a global default changes.
+- Component and expression values are stable registered IDs, not display labels.
+- Colours reference semantic palette/style tokens where possible; explicit overrides are validated and normalized.
+- Optional omissions receive documented defaults during normalization.
+- A fully specified or previously resolved character must not silently change appearance because a global default changes.
+- Save a `ResolvedCharacter` when an exact procedural result must be frozen and reproduced.
 
 ### 6.2 Generation request
 
 ```ts
-type GenerateCharacterRequest = {
-  spec: CharacterSpec;
+type GenerationRequest = {
+  seed: number;
   variation?: {
     enabled: boolean;
-    seed?: number;
     categories?: Array<"hair" | "outfit" | "accessory" | "expression">;
-  };
-  output?: {
-    width: number;
-    height: number;
-    padding: number;
   };
 };
 ```
 
-Generation should be a pure operation over its inputs. Any implicit variation must be derived from the explicit seed and documented constraints.
+The request owns the root seed. Generation is a pure operation over the validated CharacterSpec, this request, and the explicitly versioned component/style registries. Output dimensions and framing are not generation inputs; they belong to renderer/export options.
 
 ### 6.3 Scene graph
 
@@ -236,17 +231,19 @@ Do not create a broad SVG DOM clone. Add primitives only when a real asset needs
 
 ### 6.4 Public engine API
 
-Initial target:
+Initial platform-neutral target:
 
 ```ts
 validateCharacterSpec(input: unknown): CharacterSpec;
 normaliseCharacterSpec(spec: CharacterSpec): CharacterSpec;
-generateCharacter(request: GenerateCharacterRequest): CharacterScene;
+resolveCharacter(spec: CharacterSpec, request: GenerationRequest): ResolvedCharacter;
+composeCharacter(resolved: ResolvedCharacter): CharacterScene;
 renderCharacterSvg(scene: CharacterScene, options?: SvgRenderOptions): string;
-renderCharacterPng(scene: CharacterScene, options: PngRenderOptions): Promise<Blob>;
 ```
 
-The public API should return typed errors for invalid specifications, unknown component IDs, impossible combinations, and unsupported output options. Avoid silent fallback to unrelated assets.
+Browser rasterization and download helpers are exposed by a separate browser adapter, not the core API. For example, the browser adapter may convert the shared scene/SVG representation to a PNG Blob. The core API must not import browser APIs or return browser-only types.
+
+The public API returns actionable typed errors for invalid specifications, unknown component IDs, impossible combinations, and unsupported renderer options. Avoid silent fallback to unrelated assets.
 
 ## 7. Determinism and seeded variation
 
@@ -422,23 +419,26 @@ First milestone is about quality and a clean API, not premature optimisation.
 - JSON copy and SVG/PNG download
 - End-to-end checks
 
-## 16. Acceptance criteria — Implementation Green
+## 16. Implementation Green — design approval to begin implementation
 
-The first vertical slice is eligible for implementation approval when the blueprint and source-of-truth documents agree, and the planned slice includes:
-1. A strict TypeScript project that installs and builds reproducibly.
-2. A validated, versioned CharacterSpec.
-3. One visually approved chibi character constructed entirely from code-defined geometry.
-4. At least six distinct expressions.
-5. Multiple compatible hair, outfit, and accessory options.
-6. Explicit anchors and deterministic occlusion ordering.
-7. Repeatable seeded generation with independent category streams.
-8. Stable SVG output.
-9. PNG export from the same scene representation at multiple dimensions.
-10. A playground that exercises the public API and exports results.
-11. Unit, renderer, and visual fixture tests in CI.
-12. A README quick-start that renders and exports a character without the playground.
+**Decision: APPROVED.** This gate authorizes implementation to begin; it does not claim that the engine has been implemented, tested, or released.
 
-A checklist alone is not enough: the implementation must pass tests and the reference sheet must meet the visual quality bar.
+The design gate is satisfied when:
+1. The architecture review resolutions are incorporated into the source-of-truth blueprint.
+2. The engine/core versus browser-adapter boundary is explicit and consistent across documents.
+3. The authored `CharacterSpec`, seeded `GenerationRequest`, `ResolvedCharacter`, and `CharacterScene` stages have unambiguous responsibilities.
+4. Seed ownership and independent named random streams are specified.
+5. Component IDs, palette tokens, compatibility, anchors, and deterministic occlusion rules are defined.
+6. Generation inputs are separate from render/export dimensions and browser-only types.
+7. Versioning, renderer parity, error behavior, and visual review gates are documented.
+8. The implementation task breakdown is dependency-ordered and has acceptance checks.
+9. The first implementation milestone is constrained to Slice A, then the hero-character vertical slice; future asset families remain deferred.
+
+All nine design conditions are now documented across this blueprint, the architecture review, and the implementation task breakdown.
+
+**Implementation authorization:** begin with Slice A (repository scaffold and quality gates). Continue through the planned slices in order. Stop for human visual review after the hand-authored hero character; do not begin procedural variation until that art is approved.
+
+**Important distinction:** the 12 release-quality criteria are not prerequisites for this design approval. They remain delivery criteria for ChibiForge 0.1 and must pass before the first release is called complete.
 
 ## 17. Risks and mitigations
 
@@ -461,7 +461,7 @@ ChibiForge 0.1 is ready when a developer can import the engine, provide or gener
 
 ## 19. Architecture review resolutions (authoritative)
 
-The decisions in [ARCHITECTURE_REVIEW.md](ARCHITECTURE_REVIEW.md) supersede any conflicting or less-specific wording earlier in this blueprint. These clarifications are part of the implementation contract.
+The decisions in [ARCHITECTURE_REVIEW.md](ARCHITECTURE_REVIEW.md) are incorporated into the sections above and form the implementation contract. If an example elsewhere conflicts with these normative contracts, the normative contracts govern.
 
 ### 19.1 Three distinct data stages
 
@@ -507,7 +507,7 @@ Build and art-direct one hero character before expanding the catalogue. Review t
 
 ### 19.10 Platform-neutral public API target
 
-The earlier illustrative API should be interpreted with the following separation:
+The platform-neutral public API is:
 
 ```ts
 validateCharacterSpec(input: unknown): CharacterSpec;
