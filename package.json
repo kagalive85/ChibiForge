@@ -15,7 +15,8 @@
     "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\" \"*.{json,js,ts,html}\" \".github/workflows/*.yml\"",
     "format": "prettier --write \"src/**/*.{ts,tsx,css}\" \"*.{json,js,ts,html}\" \".github/workflows/*.yml\"",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "export:wayfinder": "node scripts/export-wayfinder.mjs"
   },
   "dependencies": {
     "react": "^19.3.0",
