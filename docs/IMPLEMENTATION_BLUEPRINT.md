@@ -458,3 +458,63 @@ A checklist alone is not enough: the implementation must pass tests and the refe
 ChibiForge 0.1 is ready when a developer can import the engine, provide or generate a valid character specification, render the same character consistently as SVG or PNG at chosen dimensions, inspect the result in the playground, and rely on automated tests to catch deterministic, structural, and visual regressions.
 
 **The standard is not “it renders.” The standard is “it looks deliberately art-directed, is reproducible, and is genuinely useful in a game.”**
+
+## 19. Architecture review resolutions (authoritative)
+
+The decisions in [ARCHITECTURE_REVIEW.md](ARCHITECTURE_REVIEW.md) supersede any conflicting or less-specific wording earlier in this blueprint. These clarifications are part of the implementation contract.
+
+### 19.1 Three distinct data stages
+
+The engine must distinguish:
+
+- **CharacterSpec:** versioned, serializable authored intent and explicit overrides.
+- **ResolvedCharacter:** a fully resolved deterministic record of component IDs, normalized values, palette tokens, resolved choices, root seed, generator version, and style version.
+- **CharacterScene:** renderer-neutral geometry and style primitives. Rendering performs no procedural selection.
+
+The same ResolvedCharacter must compose into the same CharacterScene regardless of output backend.
+
+### 19.2 Seed ownership
+
+The generation request owns the root seed. CharacterSpec does not carry hidden random state. Named independent random streams are derived from the root seed for categories such as hair, outfit, accessories, and expression. The ResolvedCharacter records the effective seed and resolved choices so it can be reproduced without rerolling.
+
+### 19.3 Semantic component and palette IDs
+
+Component styles, expressions, body profiles, hair styles, outfits, and accessories use stable registered IDs, not unconstrained display strings. Palette roles and semantic colour tokens are preferred over raw colour values. Explicit colour overrides are validated and normalized. Unknown IDs and invalid combinations produce actionable typed errors; no silent substitution is permitted.
+
+### 19.4 Composition constraints
+
+Component definitions declare attachment slots, provided anchors, compatibility constraints, bounds, and ordering relationships. The composer resolves ordering deterministically. Missing anchors, incompatible components, and ordering cycles are errors. The illustrative draw-order list in section 8.3 is the default chibi character profile, not a universal ordering rule for every future asset family.
+
+### 19.5 Platform-neutral engine boundary
+
+Core generation, scene construction, and SVG serialization must not depend on React, Vite, DOM types, window, or document. Browser Canvas rasterization and download helpers live in a separate browser adapter consumed by the playground. The public core API must not return browser-only Blob values. A Node raster adapter may be added later without changing CharacterSpec or CharacterScene.
+
+### 19.6 Generation and rendering options
+
+Generation is independent of output dimensions. Width, height, fit, padding, background, and pixel ratio belong to renderer/export options. One resolved character and scene must be renderable at multiple output sizes without regeneration.
+
+### 19.7 Versioned visual behavior
+
+Resolved output records schemaVersion, generatorVersion, styleId, and styleVersion. Changes that alter component meaning or visual geometry are versioned. Saved specifications must not silently acquire a new appearance because a default, component definition, or style profile changed. Use explicit migrations or preserve the prior resolved output.
+
+### 19.8 Renderer parity
+
+The scene graph is the single source of visual geometry. SVG and raster adapters consume the same scene. Numeric formatting, node identifiers, attribute ordering, bounds, and viewBox framing must be canonicalized for stable SVG serialization. Renderer-specific capabilities are declared; unsupported effects return typed errors or documented fallbacks rather than silently disappearing.
+
+### 19.9 Visual gate
+
+Build and art-direct one hero character before expanding the catalogue. Review the fixed reference fixtures at thumbnail, normal UI, and enlarged inspection sizes. Intentional visual changes require updated evidence and a short review note. Automated diffs flag changes; human review decides whether the art improved.
+
+### 19.10 Platform-neutral public API target
+
+The earlier illustrative API should be interpreted with the following separation:
+
+```ts
+validateCharacterSpec(input: unknown): CharacterSpec;
+normaliseCharacterSpec(spec: CharacterSpec): CharacterSpec;
+resolveCharacter(spec: CharacterSpec, request: GenerationRequest): ResolvedCharacter;
+composeCharacter(resolved: ResolvedCharacter): CharacterScene;
+renderCharacterSvg(scene: CharacterScene, options?: SvgRenderOptions): string;
+```
+
+Raster output is provided by an environment-specific adapter, for example a browser adapter that returns Blob, rather than by the platform-neutral core.
