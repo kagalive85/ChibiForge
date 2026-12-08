@@ -1,6 +1,6 @@
 # ChibiForge Roadmap
 
-**Status:** Architecture review complete; implementation design refinement in progress
+**Status:** Architecture review complete; implementation planning ready
 
 ## Phase 0 — Design foundation
 - [x] Establish project vision and boundaries
@@ -9,8 +9,8 @@
 - [x] Produce detailed implementation blueprint
 - [x] Complete independent architecture review
 - [x] Resolve engine/browser boundary, data stages, seed ownership, and renderer contracts
-- [ ] Complete implementation task breakdown and final consistency check
-- [ ] Mark Implementation Green
+- [x] Produce dependency-ordered implementation task breakdown
+- [ ] Final consistency review and Implementation Green
 
 ## Phase 1 — Rendering foundation
 - [ ] TypeScript project scaffold and development scripts
@@ -56,4 +56,4 @@
 
 ## Milestone exit rule
 
-A phase is not complete because its checklist is mostly implemented. It is complete when its acceptance criteria, tests, examples, and visual review are satisfied. The detailed first-slice acceptance criteria are defined in [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md); review decisions are recorded in [ARCHITECTURE_REVIEW.md](ARCHITECTURE_REVIEW.md).
+A phase is not complete because its checklist is mostly implemented. It is complete when its acceptance criteria, tests, examples, and visual review are satisfied. See [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md), [ARCHITECTURE_REVIEW.md](ARCHITECTURE_REVIEW.md), and [IMPLEMENTATION_TASKS.md](IMPLEMENTATION_TASKS.md) for the first-slice contracts, decisions, and task sequence.
