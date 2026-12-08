@@ -1,11 +1,11 @@
 # ChibiForge Implementation Task Breakdown
 
-**Status:** Ready for implementation planning  
+**Status:** Implementation Green — ready to begin  
 **Blueprint:** [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md)  
 **Architecture decisions:** [ARCHITECTURE_REVIEW.md](ARCHITECTURE_REVIEW.md)  
 **Implementation status:** Not started
 
-This document turns the approved architecture direction into a dependency-ordered implementation plan. It is not authorization to expand scope beyond the first chibi character vertical slice.
+This document is the dependency-ordered implementation plan authorized by Implementation Green. It does not authorize scope expansion beyond the first chibi character vertical slice.
 
 ## 0. Delivery rules
 
