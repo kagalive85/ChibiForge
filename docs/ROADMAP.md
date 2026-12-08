@@ -13,6 +13,8 @@
 - [x] Final consistency review and Implementation Green (design approval; implementation not started)
 
 ## Phase 1 — Rendering foundation
+
+**Progress note:** The initial application shell and CI workflow are committed. The lockfile, clean-install proof, and CI execution remain outstanding; no engine or character-rendering code exists yet.
 - [ ] TypeScript project scaffold and development scripts
 - [ ] Core coordinate, transform, bounds, and seeded-random utilities
 - [ ] Versioned CharacterSpec, ResolvedCharacter, and validation
