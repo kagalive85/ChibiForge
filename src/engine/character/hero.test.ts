@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getSceneBounds } from "../scene/bounds";
+import { chibiClassicStyle } from "../style/chibi-classic";
 import { renderCharacterSvg } from "../render-svg/render";
 import { countHeroParts, createWayfinderHero, wayfinderHero } from "./hero";
 
@@ -19,6 +20,22 @@ describe("Wayfinder hero fixture", () => {
     expect(bounds).not.toBeNull();
     expect(bounds?.width).toBeGreaterThan(100);
     expect(bounds?.height).toBeGreaterThan(150);
+  });
+
+  it("uses only semantic colors from the shared style palette", () => {
+    const paletteColors = new Set(
+      Object.values(chibiClassicStyle.palette.roles),
+    );
+    const sceneColors = JSON.stringify(wayfinderHero).match(
+      /"color":"(#[0-9a-fA-F]{3,8})"/g,
+    ) ?? [];
+
+    expect(sceneColors.length).toBeGreaterThan(20);
+
+    for (const serializedColor of sceneColors) {
+      const color = serializedColor.slice(9, -1);
+      expect(paletteColors.has(color)).toBe(true);
+    }
   });
 
   it("renders to deterministic SVG from the shared scene", () => {
