@@ -37,7 +37,8 @@
 - [x] First hand-authored Wayfinder hero character
 - [x] Visual approval at thumbnail, normal UI, and enlarged sizes
 - [x] Initial semantic body, head, face, limb, and accessory anchors
-- [ ] Extract reusable body and head foundations
+- [x] Extract the reusable head silhouette and ear foundation
+- [ ] Extract the reusable body foundation
 - [x] Extract face features and implement seven expression presets
 - [ ] Review the seven-expression reference sheet visually
 - [x] Extract the approved Wayfinder hairstyle into a reusable layer
