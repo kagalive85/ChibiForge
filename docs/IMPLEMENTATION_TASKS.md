@@ -3,7 +3,7 @@
 **Status:** Implementation Green — ready to begin  
 **Blueprint:** [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md)  
 **Architecture decisions:** [ARCHITECTURE_REVIEW.md](ARCHITECTURE_REVIEW.md)  
-**Implementation status:** Slices A and B verified; Slice C underway
+**Implementation status:** Slices A and B verified; initial Slice C implementation complete, visual approval pending
 
 This document is the dependency-ordered implementation plan authorized by Implementation Green. It does not authorize scope expansion beyond the first chibi character vertical slice.
 
@@ -81,7 +81,11 @@ The initial Vite/React/TypeScript shell, scripts, lint/format configuration, smo
 
 ## 3. Slice C — Hero character art approval
 
+**Progress:** The Wayfinder is now authored as a fixed, named scene fixture. The browser studio renders the SVG directly from the shared engine and provides an SVG download. Human visual approval is still pending.
+
 ### C1. Hand-authored hero
+
+**Status:** Initial implementation complete; visual approval pending
 - Construct one full-body chibi character from code-defined geometry.
 - Establish silhouette, head/body ratio, face focal hierarchy, outline hierarchy, palette, and restrained shading.
 - Use a neutral background and a simple presentation frame only for review.
@@ -89,6 +93,8 @@ The initial Vite/React/TypeScript shell, scripts, lint/format configuration, smo
 **Acceptance:** the character is approved at thumbnail, normal UI, and enlarged inspection sizes. The silhouette and face remain clear at all sizes. Do not start randomized component generation before approval.
 
 ### C2. Reference fixture
+
+**Status:** Fixed scene fixture and deterministic SVG tests implemented; multi-size visual review pending
 - Save the approved character as a fixed fixture.
 - Record the spec/configuration and style profile used to produce it.
 - Export SVG and raster review images.
