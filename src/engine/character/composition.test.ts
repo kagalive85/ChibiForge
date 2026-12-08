@@ -77,6 +77,54 @@ describe("Wayfinder component compatibility", () => {
     );
   });
 
+  it("reports explicitly incompatible registered parts", () => {
+    const outfit = wayfinderComponentRegistry["wayfinder-outfit"];
+    const registry = {
+      ...wayfinderComponentRegistry,
+      "wayfinder-outfit": {
+        ...outfit,
+        incompatibleWith: ["wayfinder-hair"],
+      },
+    };
+
+    expect(
+      validateCharacterPartSelection(defaultWayfinderPartIds, registry),
+    ).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          code: "incompatible-part",
+          partId: "wayfinder-outfit",
+          relatedPartId: "wayfinder-hair",
+        }),
+      ]),
+    );
+  });
+
+  it("reports duplicate selections instead of silently deduplicating them", () => {
+    expect(
+      validateCharacterPartSelection([
+        "wayfinder-body",
+        "wayfinder-body",
+      ]),
+    ).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          code: "duplicate-part",
+          partId: "wayfinder-body",
+        }),
+      ]),
+    );
+  });
+
+  it("composes byte-stable node data regardless of requested part order", () => {
+    const standard = composeWayfinderCharacter();
+    const reversed = composeWayfinderCharacter([
+      ...defaultWayfinderPartIds,
+    ].reverse());
+
+    expect(reversed).toEqual(standard);
+  });
+
   it("detects dependency cycles", () => {
     const base = wayfinderComponentRegistry["wayfinder-body"];
     const registry = {
