@@ -5,7 +5,6 @@ import type {
   PathCommand,
   PathNode,
   RoundedRectNode,
-  SceneNode,
   ScenePaint,
   ShapeStyle,
 } from "../scene/types";
