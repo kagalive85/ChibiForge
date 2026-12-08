@@ -136,24 +136,25 @@ export function validateStyleProfile(profile: StyleProfile): void {
   }
 
   addRangeIssue(issues, "shape.cornerRoundness", profile.shape.cornerRoundness, 0, 1);
-  addFiniteIssue(
-    issues,
-    "proportions.headToBodyRatio",
-    profile.proportions.headToBodyRatio,
-  );
-  addFiniteIssue(issues, "proportions.eyeScale", profile.proportions.eyeScale);
-  addFiniteIssue(
-    issues,
-    "proportions.bodyWidthRatio",
-    profile.proportions.bodyWidthRatio,
-  );
-  addFiniteIssue(issues, "proportions.limbWidth", profile.proportions.limbWidth);
-  addFiniteIssue(issues, "spacing.minimumGap", profile.spacing.minimumGap);
-  addFiniteIssue(
-    issues,
-    "spacing.accessoryClearance",
-    profile.spacing.accessoryClearance,
-  );
+  for (const [path, value] of [
+    ["proportions.headToBodyRatio", profile.proportions.headToBodyRatio],
+    ["proportions.eyeScale", profile.proportions.eyeScale],
+    ["proportions.bodyWidthRatio", profile.proportions.bodyWidthRatio],
+    ["proportions.limbWidth", profile.proportions.limbWidth],
+  ] as const) {
+    if (!Number.isFinite(value) || value <= 0) {
+      issues.push({ path, message: "must be a finite positive number" });
+    }
+  }
+
+  for (const [path, value] of [
+    ["spacing.minimumGap", profile.spacing.minimumGap],
+    ["spacing.accessoryClearance", profile.spacing.accessoryClearance],
+  ] as const) {
+    if (!Number.isFinite(value) || value < 0) {
+      issues.push({ path, message: "must be a finite non-negative number" });
+    }
+  }
 
   if (issues.length > 0) {
     throw new StyleValidationError(issues);
