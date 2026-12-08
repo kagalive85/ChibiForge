@@ -13,9 +13,7 @@ describe("Wayfinder body foundation", () => {
       "right-hand",
       "neck",
     ]);
-    expect(nodes.map((node) => node.layer.order)).toEqual([
-      40, 41, 70, 71, 80,
-    ]);
+    expect(nodes.map((node) => node.layer.order)).toEqual([40, 41, 70, 71, 80]);
   });
 
   it("aligns hands and neck to the semantic anchor registry", () => {
