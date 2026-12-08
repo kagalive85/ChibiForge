@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sortSceneNodes } from "./order";
+import { sortSceneNodes, walkSceneNodes } from "./order";
 import type { SceneNode } from "./types";
 
 describe("scene ordering", () => {
@@ -73,6 +73,38 @@ describe("scene ordering", () => {
 
     expect(sorted[0].children.map((node) => node.id)).toEqual(["body", "head"]);
     expect(group.children.map((node) => node.id)).toEqual(["head", "body"]);
+  });
+
+  it("walks nested nodes in deterministic depth-first order", () => {
+    const group: SceneNode = {
+      kind: "group",
+      id: "character",
+      layer: { id: "character", order: 0 },
+      children: [
+        {
+          kind: "ellipse",
+          id: "head",
+          layer: { id: "head", order: 20 },
+          center: { x: 0, y: 0 },
+          radiusX: 4,
+          radiusY: 4,
+        },
+        {
+          kind: "ellipse",
+          id: "body",
+          layer: { id: "body", order: 10 },
+          center: { x: 0, y: 0 },
+          radiusX: 2,
+          radiusY: 2,
+        },
+      ],
+    };
+
+    expect(walkSceneNodes([group]).map((node) => node.id)).toEqual([
+      "character",
+      "body",
+      "head",
+    ]);
   });
 
   it("produces a JSON-serializable scene tree", () => {
