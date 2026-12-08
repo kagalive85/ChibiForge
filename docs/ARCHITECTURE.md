@@ -65,7 +65,7 @@ Core generation, scene construction, and SVG serialization must not import React
 Use React + Vite for the interactive browser playground. It calls the public engine API and contains no character geometry rules.
 
 ### Validation and tests
-Use Zod at external data boundaries and Vitest for unit and renderer tests. Use fixed visual fixtures and browser screenshots for human-reviewed visual regression.
+Use Zod at external data boundaries and Vitest for unit and renderer tests. A boundary test guards the engine against React and browser API dependencies. Use fixed visual fixtures and browser screenshots for human-reviewed visual regression.
 
 ### GPU and publishing
 Defer WebGL/WebGPU until a concrete requirement or profiling justifies it. Defer separately published packages until the internal public API has proven stable.
