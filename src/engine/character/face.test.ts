@@ -56,12 +56,12 @@ describe("Wayfinder face construction", () => {
   it(
     "provides distinct mouth geometry for neutral, smile, frown and open-mouth groups",
     () => {
-    const mouthFor = (expression: FaceExpression) =>
-      createWayfinderFace(expression).find((node) => node.id === "smile");
+      const mouthFor = (expression: FaceExpression) =>
+        createWayfinderFace(expression).find((node) => node.id === "smile");
 
-    expect(mouthFor("neutral")).not.toEqual(mouthFor("happy"));
-    expect(mouthFor("sad")).not.toEqual(mouthFor("happy"));
-    expect(mouthFor("delighted")).not.toEqual(mouthFor("happy"));
+      expect(mouthFor("neutral")).not.toEqual(mouthFor("happy"));
+      expect(mouthFor("sad")).not.toEqual(mouthFor("happy"));
+      expect(mouthFor("delighted")).not.toEqual(mouthFor("happy"));
       expect(mouthFor("surprised")).not.toEqual(mouthFor("happy"));
     },
   );
