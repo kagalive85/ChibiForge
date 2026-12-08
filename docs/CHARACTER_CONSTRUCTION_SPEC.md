@@ -74,20 +74,21 @@ Face identity and expression are separate concerns. The face assembly owns stabl
 
 The initial seven expression profiles are implemented: neutral, happy, delighted, sad, angry, surprised and sleepy. The face builder preserves stable feature IDs and the approved eye anchor positions. It varies eye openness, iris offset, brow shape, mouth geometry and blush intensity. The fixed Wayfinder fixture uses the `happy` profile to preserve its approved expression.
 
-This is the refined first expression pass, not final visual sign-off for all seven faces. Internal review of the generated reference sheet confirmed improved separation among delighted, surprised, sad and angry. The default happy profile preserves its original brow order. Owner review at normal UI size is still required before the expression system is considered complete.
+This is the refined first expression pass, not final visual sign-off for all seven faces. Internal review of the generated reference sheet confirmed improved separation among delighted, surprised, sad and angry. The default happy profile preserves its original brow order. Owner review of the reference sheet is still required before the expression system is considered complete.
 
 ## 7. Extraction sequence
 
 1. Record and test the Wayfinder anchor registry.
 2. [x] Extract the head silhouette, ears and lower-face shading into a reusable head layer without changing the approved fixture.
 3. [x] Extract face features into a reusable builder and implement the seven named expression profiles.
-4. Visually review the expression set and refine the profiles while preserving the approved happy fixture.
-5. [x] Extract the approved Wayfinder's fixed asymmetric hairstyle into a reusable scene layer, preserving its back/front/fringe/highlight and ornament draw order.
-6. Expand hair into a small bounded set of compatible silhouette/fringe definitions.
-7. [x] Extract the fixed body foundation and outfit layers, retaining the approved draw-order values.
-8. [x] Extract the fixed satchel, strap, flap and button as an anchored accessory layer.
-9. Extract remaining accessory slots and compatibility constraints.
-10. Add a small curated variation set only after each extracted group has a stable visual review.
+4. [x] Generate and internally review the expression set; refine the profiles while preserving the approved happy fixture.
+5. Obtain owner visual sign-off on the seven-expression reference sheet.
+6. [x] Extract the approved Wayfinder's fixed asymmetric hairstyle into a reusable scene layer, preserving its back/front/fringe/highlight and ornament draw order.
+7. Expand hair into a small bounded set of compatible silhouette/fringe definitions.
+8. [x] Extract the fixed body foundation and outfit layers, retaining the approved draw-order values.
+9. [x] Extract the fixed satchel, strap, flap and button as an anchored accessory layer.
+10. Extract remaining accessory slots and compatibility constraints.
+11. Add a small curated variation set only after each extracted group has a stable visual review.
 
 ## 8. Acceptance criteria
 
