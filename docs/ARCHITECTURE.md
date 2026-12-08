@@ -121,7 +121,7 @@ Missing anchors, incompatible combinations, and ordering cycles are actionable e
 
 The approved Wayfinder now has an initial fixed component registry and composer in `src/engine/character/composition.ts`. The six registered parts declare slots, required parts, required/provided semantic anchors, optional incompatibilities, and mirror policy metadata. Validation reports unknown or duplicate selections, duplicate slots/providers, missing parts/anchors, explicit incompatibilities, and dependency cycles as typed issues. Composition resolves required-part dependencies deterministically and sorts the resulting renderer-neutral nodes by their existing numeric `layer.order`.
 
-This first pass validates anchor requirements but does not yet calculate anchor-to-anchor transforms: the extracted builders still author geometry in the approved Wayfinder's shared logical coordinate frame. Local component bounds, transform-based attachment, body/pose profiles, and semantic occlusion constraints remain future composition work. See [CHARACTER_CONSTRUCTION_SPEC.md](CHARACTER_CONSTRUCTION_SPEC.md) for the current contract and remaining acceptance criteria.
+A translation-only helper, `attachSceneNodesAtAnchor()`, is also implemented and tested. It moves a local part's source anchor to a target point by composing an affine translation onto the root nodes, preserving existing transforms and leaving source geometry untouched. The fixed Wayfinder registry does not yet invoke this helper automatically: its approved builders still use the shared reference coordinate frame. Rotation/scale-aware attachment, local component bounds, body/pose profiles, and semantic occlusion constraints remain future composition work. See [CHARACTER_CONSTRUCTION_SPEC.md](CHARACTER_CONSTRUCTION_SPEC.md) for the current contract and remaining acceptance criteria.
 
 ## 9. Coordinate and scene conventions
 
@@ -144,6 +144,7 @@ Renderer capabilities must be explicit. Unsupported effects return a typed error
 - Schema validation and migration tests
 - Geometry, transforms, and bounds tests
 - Component compatibility, anchor-provider, deterministic dependency-order and ordering-cycle tests
+- Translation-based anchor attachment, transform composition and group-root inheritance tests
 - Stable SVG serialization and output-bound tests
 - Browser raster export tests at multiple dimensions
 - Fixed visual fixtures reviewed at thumbnail, normal UI, and enlarged sizes
