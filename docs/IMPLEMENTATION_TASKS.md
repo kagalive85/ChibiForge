@@ -105,7 +105,7 @@ The initial Vite/React/TypeScript shell, renderer-neutral engine, deterministic 
 
 ## 4. Slice D — Typed character system
 
-**Progress:** Initial semantic anchors are implemented in `src/engine/character/anchors.ts`, exported from the character API, and covered by tests. The anchor and extraction contract is documented in [CHARACTER_CONSTRUCTION_SPEC.md](CHARACTER_CONSTRUCTION_SPEC.md). These are reference anchors only; modular part composition is not yet implemented. The first expression-driven face builder is also implemented and exported, with tests for stable feature IDs, anchor alignment, seven distinct profiles and valid geometry. Visual review of the complete expression sheet remains outstanding.
+**Progress:** Initial semantic anchors are implemented in `src/engine/character/anchors.ts`, exported from the character API, and covered by tests. The anchor and extraction contract is documented in [CHARACTER_CONSTRUCTION_SPEC.md](CHARACTER_CONSTRUCTION_SPEC.md). These are reference anchors only; modular part composition is not yet implemented. The first expression-driven face builder and fixed Wayfinder hair layer are implemented and exported. Tests cover stable facial feature IDs, anchor alignment, seven distinct profiles, SVG rendering, hair layer ordering and the hair-pin anchor. Visual review of the complete expression sheet remains outstanding.
 
 ### D1. Character specification
 - Define versioned `CharacterSpec` using stable registered component IDs.
@@ -123,7 +123,9 @@ The initial Vite/React/TypeScript shell, renderer-neutral engine, deterministic 
 
 ### D3. Parts, anchors, and compatibility
 - [x] Establish the first semantic anchor registry from the approved hero.
-- [ ] Extract head, face, hair, torso/outfit, limbs, footwear, and accessory definitions from the approved hero.
+- [x] Extract the first face feature builder and seven expression profiles.
+- [x] Extract the approved Wayfinder hairstyle as a reusable, asymmetric scene layer.
+- [ ] Extract head, torso/outfit, limbs, footwear, and accessory definitions from the approved hero.
 - [ ] Declare component attachment slots, bounds, allowed poses/body profiles, and ordering relationships.
 - [ ] Add compatibility checks and deterministic ordering resolution.
 
