@@ -20,11 +20,11 @@
 - [x] TypeScript project scaffold and development scripts
 - [x] Core coordinate, transform, bounds, and numeric serialization utilities
 - [x] Renderer-neutral scene graph, bounds, deterministic layer ordering, and traversal
-- [x] Shared style tokens and initial chibi-classic profile
+- [x] Shared style tokens and initial chibi-classic profile; hero colors use semantic palette roles
 - [x] Deterministic SVG renderer with strict scene validation
 - [x] Initial browser Canvas adapter for 2× PNG export
 - [ ] Cross-browser raster export review and output tests
-- [x] Core geometry, scene, style, and SVG renderer unit tests
+- [x] Core geometry, scene, style, SVG renderer, and engine-boundary unit tests
 - [x] Fixed Wayfinder scene fixture and deterministic SVG output tests
 - [x] Studio inspection controls for thumbnail, normal UI, and enlarged sizes
 - [ ] Human art review and approval at all three sizes
