@@ -42,12 +42,7 @@ export function point(x: number, y: number): Point {
   return { x, y };
 }
 
-export function rect(
-  x: number,
-  y: number,
-  width: number,
-  height: number,
-): Rect {
+export function rect(x: number, y: number, width: number, height: number): Rect {
   assertFinite(x, "x");
   assertFinite(y, "y");
   assertFinite(width, "width");
@@ -87,9 +82,7 @@ export function boundsFromPoints(points: readonly Point[]): Bounds | null {
   };
 }
 
-export function unionBounds(
-  ...items: readonly (Bounds | null)[]
-): Bounds | null {
+export function unionBounds(...items: readonly (Bounds | null)[]): Bounds | null {
   const present = items.filter((item): item is Bounds => item !== null);
 
   if (present.length === 0) {
@@ -195,20 +188,14 @@ export function multiplyTransforms(
   };
 }
 
-export function transformPoint(
-  candidate: Point,
-  transform: AffineTransform,
-): Point {
+export function transformPoint(candidate: Point, transform: AffineTransform): Point {
   return {
     x: transform.a * candidate.x + transform.c * candidate.y + transform.e,
     y: transform.b * candidate.x + transform.d * candidate.y + transform.f,
   };
 }
 
-export function transformBounds(
-  bounds: Bounds,
-  transform: AffineTransform,
-): Bounds {
+export function transformBounds(bounds: Bounds, transform: AffineTransform): Bounds {
   const left = bounds.x;
   const top = bounds.y;
   const right = bounds.x + bounds.width;

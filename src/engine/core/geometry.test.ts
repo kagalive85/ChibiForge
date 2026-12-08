@@ -81,10 +81,7 @@ describe("affine transforms", () => {
   });
 
   it("composes transforms in documented application order", () => {
-    const combined = multiplyTransforms(
-      translation(10, 5),
-      scaling(2, 3),
-    );
+    const combined = multiplyTransforms(translation(10, 5), scaling(2, 3));
 
     expect(transformPoint({ x: 2, y: 4 }, combined)).toEqual({ x: 14, y: 17 });
   });

@@ -32,10 +32,7 @@ function pathControlBounds(commands: readonly PathCommand[]): Bounds | null {
         );
         break;
       case "quadraticTo":
-        points.push(
-          { x: command.x1, y: command.y1 },
-          { x: command.x, y: command.y },
-        );
+        points.push({ x: command.x1, y: command.y1 }, { x: command.x, y: command.y });
         break;
       case "close":
         break;
