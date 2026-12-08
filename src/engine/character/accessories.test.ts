@@ -12,12 +12,7 @@ describe("Wayfinder accessories", () => {
       "satchel-flap",
       "satchel-button",
     ]);
-    expect(nodes.map((node) => node.layer.order)).toEqual([
-      140,
-      141,
-      142,
-      143,
-    ]);
+    expect(nodes.map((node) => node.layer.order)).toEqual([140, 141, 142, 143]);
   });
 
   it("positions the satchel button from its semantic center anchor", () => {
