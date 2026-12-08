@@ -5,15 +5,8 @@ import { createWayfinderHead } from "./head";
 import { createWayfinderHair } from "./hair";
 import { createWayfinderFace } from "./face";
 import { wayfinderPalette as palette, ellipse } from "./scene-builders";
-import type {
-  CharacterScene,
-  EllipseNode,
-  PathCommand,
-  PathNode,
-  RoundedRectNode,
-  ScenePaint,
-  ShapeStyle,
-} from "../scene/types";
+import { chibiClassicStyle } from "../style/chibi-classic";
+import type { CharacterScene } from "../scene/types";
 
 /**
  * The first hand-authored ChibiForge character: a friendly little wayfinder
@@ -38,7 +31,11 @@ export const wayfinderHero: CharacterScene = {
       0.16,
     ),
 
-    ...createWayfinderHead(),\n\n    ...createWayfinderOutfit(),\n\n    ...createWayfinderBody(),
+    ...createWayfinderHead(),
+
+    ...createWayfinderOutfit(),
+
+    ...createWayfinderBody(),
 
     ...createWayfinderFace("happy"),
 
