@@ -12,6 +12,9 @@ export type PaletteRole =
   | "eyeHighlight"
   | "clothPrimary"
   | "clothSecondary"
+  | "capeBase"
+  | "clothShadow"
+  | "leatherBase"
   | "accent"
   | "shoe";
 
