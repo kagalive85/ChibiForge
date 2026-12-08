@@ -105,7 +105,7 @@ The initial Vite/React/TypeScript shell, renderer-neutral engine, deterministic 
 
 ## 4. Slice D — Typed character system
 
-**Progress:** Initial semantic anchors are implemented in `src/engine/character/anchors.ts`, exported from the character API, and covered by tests. The anchor and extraction contract is documented in [CHARACTER_CONSTRUCTION_SPEC.md](CHARACTER_CONSTRUCTION_SPEC.md). These are reference anchors only; modular part composition is not yet implemented.
+**Progress:** Initial semantic anchors are implemented in `src/engine/character/anchors.ts`, exported from the character API, and covered by tests. The anchor and extraction contract is documented in [CHARACTER_CONSTRUCTION_SPEC.md](CHARACTER_CONSTRUCTION_SPEC.md). These are reference anchors only; modular part composition is not yet implemented. The first expression-driven face builder is also implemented and exported, with tests for stable feature IDs, anchor alignment, seven distinct profiles and valid geometry. Visual review of the complete expression sheet remains outstanding.
 
 ### D1. Character specification
 - Define versioned `CharacterSpec` using stable registered component IDs.
@@ -130,10 +130,14 @@ The initial Vite/React/TypeScript shell, renderer-neutral engine, deterministic 
 **Acceptance:** missing anchors, incompatible combinations, and ordering cycles fail with typed errors and useful diagnostics. The initial anchor registry alone does not satisfy this full acceptance criterion.
 
 ### D4. Expressions
-- Implement neutral, happy, delighted, sad, angry, surprised, and sleepy presets.
-- Change controlled facial feature parameters without changing character identity.
 
-**Acceptance:** all seven expressions are visibly distinguishable at normal UI size and pass the reference sheet review.
+**Status:** Initial implementation complete; visual review pending
+- [x] Implement neutral, happy, delighted, sad, angry, surprised, and sleepy profiles.
+- [x] Change controlled eye, brow, mouth, and blush features while retaining stable feature IDs and eye anchors.
+- [ ] Generate and review a seven-expression reference sheet at thumbnail and normal UI sizes.
+- [ ] Refine any expressions that are ambiguous or visually too similar.
+
+**Acceptance:** all seven expressions are visibly distinguishable at normal UI size and pass the reference sheet review. Code-level profile coverage alone does not satisfy visual acceptance.
 
 ## 5. Slice E — Controlled procedural variation
 
