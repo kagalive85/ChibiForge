@@ -32,7 +32,7 @@
 
 ## Phase 2 — Chibi character vertical slice
 
-**Progress:** The Wayfinder visual direction is approved. A semantic anchor registry and expression-driven face builder are implemented and tested. The head, fixed hairstyle, body, outfit and anchored satchel are extracted as reusable layers. The studio now exposes live expression controls. The fixed six-part Wayfinder registry, compatibility validator and deterministic composer are implemented. A translation-only anchor helper is tested; automatic attachment, part bounds and full occlusion rules remain.
+**Progress:** The Wayfinder visual direction is approved. A semantic anchor registry and expression-driven face builder are implemented and tested. The head, fixed hairstyle, body, outfit and anchored satchel are extracted as reusable layers. The studio now exposes live expression controls. The fixed six-part Wayfinder registry, compatibility validator and deterministic composer are implemented. Registered local-space parts can now opt into translation attachment through anchor metadata; the approved Wayfinder fixture remains untransformed. Rotation/scale, part bounds and full occlusion rules remain.
 
 - [x] First hand-authored Wayfinder hero character
 - [x] Visual approval at thumbnail, normal UI, and enlarged sizes
@@ -48,7 +48,8 @@
 - [x] Extract outfit, limb, and footwear layers
 - [x] Implement initial fixed Wayfinder slot/anchor/compatibility validation and deterministic dependency ordering
 - [x] Implement and test translation-only local anchor attachment
-- [ ] Integrate anchor attachment into registered parts; add scale/rotation, bounds, body/pose profiles and semantic occlusion rules
+- [x] Integrate optional local-anchor translation into registered parts
+- [ ] Add scale/rotation, bounds, body/pose profiles and semantic occlusion rules
 - [ ] Add deterministic seeded variation after extracted parts pass visual review
 - [ ] Produce a character reference sheet at multiple sizes
 - [x] Add live expression selector with selected-expression SVG/PNG export
