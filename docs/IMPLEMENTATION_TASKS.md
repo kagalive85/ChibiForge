@@ -75,6 +75,7 @@ The initial Vite/React/TypeScript shell, scripts, lint/format configuration, smo
 - Serialize scene nodes deterministically.
 - Canonicalize numeric formatting, IDs, and attribute order.
 - Escape all attribute/text values correctly.
+- Validate layer metadata, geometry, clipping, opacity, and path command structure before serialization.
 - Implement predictable viewBox and bounds framing.
 
 **Acceptance:** repeated scene serialization is byte-stable; output renders correctly in supported browsers; malformed values are rejected.
