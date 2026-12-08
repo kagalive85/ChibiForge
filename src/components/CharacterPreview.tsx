@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { countHeroParts, wayfinderHero } from "../engine/character/hero";
-import { renderCharacterSvg } from "../engine/render-svg";
+import {\n  countHeroParts,\n  wayfinderHero,\n} from "../engine/character/hero";
+import {\n  createWayfinderFace,\n  type FaceExpression,\n} from "../engine/character/face";\nimport { renderCharacterSvg } from "../engine/render-svg";
 import { downloadSvg, downloadSvgAsPng } from "../browser/svg";
 
 type PreviewScale = "thumbnail" | "ui" | "detail";
@@ -17,7 +17,7 @@ const characterSvg = renderCharacterSvg(wayfinderHero, {
 });
 
 export default function CharacterPreview() {
-  const [scale, setScale] = useState<PreviewScale>("ui");
+  const [scale, setScale] = useState<PreviewScale>("ui");\n  const [expression, setExpression] = useState<FaceExpression>("happy");\n  const characterSvg = characterSvgs[expression];
   const [exportStatus, setExportStatus] = useState("");
 
   const exportPng = async () => {
@@ -52,7 +52,7 @@ export default function CharacterPreview() {
       <div
         className={`character-art character-art--${scale}`}
         role="img"
-        aria-label="A cheerful chibi adventurer with brown hair, blue eyes, a blue cloak, a warm scarf, and a small satchel"
+        aria-label={`The Wayfinder character with a ${expression} expression`}
         dangerouslySetInnerHTML={{ __html: characterSvg }}
       />
       <div className="character-stage-footer">
