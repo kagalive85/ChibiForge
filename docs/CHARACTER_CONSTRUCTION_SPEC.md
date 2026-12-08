@@ -68,7 +68,7 @@ Keep the first extraction visually identical to the fixed Wayfinder. Do not comb
 - Mirroring is opt-in per part. Asymmetrical details (hair fringe, satchel, pins, straps) must not be mirrored automatically.
 - Visual overlap is intentional only when represented by the declared draw-order relationship.
 
-The first fixed implementation is `src/engine/character/composition.ts`. Its six registered Wayfinder components declare their slots, required parts, required/provided anchors and mirror policy. Validation covers unknown/duplicate part IDs, duplicate slots/providers, missing required parts/anchors, explicitly incompatible IDs and dependency cycles. The composer resolves the required-part graph deterministically, then sorts scene nodes by their existing numeric `layer.order` values. This is a fixed-reference composition layer, not yet a general local-coordinate attachment engine: anchor requirements are validated, but anchor positions are not yet used to calculate transforms. Component bounds, body/pose compatibility and semantic occlusion constraints remain to be implemented.
+The first fixed implementation is `src/engine/character/composition.ts`. Its six registered Wayfinder components declare their slots, required parts, required/provided anchors and mirror policy. Validation covers unknown/duplicate part IDs, duplicate slots/providers, missing required parts/anchors, explicitly incompatible IDs and dependency cycles. The composer resolves the required-part graph deterministically, then sorts scene nodes by their existing numeric `layer.order` values. A separate `attachSceneNodesAtAnchor()` helper provides translation-only attachment for local scene nodes; it composes with existing node transforms, supports group-root transforms and does not mutate source geometry. This helper is not yet driven automatically by the fixed registry, whose builders retain the original Wayfinder reference coordinates. Rotation/scale-aware attachment, component bounds, body/pose compatibility and semantic occlusion constraints remain to be implemented.
 
 ## 6. Face and expression contract
 
@@ -92,8 +92,9 @@ This is the refined first expression pass, not final visual sign-off for all sev
 10. Extract remaining accessory slots and compatibility constraints.
 11. [x] Register the six fixed Wayfinder components and validate slots, dependencies, anchor requirements/providers, explicit incompatibilities and dependency cycles.
 12. [x] Compose the approved Wayfinder through deterministic dependency ordering and preserve the fixture SVG byte-for-byte.
-13. Add local anchor transforms, bounds, body/pose compatibility and semantic occlusion constraints.
-14. Add a small curated variation set only after each extracted group has a stable visual review.
+13. [x] Add and test a translation-only anchor attachment helper for local scene nodes.
+14. Integrate part-local anchor definitions and automatic attachment in the composer; add rotation/scale-aware transforms, bounds, body/pose compatibility and semantic occlusion constraints.
+15. Add a small curated variation set only after each extracted group has a stable visual review.
 
 ## 8. Acceptance criteria
 
