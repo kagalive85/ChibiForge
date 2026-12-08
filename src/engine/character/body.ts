@@ -9,6 +9,18 @@ import type { SceneNode } from "../scene/types";
 /** Fixed Wayfinder body and limb geometry, preserving the approved layer IDs. */
 export function createWayfinderBody(): readonly SceneNode[] {
   return [
+    ellipse(
+      "ground-shadow",
+      0,
+      "Ground shadow",
+      120,
+      244,
+      43,
+      8,
+      palette.hairBase,
+      0,
+      0.16,
+    ),
     path(
       "left-trouser",
       40,
