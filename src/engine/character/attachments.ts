@@ -1,8 +1,4 @@
-import {
-  multiplyTransforms,
-  translation,
-  type Point,
-} from "../core/geometry";
+import { multiplyTransforms, translation, type Point } from "../core/geometry";
 import type { SceneNode } from "../scene/types";
 
 /**
