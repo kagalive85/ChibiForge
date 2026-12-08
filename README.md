@@ -8,9 +8,9 @@ The goal is not to replace every art discipline with arbitrary geometry. The goa
 
 ## Project status
 
-**Phase:** Rendering foundation complete; first hero-character vertical slice underway  
-**Implementation status:** Engine core, first code-authored character, live multi-scale preview, SVG export, and 2× PNG export implemented  
-**Current milestone:** Human sign-off on the preliminary Wayfinder visual review; then extract reusable character parts.
+**Phase:** First reusable chibi character vertical slice underway  
+**Implementation status:** Engine core, approved Wayfinder visual fixture, live multi-scale preview, SVG export, 2× PNG export, and initial semantic anchor registry implemented  
+**Current milestone:** Extract modular character parts while preserving the approved Wayfinder appearance
 
 ## Development setup
 
@@ -33,7 +33,7 @@ npm run build
 npm run export:wayfinder
 ```
 
-The repository contains the initial application shell, committed npm lockfile, renderer-neutral geometry and scene graph, validated `chibi-classic` style profile, deterministic SVG renderer, and the first hand-authored Wayfinder character. The studio renders the character live, offers thumbnail/UI/detail inspection scales, and exports the generated SVG and high-density PNG through a separate browser adapter. Scene serialization rejects invalid layer metadata, malformed clipping rectangles, unsupported path starts, and non-finite geometry. GitHub Actions has passed formatting, lint, typecheck, unit tests, and production build for the current engine and studio integration.
+The repository contains the initial application shell, committed npm lockfile, renderer-neutral geometry and scene graph, validated `chibi-classic` style profile, deterministic SVG renderer, and the first hand-authored Wayfinder character. The studio renders the character live, offers thumbnail/UI/detail inspection scales, and exports the generated SVG and high-density PNG through a separate browser adapter. Scene serialization rejects invalid layer metadata, malformed clipping rectangles, unsupported path starts, and non-finite geometry. GitHub Actions has passed formatting, lint, typecheck, unit tests, and production build for the previous engine and studio integration; the newly added anchor work is awaiting its CI run.
 
 ## Design principles
 
@@ -58,6 +58,7 @@ The current slice uses TypeScript, Vite, React for the playground, a renderer-ne
 - [Architecture review and decision log](docs/ARCHITECTURE_REVIEW.md)
 - [Engine usage and current API](docs/ENGINE_USAGE.md)
 - [Wayfinder visual review](docs/VISUAL_REVIEW.md)
+- [Character construction specification](docs/CHARACTER_CONSTRUCTION_SPEC.md)
 - [Implementation blueprint](docs/IMPLEMENTATION_BLUEPRINT.md)
 - [Implementation task breakdown](docs/IMPLEMENTATION_TASKS.md)
 - [Roadmap](docs/ROADMAP.md)
