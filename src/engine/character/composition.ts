@@ -338,8 +338,9 @@ export function resolveCharacterPartOrder(
 /** Builds a renderer-neutral scene from a validated set of registered parts. */
 export function composeWayfinderCharacter(
   selectedIds: readonly string[] = defaultWayfinderPartIds,
+  registry: CharacterPartRegistry = wayfinderComponentRegistry,
 ): CharacterScene {
-  const orderedParts = resolveCharacterPartOrder(selectedIds);
+  const orderedParts = resolveCharacterPartOrder(selectedIds, registry);
   const nodes = orderedParts.flatMap((part) => [...part.build()]);
 
   return {
