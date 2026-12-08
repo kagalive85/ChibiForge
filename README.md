@@ -21,9 +21,10 @@ npm install
 npm run dev
 ```
 
-Quality commands:
+Format the source once after checkout or after editing, then run the quality checks:
 
 ```bash
+npm run format
 npm run format:check
 npm run lint
 npm run typecheck
@@ -46,7 +47,7 @@ The repository contains the initial application shell, committed npm lockfile, r
 
 ## Technology direction
 
-The first slice uses TypeScript, Vite, React for the playground, a renderer-neutral typed scene graph, deterministic SVG serialization, a separate browser Canvas adapter for PNG export, Zod for boundary validation, and Vitest for tests. Core generation remains independent of React and browser APIs. GPU backends and separately published packages are deferred.
+The current slice uses TypeScript, Vite, React for the playground, a renderer-neutral typed scene graph, deterministic SVG serialization, a separate browser Canvas adapter for PNG export, and Vitest. Zod is reserved for validation at future external character-specification boundaries. Core generation remains independent of React and browser APIs. GPU backends and separately published packages are deferred.
 
 ## Documentation
 
