@@ -10,6 +10,7 @@ export {
 export type {
   CharacterCompositionIssue,
   CharacterCompositionIssueCode,
+  CharacterPartAttachment,
   CharacterPartDefinition,
   CharacterPartRegistry,
   CharacterPartSlot,
