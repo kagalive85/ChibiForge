@@ -9,7 +9,7 @@ The goal is not to replace every art discipline with arbitrary geometry. The goa
 ## Project status
 
 **Phase:** First reusable chibi character vertical slice underway  
-**Implementation status:** Engine core, approved Wayfinder visual fixture, live multi-scale preview, SVG/2× PNG export, semantic anchors, reusable head, hair and satchel accessory layers, and seven-profile expression-driven face builder implemented  
+**Implementation status:** Engine core, approved Wayfinder visual fixture, live multi-scale preview, SVG/2× PNG export, semantic anchors, reusable head, hair, body, outfit and satchel accessory layers, seven-profile expression builder, and live studio expression selector implemented  
 **Current milestone:** Extract modular character parts while preserving the approved Wayfinder appearance
 
 ## Development setup
@@ -34,7 +34,7 @@ npm run export:wayfinder
 npm run export:expressions
 ```
 
-The repository contains the initial application shell, committed npm lockfile, renderer-neutral geometry and scene graph, validated `chibi-classic` style profile, deterministic SVG renderer, and the first hand-authored Wayfinder character. The studio renders the character live, offers thumbnail/UI/detail inspection scales, and exports the generated SVG and high-density PNG through a separate browser adapter. The character API also exposes semantic Wayfinder anchors, reusable head/hair/satchel layers, and a face builder with seven named expression profiles. CI exports each expression as a separate SVG fixture for review. Scene serialization rejects invalid layer metadata, malformed clipping rectangles, unsupported path starts, and non-finite geometry. CI is configured to run formatting, lint, typecheck, unit tests, production build, and both SVG fixture exports. A verifiable workflow result for the latest anchor and accessory commits was not available during this update, so those changes should be treated as awaiting CI confirmation.
+The repository contains the initial application shell, committed npm lockfile, renderer-neutral geometry and scene graph, validated `chibi-classic` style profile, deterministic SVG renderer, and the first hand-authored Wayfinder character. The studio renders the character live, offers thumbnail/UI/detail inspection scales, and exports the generated SVG and high-density PNG through a separate browser adapter. The character API also exposes semantic Wayfinder anchors and reusable head, hair, body, outfit and satchel layers. The studio can switch among seven face expressions and export the selected expression as SVG or PNG. CI exports each expression as a separate SVG fixture for review. Scene serialization rejects invalid layer metadata, malformed clipping rectangles, unsupported path starts, and non-finite geometry. CI is configured to run formatting, lint, typecheck, unit tests, production build, and both SVG fixture exports. A verifiable workflow result for the latest anchor and accessory commits was not available during this update, so those changes should be treated as awaiting CI confirmation.
 
 ## Design principles
 
