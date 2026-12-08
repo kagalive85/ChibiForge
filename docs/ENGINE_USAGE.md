@@ -104,7 +104,7 @@ const attached = attachSceneNodesAtAnchor(
 );
 ```
 
-The helper returns new scene nodes, moves the supplied source anchor to the target point, and composes with any existing node transform. A group receives one root transform so its descendants inherit the same offset. It does not mutate the original nodes. Rotation/scale-aware attachment and automatic registry integration remain future work; the approved Wayfinder parts still use their unchanged reference-frame geometry.
+The helper returns new scene nodes, moves the supplied source anchor to the target point, and composes with any existing node transform. A group receives one root transform so its descendants inherit the same offset. It does not mutate the original nodes. Registered components can opt into this path by declaring `anchorPositions` and `attachment` metadata; the composer resolves the target anchor from its required parts and applies the translation automatically. The six approved Wayfinder components remain untransformed and retain their original reference-frame geometry. Rotation/scale-aware attachment remains future work.
 
 ## 6. Export in a browser
 
@@ -124,7 +124,7 @@ PNG export uses the browser's SVG image decoding and Canvas APIs. It supports sc
 ## 7. Current limitations
 
 - The Wayfinder is a fixed hand-authored scene, not yet a generated character.
-- CharacterSpec, ResolvedCharacter, external schema validation, seeded selection, general local-coordinate composition, part bounds, body/pose compatibility, and the broader variation catalogue are future slices. The first fixed Wayfinder registry and composer are implemented in `character/composition.ts`: they validate registered slots, required parts, required/provided anchors, explicit incompatibilities, mirroring policy metadata, duplicate selections/providers, and dependency cycles. The composer resolves dependencies deterministically and then applies the existing numeric scene-layer order. `attachSceneNodesAtAnchor()` provides a tested translation-only helper for manually attaching local geometry, but the fixed Wayfinder registry does not yet drive that helper automatically.
+- CharacterSpec, ResolvedCharacter, external schema validation, seeded selection, general local-coordinate composition, part bounds, body/pose compatibility, and the broader variation catalogue are future slices. The first fixed Wayfinder registry and composer are implemented in `character/composition.ts`: they validate registered slots, required parts, required/provided anchors, explicit incompatibilities, mirroring policy metadata, duplicate selections/providers, local anchor coordinates, and dependency cycles. The composer resolves dependencies deterministically, automatically translates opted-in local-space parts to their required anchors, and then applies the existing numeric scene-layer order. `attachSceneNodesAtAnchor()` is also exposed as a standalone translation-only helper.
 - The SVG renderer supports the current scene node types and explicit gradients; unsupported effects are not silently approximated.
 - The browser PNG adapter has automated scale validation but still needs cross-browser output review.
 - The Wayfinder visual direction and fixed happy expression are owner-approved. The refined seven-expression set has passed internal review; owner sign-off on the expression sheet remains pending.
