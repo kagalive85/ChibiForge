@@ -3,7 +3,6 @@ import { getSceneBounds } from "../scene/bounds";
 import { sortSceneNodes } from "../scene/order";
 import type {
   CharacterScene,
-  GradientPaint,
   GroupNode,
   LinearGradientDefinition,
   SceneNode,
