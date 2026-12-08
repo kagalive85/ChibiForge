@@ -55,7 +55,7 @@ It writes `artifacts/wayfinder.svg` from the committed Wayfinder scene and rende
 
 ## 4. Build the Wayfinder face with an expression
 
-The character API exposes reusable head, hair, accessory and face layers. `createWayfinderHead()` builds the fixed head silhouette and ears; `createWayfinderHair()` builds the approved asymmetric hairstyle; `createWayfinderFace()` builds the changeable facial features. The fixed Wayfinder uses the `happy` profile, which preserves the approved reference expression. Its satchel is a separate anchored accessory layer, available through `createWayfinderAccessories()`.
+The character API exposes reusable head, hair, accessory and face layers. `createWayfinderHead()` builds the fixed head silhouette and ears; `createWayfinderHair()` builds the approved asymmetric hairstyle; `createWayfinderFace()` builds the changeable facial features. The fixed Wayfinder uses the `happy` profile, which preserves the approved reference expression. The body and outfit constructors preserve the reference geometry and original layer IDs/draw order; the satchel is a separate anchored accessory layer. Its satchel is a separate anchored accessory layer, available through `createWayfinderAccessories()`.
 
 ```ts
 import {
@@ -118,4 +118,4 @@ npm test
 npm run build
 ```
 
-The test suite covers geometry, scene ordering and bounds, style validation, deterministic SVG serialization, browser-adapter scale validation, the platform-neutral engine boundary, semantic anchors, accessory anchor construction, and face-expression construction/rendering.
+The test suite covers geometry, scene ordering and bounds, style validation, deterministic SVG serialization, browser-adapter scale validation, the platform-neutral engine boundary, semantic anchors, accessory anchors, body/outfit layer construction, and face-expression construction/rendering.
