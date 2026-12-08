@@ -95,12 +95,13 @@ The initial Vite/React/TypeScript shell, scripts, lint/format configuration, smo
 
 ### C2. Reference fixture
 
-**Status:** Fixed scene fixture and deterministic SVG tests implemented; multi-size visual review pending
+**Status:** Fixed scene fixture, deterministic SVG tests, and CI SVG artifact implemented; preliminary multi-size QA complete, human sign-off pending
 - Save the approved character as a fixed fixture.
 - Record the spec/configuration and style profile used to produce it.
 - Export SVG and raster review images.
+- Generate a reproducible SVG fixture with `npm run export:wayfinder` and publish it from CI.
 
-**Acceptance:** fixture can be regenerated exactly from committed inputs and used as the baseline for future visual comparisons.
+**Acceptance:** fixture can be regenerated exactly from committed inputs and used as the baseline for future visual comparisons; human visual approval is recorded before modular extraction.
 
 ## 4. Slice D — Typed character system
 
