@@ -58,7 +58,7 @@ await downloadSvgAsPng(svg, "wayfinder.png", 2);
 
 PNG export uses the browser's SVG image decoding and Canvas APIs. It supports scale multipliers greater than zero and up to four. Browser capability and download permissions can affect whether a download succeeds.
 
-## 4. Current limitations
+## 5. Current limitations
 
 - The Wayfinder is a fixed hand-authored scene, not yet a generated character.
 - CharacterSpec, ResolvedCharacter, seeded component selection, anchors, compatibility rules, and expression presets are future slices.
@@ -66,7 +66,7 @@ PNG export uses the browser's SVG image decoding and Canvas APIs. It supports sc
 - The browser PNG adapter has automated scale validation but still needs cross-browser output review.
 - Human visual approval of the Wayfinder at thumbnail, UI, and enlarged sizes is still required before extracting a reusable character-part catalogue.
 
-## 5. Quality checks
+## 6. Quality checks
 
 Run the following from the repository root:
 
