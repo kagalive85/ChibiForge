@@ -57,9 +57,7 @@ describe("chibi-classic style profile", () => {
       },
     };
 
-    expect(() => validateStyleProfile(invalidStyle)).toThrow(
-      StyleValidationError,
-    );
+    expect(() => validateStyleProfile(invalidStyle)).toThrow(StyleValidationError);
   });
 
   it("rejects invalid outline hierarchy and shading ranges", () => {
