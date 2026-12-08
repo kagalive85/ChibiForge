@@ -10,7 +10,7 @@ The goal is not to replace every art discipline with arbitrary geometry. The goa
 
 **Phase:** Rendering foundation complete; first hero-character vertical slice underway  
 **Implementation status:** Engine core, first code-authored character, live multi-scale preview, SVG export, and 2× PNG export implemented  
-**Current milestone:** Human visual review of the Wayfinder at thumbnail, UI, and detail sizes; then extract reusable character parts.
+**Current milestone:** Human sign-off on the preliminary Wayfinder visual review; then extract reusable character parts.
 
 ## Development setup
 
@@ -57,6 +57,7 @@ The current slice uses TypeScript, Vite, React for the playground, a renderer-ne
 - [Architecture](docs/ARCHITECTURE.md)
 - [Architecture review and decision log](docs/ARCHITECTURE_REVIEW.md)
 - [Engine usage and current API](docs/ENGINE_USAGE.md)
+- [Wayfinder visual review](docs/VISUAL_REVIEW.md)
 - [Implementation blueprint](docs/IMPLEMENTATION_BLUEPRINT.md)
 - [Implementation task breakdown](docs/IMPLEMENTATION_TASKS.md)
 - [Roadmap](docs/ROADMAP.md)
