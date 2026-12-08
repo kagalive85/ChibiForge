@@ -2,8 +2,8 @@
 
 **Review:** 0.1  
 **Reviewed baseline:** Implementation Blueprint 0.1 and current engine charter, art direction, and architecture documents  
-**Outcome:** Direction approved with required clarifications before Implementation Green  
-**Implementation status:** Not started
+**Outcome:** Architecture approved; Implementation Green granted after consistency pass  
+**Implementation status:** Not started; design approval authorizes Slice A
 
 ## 1. Executive assessment
 
@@ -127,9 +127,13 @@ Do not add a dependency merely because it is conventional. Each dependency must 
 
 ## 6. Review conclusion
 
-**Architecture direction: approved with the resolutions above.**
+**Architecture direction: approved. Implementation Green: granted.**
 
-**Implementation Green: not yet granted.** The remaining gate is to incorporate these contracts into the source-of-truth blueprint, then produce an implementation-ready task breakdown with acceptance checks. The first character must be visually approved before procedural variety expands.
+The required clarifications have been incorporated into the implementation blueprint and dependency-ordered task breakdown. The cross-document consistency pass confirmed that the three-stage asset model, request-owned seed, semantic component IDs, platform-neutral engine boundary, browser raster adapter, versioning, renderer parity, and visual approval gate are represented consistently.
+
+This is a design authorization to begin implementation, not a claim that code exists or that tests pass. Implementation status remains **not started**. The implementation agent is authorized to begin with Slice A only and must follow the task breakdown in order.
+
+The hand-authored hero character remains a mandatory human visual approval gate before modular catalogue expansion and procedural variation.
 
 ## 7. Decision log
 
