@@ -1,6 +1,6 @@
 # ChibiForge Roadmap
 
-**Status:** Rendering foundation complete; Wayfinder preview and exports implemented; preliminary visual QA complete, human approval pending
+**Status:** Rendering foundation complete; Wayfinder art direction approved; reusable character construction underway
 
 ## Phase 0 — Design foundation
 - [x] Establish project vision and boundaries
@@ -14,9 +14,8 @@
 
 ## Phase 1 — Rendering foundation
 
-**Progress:** Core geometry, renderer-neutral scene graph, style tokens, and deterministic SVG serialization are implemented and tested. Slice C is now underway.
+**Progress:** Core geometry, renderer-neutral scene graph, style tokens, and deterministic SVG serialization are implemented and tested.
 
-**Progress note:** Slice A and Slice B are complete. The Wayfinder character is authored in code, rendered through the shared SVG engine, and displayed in the browser studio with thumbnail, UI, and detail inspection scales plus SVG and 2× PNG export. Preliminary internal visual QA is documented; human art approval and reusable character-part extraction remain.
 - [x] TypeScript project scaffold and development scripts
 - [x] Core coordinate, transform, bounds, and numeric serialization utilities
 - [x] Renderer-neutral scene graph, bounds, deterministic layer ordering, and traversal
@@ -29,19 +28,23 @@
 - [x] Reproducible SVG export command and CI artifact
 - [x] Studio inspection controls for thumbnail, normal UI, and enlarged sizes
 - [x] Preliminary internal visual QA at all three sizes
-- [ ] Human art review and approval at all three sizes
+- [x] Human art-direction approval at all three sizes
 
 ## Phase 2 — Chibi character vertical slice
+
+**Progress:** The Wayfinder visual direction is approved. A first semantic anchor registry, tests, and the character construction specification are committed. Modular part extraction is next.
+
 - [x] First hand-authored Wayfinder hero character
-- [ ] Visual approval at thumbnail, normal UI, and enlarged sizes
-- [ ] Body, head, and attachment anchors
-- [ ] Face feature and expression system
-- [ ] Modular hair components
-- [ ] Outfit, limbs, and accessory layers
-- [ ] Explicit occlusion and compatibility rules
-- [ ] Deterministic seeded variation
-- [ ] Character reference sheet at multiple sizes
-- [ ] Playground controls, comparison, and export
+- [x] Visual approval at thumbnail, normal UI, and enlarged sizes
+- [x] Initial semantic body, head, face, limb, and accessory anchors
+- [ ] Extract reusable body and head foundations
+- [ ] Extract face features and expression presets
+- [ ] Extract modular hair components
+- [ ] Extract outfit, limb, footwear, and accessory layers
+- [ ] Implement explicit occlusion and compatibility rules
+- [ ] Add deterministic seeded variation after extracted parts pass visual review
+- [ ] Produce a character reference sheet at multiple sizes
+- [ ] Add playground controls, comparison, and export
 
 ## Phase 3 — Asset family expansion
 - [ ] Weapons and equipment
@@ -66,4 +69,4 @@
 
 ## Milestone exit rule
 
-A phase is not complete because its checklist is mostly implemented. It is complete when its acceptance criteria, tests, examples, and visual review are satisfied. See [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md), [ARCHITECTURE_REVIEW.md](ARCHITECTURE_REVIEW.md), and [IMPLEMENTATION_TASKS.md](IMPLEMENTATION_TASKS.md) for the first-slice contracts, decisions, and task sequence.
+A phase is not complete because its checklist is mostly implemented. It is complete when its acceptance criteria, tests, examples, and visual review are satisfied. See [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md), [ARCHITECTURE_REVIEW.md](ARCHITECTURE_REVIEW.md), [IMPLEMENTATION_TASKS.md](IMPLEMENTATION_TASKS.md), and [CHARACTER_CONSTRUCTION_SPEC.md](CHARACTER_CONSTRUCTION_SPEC.md) for the first-slice contracts, decisions, and task sequence.
