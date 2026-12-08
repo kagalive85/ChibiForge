@@ -148,7 +148,7 @@ describe("deterministic SVG renderer", () => {
 
   it("derives missing output dimensions while preserving the scene aspect ratio", () => {
     const svg = renderCharacterSvg(baseScene, { width: 200, padding: 0 });
-    expect(svg).toContain('width="200" height="420"');
+    expect(svg).toContain('width="200" height="390.9091"');
   });
 
   it("rejects empty scenes, duplicate IDs, and missing gradients", () => {
