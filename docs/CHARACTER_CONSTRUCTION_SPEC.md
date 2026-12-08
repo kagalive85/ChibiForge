@@ -1,6 +1,6 @@
 # Character Construction Specification
 
-**Status:** Fixed Wayfinder part registry, compatibility validation, deterministic dependency ordering, reusable component layers, and expression-driven face layer implemented  
+**Status:** Fixed Wayfinder part registry, compatibility validation, deterministic dependency ordering, translation-only anchor attachment helper, reusable component layers, and expression-driven face layer implemented  
 **Reference fixture:** `src/engine/character/hero.ts`  
 **Anchor registry:** `src/engine/character/anchors.ts`  
 **Style baseline:** `chibi-classic` v1
