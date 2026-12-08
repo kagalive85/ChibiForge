@@ -1,0 +1,99 @@
+# Character Construction Specification
+
+**Status:** First construction contract established from the approved Wayfinder  
+**Reference fixture:** `src/engine/character/hero.ts`  
+**Anchor registry:** `src/engine/character/anchors.ts`  
+**Style baseline:** `chibi-classic` v1
+
+## 1. Purpose
+
+Turn the approved Wayfinder illustration into the first reusable character construction system without changing its visual identity. The fixed scene remains the visual source of truth while reusable definitions are extracted incrementally.
+
+This specification governs the first chibi character family only. It does not authorize unrelated asset families or unrestricted random assembly.
+
+## 2. Coordinate contract
+
+- Character construction uses logical scene units; output pixels are a renderer concern.
+- The Wayfinder's central axis is x = 120.
+- The authored character occupies approximately x = 39–201 and y = 10–251.
+- Anchor positions are semantic attachment references, not visible scene nodes.
+- New parts should be authored in local coordinates where practical, then positioned using an explicit anchor-to-anchor transform.
+- Do not silently reinterpret or rescale the reference fixture when adding anchors.
+
+## 3. Initial semantic anchor registry
+
+The first registry is deliberately small and grounded in the approved scene:
+
+| Anchor | Logical point | Intended use |
+|---|---:|---|
+| headCenter | (120, 82) | Head placement and facial coordinate frame |
+| crown | (120, 21) | Hair volume and headwear |
+| neckCenter | (120, 131) | Head-to-torso attachment |
+| shoulderLeft | (84, 145) | Left sleeve, arm, shoulder equipment |
+| shoulderRight | (156, 145) | Right sleeve, arm, shoulder equipment |
+| handLeft | (64, 197) | Held props and hand accessories |
+| handRight | (176, 197) | Held props and hand accessories |
+| waistCenter | (120, 195) | Belt, waist layers, hanging equipment |
+| hipCenter | (120, 205) | Leg and lower-body composition |
+| footLeft | (100, 240) | Left footwear and ground contact |
+| footRight | (140, 240) | Right footwear and ground contact |
+| earLeft / earRight | (69, 86) / (171, 86) | Hair and head accessory clearance |
+| eyeLeft / eyeRight | (101, 88) / (139, 88) | Face feature placement |
+| hairPin | (157, 70) | Reference point for hair accessory placement |
+| satchelCenter | (164, 196) | Reference point for waist/side accessory placement |
+
+These coordinates are a stable first-pass construction map. They are not claims that each point is the geometric centroid of the corresponding shape. Refine only when a concrete reusable part demonstrates a mismatch, and preserve backward compatibility or version the anchor set if saved specs begin depending on it.
+
+## 4. Construction layers
+
+The first modular extraction should follow these semantic groups:
+
+1. **Body foundation:** torso silhouette, neck, hips, arms, hands, legs, feet.
+2. **Head foundation:** head silhouette, ears, face coordinate frame.
+3. **Face assembly:** eye whites, irises, pupils, highlights, brows, nose, mouth, blush and optional lower-face shading.
+4. **Hair assembly:** back hair, main silhouette, fringe, highlights and optional ornaments.
+5. **Outfit assembly:** base garment, sleeves, tunic panels, belt, cloak/cape, scarf and footwear.
+6. **Accessories:** straps, bags, buckles, pins and held props.
+
+Keep the first extraction visually identical to the fixed Wayfinder. Do not combine extraction with a redesign or palette refresh.
+
+## 5. Attachment and composition rules
+
+- Every attachable part declares the slot it requires and the anchor it provides.
+- A part may declare optional anchors for secondary attachments.
+- Anchor identifiers are semantic and stable; they must not be inferred from array positions or display labels.
+- Composition applies explicit transforms; it must not mutate source part geometry.
+- Draw order is declared through semantic ordering constraints and resolved deterministically.
+- Missing required anchors, incompatible body profiles and ordering cycles are errors with actionable diagnostics.
+- Mirroring is opt-in per part. Asymmetrical details (hair fringe, satchel, pins, straps) must not be mirrored automatically.
+- Visual overlap is intentional only when represented by the declared draw-order relationship.
+
+## 6. Face and expression contract
+
+Face identity and expression must be separate concerns. The face assembly owns stable feature placement; an expression preset changes only the controlled feature parameters and/or feature geometry needed for the expression.
+
+The initial expression set remains: neutral, happy, delighted, sad, angry, surprised and sleepy. Each preset must remain readable at normal UI size and preserve the approved eye style and facial spacing.
+
+## 7. Extraction sequence
+
+1. Record and test the Wayfinder anchor registry.
+2. Extract the head and face coordinate frame without changing the rendered fixture.
+3. Extract face features into reusable definitions and add expression presets.
+4. Extract hair as a bounded set of compatible silhouette/fringe definitions.
+5. Extract body and outfit layers, retaining explicit occlusion relationships.
+6. Extract accessory slots and compatibility constraints.
+7. Add a small curated variation set only after each extracted group has a stable visual review.
+
+## 8. Acceptance criteria
+
+- The original Wayfinder fixture remains byte-stable unless an intentional visual change is separately reviewed.
+- Anchor IDs are stable, finite, documented and covered by tests.
+- Reusable parts can be composed without embedding absolute whole-character coordinates.
+- Composition is deterministic and does not use ambient randomness.
+- Required attachment and ordering failures produce typed, actionable diagnostics.
+- The extracted reference character matches the approved fixture at thumbnail, UI and detail sizes.
+- No procedural randomization is introduced until the extracted parts have passed visual review as a coherent system.
+
+## 9. Non-goals
+
+This specification does not define a general-purpose skeletal rig, animation timeline, 3D model, image-generation pipeline, or unrestricted combinatorial character generator. Those remain out of scope for the first reusable chibi character slice.
