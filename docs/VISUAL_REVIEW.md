@@ -1,6 +1,7 @@
 # Wayfinder Visual Review
 
-**Review state:** Preliminary internal visual QA complete; human art approval pending  
+**Review state:** Owner-approved visual direction; construction extraction underway  
+**Approval:** The project owner approved the rendered Wayfinder review as exactly the intended visual direction.  
 **Fixture:** `npm run export:wayfinder` → `artifacts/wayfinder.svg`  
 **Source:** `src/engine/character/hero.ts`  
 **Style:** `chibi-classic` v1
@@ -15,20 +16,31 @@ The review sheet compares the same scene at three display heights:
 - **UI size:** 190 px
 - **Detail:** 345 px
 
-## Preliminary observations
+## Approved visual direction
+
+The owner approved this character and direction. Preserve the following qualities as the baseline for the first reusable character family:
+
+- Distinct, friendly full-body chibi silhouette with an oversized head.
+- Expressive, readable eyes and a gentle face.
+- Strong, deliberate outline hierarchy.
+- Rich but restrained warm/cool palette.
+- Layered clothing and accessories that reward closer inspection.
+- Clean vector geometry and readable details at thumbnail, UI and detail sizes.
+
+## Preliminary technical observations
 
 - The full-body silhouette remains distinct at all three review sizes.
-- The large head, hair silhouette, cloak, scarf, boots, and satchel read as one coherent adventurer.
-- The eyes and smile remain identifiable at thumbnail scale; facial expression is strongest at UI and detail sizes.
+- The hair silhouette, cloak, scarf, boots, and satchel read as one coherent adventurer.
 - Fine accents such as the hair pin, satchel button, and garment seams are primarily detail-scale features, as expected.
-- The outline hierarchy and warm/cool palette remain consistent throughout the character.
 - All authored scene colors are drawn from the versioned semantic style palette; the hero fixture contains no standalone color literals.
 - The generated art is vector geometry, not an embedded raster illustration.
 
-## Outstanding sign-off
+## Preservation rule
 
-This is an internal technical and visual inspection, not final art approval. The project owner should review the rendered preview and decide whether the character's proportions, face, outfit, and level of detail match the intended ChibiForge direction.
+The Wayfinder remains the fixed visual reference. Reusable extraction should preserve its current appearance. Any intentional redesign or style change requires a separate visual review; do not silently alter the approved baseline.
 
-Do not begin randomized character generation or expand the component catalogue until that approval is received. After approval, the next step is to extract body/head anchors and the first reusable face, hair, outfit, limb, and accessory parts.
+## Remaining validation
 
-The browser Canvas PNG export also remains subject to cross-browser validation; the review image used for this inspection was rasterized from the CI SVG fixture.
+The browser Canvas PNG export remains subject to cross-browser validation. The review image used for this inspection was rasterized from the CI SVG fixture. This technical validation does not block the approved art direction or semantic anchor extraction.
+
+See [CHARACTER_CONSTRUCTION_SPEC.md](CHARACTER_CONSTRUCTION_SPEC.md) for the first construction contract and anchor registry.
