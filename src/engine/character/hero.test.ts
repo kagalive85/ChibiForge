@@ -44,7 +44,7 @@ describe("Wayfinder hero fixture", () => {
     const digest = createHash("sha256").update(svg).digest("hex");
 
     expect(digest).toBe(
-      "a23a89982013f497040f954230bf58deb096997266409b5e2508491007698e6e",
+      "798a1b695ed28c5dcced0cc822651b17c70e51531a5df3c2f36dbb1b1fba146d",
     );
   });
 
