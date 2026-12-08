@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { getSceneNodeBounds } from "../scene/bounds";
 import { wayfinderAnchors } from "./anchors";
 import {
   CharacterCompositionError,
@@ -92,6 +93,103 @@ describe("Wayfinder component compatibility", () => {
     const scene = composeWayfinderCharacter(defaultWayfinderPartIds, registry);
 
     expect(scene.nodes.some((node) => node.id === "smile")).toBe(false);
+  });
+
+  it("attaches local component geometry to a resolved semantic anchor", () => {
+    const hair = wayfinderComponentRegistry["wayfinder-hair"];
+    const registry = {
+      ...wayfinderComponentRegistry,
+      "wayfinder-hair": {
+        ...hair,
+        anchorPositions: {
+          hairPin: { x: 5, y: 7 },
+        },
+        attachment: {
+          sourceAnchor: { x: 5, y: 7 },
+          targetAnchor: "headCenter" as const,
+        },
+        build: () => [
+          {
+            kind: "ellipse" as const,
+            id: "local-hair-detail",
+            layer: { id: "local-hair-detail", order: 120 },
+            center: { x: 5, y: 7 },
+            radiusX: 2,
+            radiusY: 2,
+          },
+        ],
+      },
+    };
+    const scene = composeWayfinderCharacter(defaultWayfinderPartIds, registry);
+    const node = scene.nodes.find((candidate) => candidate.id === "local-hair-detail");
+
+    expect(node?.kind).toBe("ellipse");
+    if (node?.kind === "ellipse") {
+      expect(getSceneNodeBounds(node)).toEqual({
+        x: 118,
+        y: 80,
+        width: 4,
+        height: 4,
+      });
+    }
+  });
+
+  it("rejects attached parts that omit local coordinates for provided anchors", () => {
+    const hair = wayfinderComponentRegistry["wayfinder-hair"];
+    const registry = {
+      ...wayfinderComponentRegistry,
+      "wayfinder-hair": {
+        ...hair,
+        attachment: {
+          sourceAnchor: { x: 5, y: 7 },
+          targetAnchor: "headCenter" as const,
+        },
+      },
+    };
+
+    expect(
+      validateCharacterPartSelection(defaultWayfinderPartIds, registry),
+    ).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          code: "missing-local-anchor",
+          partId: "wayfinder-hair",
+          anchorId: "hairPin",
+        }),
+      ]),
+    );
+  });
+
+  it("requires attached parts to declare the target anchor as a dependency", () => {
+    const hair = wayfinderComponentRegistry["wayfinder-hair"];
+    const registry = {
+      ...wayfinderComponentRegistry,
+      "wayfinder-hair": {
+        ...hair,
+        requiresAnchors: hair.requiresAnchors.filter(
+          (anchorId) => anchorId !== "headCenter",
+        ),
+        anchorPositions: {
+          hairPin: { x: 5, y: 7 },
+        },
+        attachment: {
+          sourceAnchor: { x: 5, y: 7 },
+          targetAnchor: "headCenter" as const,
+        },
+      },
+    };
+
+    expect(
+      validateCharacterPartSelection(defaultWayfinderPartIds, registry),
+    ).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          code: "invalid-attachment",
+          partId: "wayfinder-hair",
+          anchorId: "headCenter",
+        }),
+      ]),
+    );
   });
 
   it("reports explicitly incompatible registered parts", () => {
