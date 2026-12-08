@@ -1,4 +1,9 @@
-import { ellipse, path, roundedRect, wayfinderPalette as palette } from "./scene-builders";
+import {
+  ellipse,
+  path,
+  roundedRect,
+  wayfinderPalette as palette,
+} from "./scene-builders";
 import type { SceneNode } from "../scene/types";
 
 /** Fixed Wayfinder body and limb geometry, preserving the approved layer IDs. */
@@ -32,8 +37,39 @@ export function createWayfinderBody(): readonly SceneNode[] {
       palette.clothSecondary,
       3,
     ),
-    ellipse("left-hand", 70, "Left hand", 64, 197, 8, 9, palette.skinBase, 2.5),
-    ellipse("right-hand", 71, "Right hand", 176, 197, 8, 9, palette.skinBase, 2.5),
-    roundedRect("neck", 80, "Neck", 108, 119, 24, 24, 8, palette.skinShadow, 2.5),
+    ellipse(
+      "left-hand",
+      70,
+      "Left hand",
+      64,
+      197,
+      8,
+      9,
+      palette.skinBase,
+      2.5,
+    ),
+    ellipse(
+      "right-hand",
+      71,
+      "Right hand",
+      176,
+      197,
+      8,
+      9,
+      palette.skinBase,
+      2.5,
+    ),
+    roundedRect(
+      "neck",
+      80,
+      "Neck",
+      108,
+      119,
+      24,
+      24,
+      8,
+      palette.skinShadow,
+      2.5,
+    ),
   ];
 }
