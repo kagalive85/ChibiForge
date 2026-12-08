@@ -3,7 +3,7 @@
 **Status:** Implementation Green — ready to begin  
 **Blueprint:** [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md)  
 **Architecture decisions:** [ARCHITECTURE_REVIEW.md](ARCHITECTURE_REVIEW.md)  
-**Implementation status:** Slice A verified; Slice B underway
+**Implementation status:** Slices A and B verified; Slice C underway
 
 This document is the dependency-ordered implementation plan authorized by Implementation Green. It does not authorize scope expansion beyond the first chibi character vertical slice.
 
@@ -39,9 +39,11 @@ The initial Vite/React/TypeScript shell, scripts, lint/format configuration, smo
 
 ## 2. Slice B — Core scene and SVG renderer
 
-**Progress:** B1 core math and B2 renderer-neutral scene nodes/bounds are implemented. The current CI run passed formatting, lint, typecheck, unit tests, and production build. B3 style tokens and B4 SVG serialization remain.
+**Progress:** B1 core math, B2 renderer-neutral scene nodes/bounds/order/traversal, B3 validated `chibi-classic` style tokens, and B4 deterministic SVG serialization are implemented. Formatting, lint, typecheck, all unit tests, and production build have passed in CI.
 
 ### B1. Core math
+
+**Status:** Complete
 - Define logical coordinate units and numeric precision policy.
 - Implement point, rectangle, bounds, and affine transform helpers.
 - Add deterministic serialization helpers for numeric values.
@@ -49,6 +51,8 @@ The initial Vite/React/TypeScript shell, scripts, lint/format configuration, smo
 **Acceptance:** unit tests cover transforms, bounds, negative coordinates, empty bounds, and numeric edge cases.
 
 ### B2. Scene graph
+
+**Status:** Complete
 - Implement only required node types: group, path, ellipse, rounded rectangle, and gradient.
 - Define stable node identity and explicit layer metadata.
 - Support transform, opacity, clipping, fill, stroke, cap, and join where needed.
@@ -57,6 +61,8 @@ The initial Vite/React/TypeScript shell, scripts, lint/format configuration, smo
 **Acceptance:** scene structures are serializable, deterministic, and contain no DOM or renderer-specific objects.
 
 ### B3. Style tokens
+
+**Status:** Complete
 - Define the first `chibi-classic` style profile.
 - Centralize outline, fill, shadow, highlight, and semantic palette roles.
 - Validate palette and style references.
@@ -64,6 +70,8 @@ The initial Vite/React/TypeScript shell, scripts, lint/format configuration, smo
 **Acceptance:** the first hero character uses shared tokens; no generator hardcodes ad hoc outline or shading rules.
 
 ### B4. SVG serialization
+
+**Status:** Complete
 - Serialize scene nodes deterministically.
 - Canonicalize numeric formatting, IDs, and attribute order.
 - Escape all attribute/text values correctly.
