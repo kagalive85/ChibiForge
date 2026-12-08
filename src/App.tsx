@@ -8,7 +8,8 @@ const milestones = [
   {
     number: "02",
     title: "Hero character",
-    description: "One carefully art-directed chibi character, built entirely from code.",
+    description:
+      "One carefully art-directed chibi character, built entirely from code.",
     state: "Next",
   },
   {
@@ -43,8 +44,8 @@ export default function App() {
           </h1>
           <p className="hero-description">
             A small digital art studio expressed as software. Build expressive,
-            game-ready illustrations from reusable geometry, deliberate art
-            direction, and deterministic systems.
+            game-ready illustrations from reusable geometry, deliberate art direction,
+            and deterministic systems.
           </p>
           <div className="hero-meta">
             <span>CODE-FIRST</span>
