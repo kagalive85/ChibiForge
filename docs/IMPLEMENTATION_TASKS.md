@@ -1,15 +1,15 @@
 # ChibiForge Implementation Task Breakdown
 
-**Status:** Implementation Green granted; Slices A and B verified; Slice C implementation underway  
+**Status:** Implementation Green granted; Slices A–C verified; Slice D construction foundation underway  
 **Blueprint:** [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md)  
 **Architecture decisions:** [ARCHITECTURE_REVIEW.md](ARCHITECTURE_REVIEW.md)  
-**Implementation status:** Slices A and B verified; Wayfinder preview and SVG/PNG export implemented; preliminary visual QA complete, human approval pending
+**Implementation status:** Slices A–C verified; Wayfinder art direction approved; semantic anchor registry and construction specification committed
 
 This document is the dependency-ordered implementation plan authorized by Implementation Green. It does not authorize scope expansion beyond the first chibi character vertical slice.
 
 ## 0. Current progress
 
-The initial Vite/React/TypeScript shell, scripts, lint/format configuration, smoke test, CI workflow, and `package-lock.json` are committed. GitHub Actions has passed formatting, lint, typecheck, tests, and production build on the scaffold. CI now uses `npm ci` against the committed lockfile.
+The initial Vite/React/TypeScript shell, renderer-neutral engine, deterministic SVG renderer, Wayfinder scene, browser preview and exports are committed. The owner has approved the Wayfinder visual direction. The first semantic anchor registry, its tests, and `CHARACTER_CONSTRUCTION_SPEC.md` are now committed; the new commits are awaiting CI verification. CI uses `npm ci` against the committed lockfile.
 
 ## 0. Delivery rules
 
@@ -82,28 +82,30 @@ The initial Vite/React/TypeScript shell, scripts, lint/format configuration, smo
 
 ## 3. Slice C — Hero character art approval
 
-**Progress:** The Wayfinder is now authored as a fixed, named scene fixture. The browser studio renders the SVG directly from the shared engine, provides thumbnail/UI/detail inspection scales, and offers SVG and 2× PNG downloads. Preliminary visual QA is recorded in [VISUAL_REVIEW.md](VISUAL_REVIEW.md); human art approval is still pending.
+**Progress:** Complete. The Wayfinder is a fixed, named scene fixture. The browser studio renders the SVG directly from the shared engine, provides thumbnail/UI/detail inspection scales, and offers SVG and 2× PNG downloads. The owner approved the visual direction; the decision and preservation rules are recorded in [VISUAL_REVIEW.md](VISUAL_REVIEW.md).
 
 ### C1. Hand-authored hero
 
-**Status:** Initial implementation complete; visual approval pending
+**Status:** Complete; owner-approved
 - Construct one full-body chibi character from code-defined geometry.
 - Establish silhouette, head/body ratio, face focal hierarchy, outline hierarchy, palette, and restrained shading.
 - Use a neutral background and a simple presentation frame only for review.
 
-**Acceptance:** the character is approved at thumbnail, normal UI, and enlarged inspection sizes. The silhouette and face remain clear at all sizes. Do not start randomized component generation before approval.
+**Acceptance:** met. The character was approved at thumbnail, normal UI, and enlarged inspection sizes. Preserve the fixed fixture as the visual baseline.
 
 ### C2. Reference fixture
 
-**Status:** Fixed scene fixture, deterministic SVG tests, and CI SVG artifact implemented; preliminary multi-size QA complete, human sign-off pending
+**Status:** Fixed scene fixture, deterministic SVG tests, and CI SVG artifact implemented; owner visual approval recorded
 - Save the approved character as a fixed fixture.
 - Record the spec/configuration and style profile used to produce it.
 - Export SVG and raster review images.
 - Generate a reproducible SVG fixture with `npm run export:wayfinder` and publish it from CI.
 
-**Acceptance:** fixture can be regenerated exactly from committed inputs and used as the baseline for future visual comparisons; human visual approval is recorded before modular extraction.
+**Acceptance:** met. The fixture can be regenerated exactly from committed inputs and used as the baseline for future visual comparisons.
 
 ## 4. Slice D — Typed character system
+
+**Progress:** Initial semantic anchors are implemented in `src/engine/character/anchors.ts`, exported from the character API, and covered by tests. The anchor and extraction contract is documented in [CHARACTER_CONSTRUCTION_SPEC.md](CHARACTER_CONSTRUCTION_SPEC.md). These are reference anchors only; modular part composition is not yet implemented.
 
 ### D1. Character specification
 - Define versioned `CharacterSpec` using stable registered component IDs.
@@ -120,11 +122,12 @@ The initial Vite/React/TypeScript shell, scripts, lint/format configuration, smo
 **Acceptance:** a resolved character is complete enough to reproduce composition without random decisions.
 
 ### D3. Parts, anchors, and compatibility
-- Extract head, face, hair, torso/outfit, limbs, footwear, and accessory definitions from the approved hero.
-- Declare attachment slots, anchors, bounds, allowed poses/body profiles, and ordering relationships.
-- Add compatibility checks and deterministic ordering resolution.
+- [x] Establish the first semantic anchor registry from the approved hero.
+- [ ] Extract head, face, hair, torso/outfit, limbs, footwear, and accessory definitions from the approved hero.
+- [ ] Declare component attachment slots, bounds, allowed poses/body profiles, and ordering relationships.
+- [ ] Add compatibility checks and deterministic ordering resolution.
 
-**Acceptance:** missing anchors, incompatible combinations, and ordering cycles fail with typed errors and useful diagnostics.
+**Acceptance:** missing anchors, incompatible combinations, and ordering cycles fail with typed errors and useful diagnostics. The initial anchor registry alone does not satisfy this full acceptance criterion.
 
 ### D4. Expressions
 - Implement neutral, happy, delighted, sad, angry, surprised, and sleepy presets.
@@ -198,4 +201,4 @@ Before an implementation agent starts:
 - [ ] Confirm the core/browser boundary and three-stage asset model are understood.
 - [ ] Start with Slice A only; do not implement the whole roadmap in one pass.
 - [ ] Report changed files, commands run, test results, and visual evidence.
-- [ ] Stop for review after the hero character art approval gate.
+- [x] Record owner approval of the Wayfinder visual direction before modular extraction.
