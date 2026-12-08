@@ -82,7 +82,7 @@ The initial Vite/React/TypeScript shell, scripts, lint/format configuration, smo
 
 ## 3. Slice C — Hero character art approval
 
-**Progress:** The Wayfinder is now authored as a fixed, named scene fixture. The browser studio renders the SVG directly from the shared engine, provides thumbnail/UI/detail inspection scales, and offers SVG download. Human visual approval is still pending.
+**Progress:** The Wayfinder is now authored as a fixed, named scene fixture. The browser studio renders the SVG directly from the shared engine, provides thumbnail/UI/detail inspection scales, and offers SVG and 2× PNG downloads. Human visual approval is still pending.
 
 ### C1. Hand-authored hero
 
@@ -150,6 +150,8 @@ The initial Vite/React/TypeScript shell, scripts, lint/format configuration, smo
 ## 6. Slice F — Browser adapter and playground
 
 ### F1. Browser raster adapter
+
+**Status:** Initial Canvas-based 2× PNG export implemented; cross-browser validation pending
 - Convert the shared scene/SVG representation to Canvas output.
 - Support explicit pixel dimensions, pixel ratio, background, and fit/padding options.
 - Keep Blob creation and browser download helpers outside the platform-neutral engine.
